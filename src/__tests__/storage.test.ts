@@ -20,6 +20,41 @@ describe('storage', () => {
     expect(loadState(store)).toEqual(state);
   });
 
+  it('keeps guest and account progress in separate saves', () => {
+    const store = fakeStore();
+    const guest = { ...loadState(store), activity: { '2026-11-27': 1 } };
+    const first = { ...loadState(store, 'first'), activity: { '2026-11-27': 2 } };
+    const second = { ...loadState(store, 'second'), activity: { '2026-11-27': 3 } };
+
+    for (const state of [guest, first, second]) expect(saveState(state, store)).toBe(true);
+
+    expect(loadState(store)).toEqual(guest);
+    expect(loadState(store, 'first')).toEqual(first);
+    expect(loadState(store, 'second')).toEqual(second);
+    expect(loadState(store, 'another').activity).toEqual({});
+  });
+
+  it('preserves a legacy account save through guest startup and migrates it only for its owner', () => {
+    const legacy = { ...createInitialState(), syncedUserId: 'first', activity: { '2026-11-27': 4 } };
+    const store = fakeStore({ [STORAGE_KEY]: JSON.stringify(legacy) });
+
+    expect(loadState(store, 'second').activity).toEqual({});
+    expect(loadState(store).activity).toEqual({});
+    saveState(loadState(store), store);
+    expect(loadState(store, 'first')).toEqual(legacy);
+
+    const reset = { ...legacy, activity: {}, resetAt: 100 };
+    saveState(reset, store);
+    expect(loadState(store, 'first')).toEqual(reset);
+  });
+
+  it('keeps legacy guest progress available only to guests', () => {
+    const legacy = { ...createInitialState(), activity: { '2026-11-27': 5 } };
+    const store = fakeStore({ [STORAGE_KEY]: JSON.stringify(legacy) });
+    expect(loadState(store, 'first').activity).toEqual({});
+    expect(loadState(store)).toEqual(legacy);
+  });
+
   it('fills in settings added after the data was saved', () => {
     const saved = { version: 1, srs: {}, lessons: {}, settings: { showGrid: false } };
     const store = fakeStore({ [STORAGE_KEY]: JSON.stringify(saved) });

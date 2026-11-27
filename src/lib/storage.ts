@@ -31,7 +31,7 @@ export interface AppState {
   settingsUpdatedAt: number;
   /** When progress was last reset (ms); older data from other devices is discarded. */
   resetAt: number;
-  /** Account this progress was last synced with, so another account never inherits it. */
+  /** Owner of the snapshot. Also identifies the owner of a legacy, unscoped save. */
   syncedUserId: string | null;
 }
 
@@ -78,26 +78,30 @@ function defaultStore(): KeyValueStore {
   }
 }
 
-export function loadState(store: KeyValueStore = defaultStore()): AppState {
+const progressKey = (userId: string | null) => userId ? `${STORAGE_KEY}:account:${userId}` : `${STORAGE_KEY}:guest`;
+
+export function loadState(store: KeyValueStore = defaultStore(), userId: string | null = null): AppState {
+  const initial = { ...createInitialState(), syncedUserId: userId };
   try {
-    const raw = store.getItem(STORAGE_KEY);
-    if (!raw) return createInitialState();
+    // Leave the legacy key intact so opening the app signed out cannot overwrite a legacy account save.
+    const raw = store.getItem(progressKey(userId)) ?? store.getItem(STORAGE_KEY);
+    if (!raw) return initial;
     const parsed = JSON.parse(raw) as Partial<AppState>;
-    if (parsed.version !== 1) return createInitialState();
+    if (parsed?.version !== 1 || (parsed.syncedUserId ?? null) !== userId) return initial;
     // Fields added after the first release fall back to their defaults.
     return {
-      ...createInitialState(),
+      ...initial,
       ...parsed,
       settings: { ...DEFAULT_SETTINGS, ...parsed.settings },
     };
   } catch {
-    return createInitialState();
+    return initial;
   }
 }
 
 export function saveState(state: AppState, store: KeyValueStore = defaultStore()): boolean {
   try {
-    store.setItem(STORAGE_KEY, JSON.stringify(state));
+    store.setItem(progressKey(state.syncedUserId), JSON.stringify(state));
     return true;
   } catch {
     return false;

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { HeroScene } from '../components/Celestial';
 import { ChartCard, ColumnChart, DonutChart, Heatmap, ProgressBars, useContainerWidth } from '../components/Charts';
 import { bestStreak, heatmapWeeks, lastDays, levelProgress, STAGES, stageCounts } from '../lib/dashboard';
 import { isDue } from '../lib/srs';
@@ -31,6 +32,7 @@ export function HomePage() {
     <section className="page home">
       {isNew ? (
         <div className="hero">
+          <HeroScene />
           <p className="hero__glyph" lang="zh-Hans" aria-hidden="true">
             写字
           </p>
@@ -39,10 +41,20 @@ export function HomePage() {
             See the English and pinyin, then draw the characters with your mouse or finger. Every stroke is checked
             against the real stroke order.
           </p>
+          {nextLesson && (
+            <p className="hero__actions">
+              <Link to={`/lessons/${nextLesson.id}`} className="btn btn-primary btn-seal">
+                Start lesson {nextLesson.number}
+              </Link>
+            </p>
+          )}
         </div>
       ) : (
-        <header className="dash-header">
-          <h1>Your progress</h1>
+        <header className="hero hero--compact dash-header">
+          <HeroScene />
+          <h1>
+            Your progress<span className="h-zh" lang="zh-Hans" aria-hidden="true">进度</span>
+          </h1>
           <p className="muted">{now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
         </header>
       )}
@@ -57,19 +69,41 @@ export function HomePage() {
       />
 
       <div className="cta-grid">
-        <Link to="/practice" className="cta">
-          <span className="cta__title">Review</span>
-          <span className="cta__body">{due > 0 ? `${due} word${due === 1 ? '' : 's'} waiting` : 'You’re caught up'}</span>
-        </Link>
-        {nextLesson && (
-          <Link to={`/lessons/${nextLesson.id}`} className="cta">
-            <span className="cta__title">{cards.length ? 'Continue learning' : 'Start learning'}</span>
-            <span className="cta__body">
-              {nextLesson.title} · <span lang="zh-Hans">{nextLesson.wordIds.slice(0, 4).join(' ')}</span>…
-            </span>
-          </Link>
-        )}
+        {/* The most useful next step comes first and is emphasised: reviews when some are due, otherwise the next
+            lesson. New learners get the lesson as the hero button instead, so it isn't repeated here. */}
+        {(due > 0 ? ['review', 'learn'] : ['learn', 'review']).map((kind, i) => {
+          const primary = i === 0 ? ' cta--primary' : '';
+          if (kind === 'review') {
+            if (isNew) return null;
+            return (
+              <Link key="review" to="/practice" className={`cta${primary}`}>
+                <span className="cta__seal" lang="zh-Hans" aria-hidden="true">
+                  温
+                </span>
+                <span className="cta__title">Review</span>
+                <span className="cta__body">
+                  {due > 0 ? `${due} word${due === 1 ? '' : 's'} waiting` : 'You’re caught up'}
+                </span>
+              </Link>
+            );
+          }
+          if (!nextLesson || isNew) return null;
+          return (
+            <Link key="learn" to={`/lessons/${nextLesson.id}`} className={`cta${primary}`}>
+              <span className="cta__seal" lang="zh-Hans" aria-hidden="true">
+                学
+              </span>
+              <span className="cta__title">{cards.length ? 'Continue learning' : 'Start learning'}</span>
+              <span className="cta__body">
+                {nextLesson.title} · <span lang="zh-Hans">{nextLesson.wordIds.slice(0, 4).join(' ')}</span>…
+              </span>
+            </Link>
+          );
+        })}
         <Link to="/flashcards" className="cta">
+          <span className="cta__seal" lang="zh-Hans" aria-hidden="true">
+            卡
+          </span>
           <span className="cta__title">Flashcards</span>
           <span className="cta__body">Study your own word decks</span>
         </Link>
@@ -110,9 +144,9 @@ function TodayCard({
   return (
     <div className="goal">
       <div className="goal__text">
-        <span className="goal__title">{today >= goal ? 'Daily goal reached 🎉' : `Today: ${today} / ${goal} words`}</span>
+        <span className="goal__title">{today >= goal ? 'Daily goal reached' : `Today: ${today} / ${goal} words`}</span>
         <span className="muted">
-          {streak > 0 ? `🔥 ${streak}-day streak` : 'Practice today to start a streak'}
+          {streak > 0 ? `${streak}-day streak` : 'Practice today to start a streak'}
           {best > streak && <span className="goal__best"> · Best {best} days</span>}
         </span>
       </div>

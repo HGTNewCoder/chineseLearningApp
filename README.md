@@ -5,7 +5,7 @@ A web app for learning to write Chinese characters. It shows you the English mea
 - **Lessons:** 500 lessons covering HSK 1–6 (4,991 words, 10 per lesson). Each word goes through four steps: watch the animation, step through it stroke by stroke, trace it, then write it from memory.
 - **Practice:** spaced-repetition review (Leitner boxes, 0/1/3/7/14 days). A word passes with at most one mistake per character, and missed words come back at the end of the session.
 - **Daily goal and streaks:** track words per day and consecutive days practiced.
-- **Accounts and sync (optional):** sign in by email link to back up progress and use it on any device. Progress is local-first, so the app works fully without an account and offline.
+- **Accounts and sync (optional):** sign up with a display name, email and password to back up progress and use it on any device. Progress is local-first, so the app works fully without an account and offline.
 - **Installable and offline:** a Progressive Web App that works offline after the first visit.
 
 ## Develop
@@ -42,11 +42,19 @@ All are optional; see `.env.example`. Without them the app runs local-only with 
 
 ### Setting up accounts and sync (Supabase)
 
+A full step-by-step guide in Vietnamese, with the complete SQL inline, is in [docs/supabase-setup.md](docs/supabase-setup.md).
+
 1. Create a free project at [supabase.com](https://supabase.com).
-2. In **SQL Editor**, run each file in `supabase/migrations/` in order (`…_progress.sql`, then `…_decks.sql`). They create the tables and row-level security so each user can only access their own progress and decks. If you set up sync before custom decks existed, run just `20261102000000_decks.sql`.
+2. In **SQL Editor**, run the files in `supabase/migrations/` in order. They create the tables, row-level security policies and Data API permissions for authenticated users. For an existing database, run the migrations you have yet to apply.
 3. In **Authentication → URL Configuration**, set **Site URL** to your deployed URL and add `https://<your-domain>/account` (and `http://localhost:5173/account` for local testing) to **Redirect URLs**. Confirmation and password-reset emails send people back there.
 4. People log in with email and password (**Authentication → Sign In / Providers → Email**, on by default). Leave **Confirm email** on so new accounts must click a link before logging in; the password-reset emails also use it. Supabase's built-in email sender only allows a few emails an hour, so for real traffic connect your own SMTP provider under **Authentication → Emails**.
-5. Copy **Project URL** and the **anon public key** (Project Settings → API) into `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+5. **Google sign-in (deferred):** The button is hidden in the current app. These steps are for a future release that enables it.
+   1. In [Google Cloud Console](https://console.cloud.google.com/), open **APIs & Services → OAuth consent screen** and set up the app name, support email and authorized domain.
+   2. In **APIs & Services → Credentials**, create an **OAuth client ID** of type **Web application**. Under **Authorized redirect URIs** add the callback URL shown in Supabase under **Authentication → Sign In / Providers → Google** (it looks like `https://<project-ref>.supabase.co/auth/v1/callback`).
+   3. Back in that Supabase Google provider, turn it on and paste the **Client ID** and **Client secret**.
+   Google sends people back to `/account`, so it must be in **Redirect URLs** from step 3.
+6. The display name chosen at sign-up is stored as `display_name` in the user's metadata. For Google accounts the app falls back to the Google profile name.
+7. Copy **Project URL** and the **anon public key** (Project Settings → API) into `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 
 The anon key is designed to be public; row-level security is what protects the data. Never put the `service_role` key in the app.
 
@@ -59,7 +67,7 @@ Progress always saves to the browser first. When logged in, the app merges with 
 - the latest settings win, and each custom flashcard deck keeps its most recent edit (deleting a deck removes it everywhere)
 - resetting progress erases it on every device
 
-Logging out clears the device's copy. A different account logging in on the same browser never inherits the previous user's progress.
+Each account has its own local copy, including changes waiting to sync. Logging out returns to guest progress. Signing back in restores that account’s local copy and syncs any pending changes. Guest progress stays separate.
 
 ## Data and licenses
 

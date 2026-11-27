@@ -3,8 +3,13 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
 import { initMonitoring } from './lib/monitoring';
-import { ProgressProvider } from './state/ProgressContext';
 import { SyncProvider } from './sync/SyncProvider';
+// Self-hosted fonts (cached offline by the service worker). CJK fonts are split by unicode-range,
+// so the browser downloads only the slices for characters actually on screen.
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/700.css';
+import '@fontsource/ma-shan-zheng/400.css';
+import 'lxgw-wenkai-webfont/lxgwwenkai-regular.css';
 import './styles/global.css';
 
 initMonitoring();
@@ -12,11 +17,9 @@ initMonitoring();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <ProgressProvider>
-        <SyncProvider>
-          <App />
-        </SyncProvider>
-      </ProgressProvider>
+      <SyncProvider>
+        <App />
+      </SyncProvider>
     </BrowserRouter>
   </StrictMode>,
 );

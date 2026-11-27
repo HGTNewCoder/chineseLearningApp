@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { CloudDivider, SkyBackdrop } from './components/Celestial';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { isDue } from './lib/srs';
+import { toggleTheme, useTheme } from './lib/theme';
 import { AboutPage } from './pages/About';
 import { AccountPage } from './pages/Account';
 import { DeckEditorPage } from './pages/DeckEditor';
@@ -22,40 +24,81 @@ function ScrollToTop() {
   return null;
 }
 
+/** Sun/moon button that flips between light and dark. */
+function ThemeToggle() {
+  const dark = useTheme() === 'dark';
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  return (
+    <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={label} title={label}>
+      {/* Shows the mode you'd switch to: a sun at night, a crescent moon by day. */}
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+        {dark ? (
+          <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+          </g>
+        ) : (
+          <path
+            d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        )}
+      </svg>
+    </button>
+  );
+}
+
 export function App() {
   const { state } = useProgress();
   const sync = useSync();
   const now = Date.now();
   const due = Object.values(state.srs).filter((c) => isDue(c, now)).length;
+  const { pathname } = useLocation();
+  // While writing, the sky stops drifting and fades back so nothing competes with the canvas.
+  const focus = /^\/(lessons\/[^/]+|practice|flashcards)/.test(pathname);
 
   return (
-    <div className="app">
+    <div className={`app${focus ? ' is-focus' : ''}`}>
+      <SkyBackdrop />
       <ScrollToTop />
       <header className="topbar">
         <NavLink to="/" className="brand" end>
-          <span lang="zh-Hans" aria-hidden="true">
+          <span className="brand__seal" lang="zh-Hans" aria-hidden="true">
             字
-          </span>{' '}
-          Hanzi Trainer
+          </span>
+          <span className="brand__name">Hanzi Trainer</span>
         </NavLink>
-        <nav className="nav">
+        <nav className="nav" aria-label="Learning">
           <NavLink to="/lessons">Lessons</NavLink>
           <NavLink to="/practice">
             Practice{due > 0 && <span className="badge">{due}</span>}
           </NavLink>
           <NavLink to="/flashcards">Flashcards</NavLink>
-          <NavLink to="/settings">Settings</NavLink>
-          {sync.enabled && (
-            <NavLink to="/account" title={sync.email ?? 'Log in'} className="nav__account">
-              {/* On narrow screens only the icon shows; the label stays for screen readers. */}
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
-                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-              <span className="nav__label">{sync.email ? 'Account' : 'Log in'}</span>
-            </NavLink>
-          )}
         </nav>
+        <div className="topbar__end">
+          <nav className="topbar__tools" aria-label="Personal">
+            <NavLink to="/settings" className="topbar__link topbar__link--icon" aria-label="Settings" title="Settings">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M10.3 3.4h3.4l.6 2.1 1.6.9 2.1-.5 1.7 2.9-1.5 1.6v1.9l1.5 1.6-1.7 2.9-2.1-.5-1.6.9-.6 2.1h-3.4l-.6-2.1-1.6-.9-2.1.5-1.7-2.9 1.5-1.6v-1.9L4.3 8.8 6 5.9l2.1.5 1.6-.9z" transform="translate(0 .6)" />
+                <circle cx="12" cy="12" r="2.6" />
+              </svg>
+            </NavLink>
+            {sync.enabled && (
+              <NavLink to="/account" title={sync.displayName ?? sync.email ?? 'Log in'} className="topbar__link topbar__account">
+                {/* On narrow screens only the icon shows; the label stays for screen readers. */}
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+                  <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+                <span className="topbar__account-label">{sync.email ? 'Account' : 'Log in'}</span>
+              </NavLink>
+            )}
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
       <main>
         <ErrorBoundary>
@@ -75,6 +118,7 @@ export function App() {
         </ErrorBoundary>
       </main>
       <footer className="footer">
+        <CloudDivider />
         <Link to="/about">About &amp; credits</Link>
       </footer>
     </div>

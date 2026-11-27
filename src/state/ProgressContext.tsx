@@ -21,8 +21,8 @@ interface ProgressApi {
 
 const ProgressContext = createContext<ProgressApi | null>(null);
 
-export function ProgressProvider({ children, initialState }: { children: ReactNode; initialState?: AppState }) {
-  const [state, setState] = useState<AppState>(() => initialState ?? loadState());
+export function ProgressProvider({ children, userId = null }: { children: ReactNode; userId?: string | null }) {
+  const [state, setState] = useState<AppState>(() => loadState(undefined, userId));
 
   useEffect(() => {
     saveState(state);

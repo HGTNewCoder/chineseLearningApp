@@ -83,7 +83,10 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   if (finished) {
     return (
       <section className="page lesson-done">
-        <h1>Lesson complete 🎉</h1>
+        <p className="seal-stamp seal-stamp--large" lang="zh-Hans" aria-hidden="true">
+          成
+        </p>
+        <h1>Lesson complete</h1>
         <p className="muted">
           You learned {lesson.wordIds.length} words. They’re now in your review deck, so practice them over the next few
           days to make them stick.

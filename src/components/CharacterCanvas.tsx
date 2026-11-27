@@ -2,6 +2,7 @@ import HanziWriter from 'hanzi-writer';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { charDataLoader } from '../lib/hanzi';
 import { isPenOnly, notePenUsed } from '../lib/pen';
+import { getTheme, useTheme } from '../lib/theme';
 
 /**
  * - static:  the finished character
@@ -50,6 +51,10 @@ export function CharacterCanvas({
   const interactive = mode === 'trace' || mode === 'quiz';
   const drawingWidth = Math.max(8, Math.round(size / 26));
   usePenInput(wrapRef, targetRef, dotRef, interactive);
+  const theme = useTheme();
+  const writerRef = useRef<HanziWriter | null>(null);
+  /** The theme whose colours the current writer was drawn with. */
+  const writerTheme = useRef(theme);
 
   // Keep the latest callbacks without re-creating the writer on every render.
   const callbacks = useRef({ onQuizComplete, onAnimationComplete, onMistake, onCorrectStroke });
@@ -79,6 +84,8 @@ export function CharacterCanvas({
       charDataLoader,
       onLoadCharDataError: () => active && setError(true),
     });
+    writerRef.current = writer;
+    writerTheme.current = getTheme();
 
     if (mode === 'animate') {
       writer.animateCharacter({
@@ -98,10 +105,22 @@ export function CharacterCanvas({
 
     return () => {
       active = false;
+      writerRef.current = null;
       writer.cancelQuiz();
       el.innerHTML = '';
     };
   }, [char, mode, size, leniency, hintAfterMisses]);
+
+  // Recolour in place when the theme changes, so a stroke in progress isn't lost.
+  useEffect(() => {
+    const writer = writerRef.current;
+    if (!writer || writerTheme.current === theme) return;
+    writerTheme.current = theme;
+    writer.updateColor('strokeColor', themeColor('--ink', '#1f2328'));
+    writer.updateColor('outlineColor', themeColor('--outline', '#dcdfe4'));
+    writer.updateColor('highlightColor', themeColor('--accent', '#d0393e'));
+    writer.updateColor('drawingColor', themeColor('--drawing', '#3b6fd8'));
+  }, [theme]);
 
   return (
     <div

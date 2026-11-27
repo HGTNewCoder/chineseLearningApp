@@ -18,7 +18,9 @@ export function LessonsPage() {
 
   return (
     <section className="page">
-      <h1>Lessons</h1>
+      <h1>
+        Lessons<span className="h-zh" lang="zh-Hans" aria-hidden="true">课程</span>
+      </h1>
       <p className="muted">Each lesson teaches 10 words: watch, step through the strokes, trace, then write from memory.</p>
 
       <div className="level-tabs" role="tablist" aria-label="HSK level">
@@ -50,6 +52,11 @@ export function LessonsPage() {
             <li key={lesson.id}>
               <Link to={`/lessons/${lesson.id}`} className={`lesson-card${pct === 100 ? ' is-complete' : ''}`}>
                 <span className="lesson-card__title">Lesson {lesson.number}</span>
+                {pct === 100 && (
+                  <span className="seal-stamp" lang="zh-Hans" aria-hidden="true">
+                    成
+                  </span>
+                )}
                 <span className="lesson-card__words" lang="zh-Hans">
                   {lesson.wordIds.join(' ')}
                 </span>

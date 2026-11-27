@@ -59,7 +59,9 @@ export function FlashcardsPage() {
 
   return (
     <section className="page flashcards">
-      <h1>Flashcards</h1>
+      <h1>
+        Flashcards<span className="h-zh" lang="zh-Hans" aria-hidden="true">字卡</span>
+      </h1>
 
       <fieldset className="field">
         <legend>Your decks</legend>

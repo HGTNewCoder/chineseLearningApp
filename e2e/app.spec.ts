@@ -42,7 +42,7 @@ test('learns a word in a lesson, then reviews it in practice', async ({ page }) 
   await page.goto('/');
   await expect(page.locator('.donut__center')).toHaveText(/^1\s*words learned$/);
   await expect(page.getByText(/Today: 2 \/ 10 words/)).toBeVisible();
-  await expect(page.getByText('🔥 1-day streak')).toBeVisible();
+  await expect(page.getByText('1-day streak')).toBeVisible();
 });
 
 test('counts a wrong stroke as a mistake', async ({ page }) => {
@@ -132,6 +132,25 @@ test('explains that sync is off when no backend is configured', async ({ page })
   await expect(page.getByText(/Accounts aren’t set up/)).toBeVisible();
   await page.getByRole('link', { name: 'About & credits' }).click();
   await expect(page.getByRole('link', { name: 'Arphic Public License' })).toHaveAttribute('href', '/char-data/ARPHICPL.TXT');
+});
+
+test('centers the learning links and opens settings from the gear', async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/lessons');
+
+  const header = page.getByRole('banner');
+  const learning = header.getByRole('navigation', { name: 'Learning' });
+  await expect(learning.getByRole('link')).toHaveText(['Lessons', 'Practice', 'Flashcards']);
+  const bar = (await header.boundingBox())!;
+  const links = (await learning.boundingBox())!;
+  expect(Math.abs(bar.x + bar.width / 2 - links.x - links.width / 2)).toBeLessThan(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+
+  const settings = header.getByRole('link', { name: 'Settings' });
+  await expect(settings.locator('svg')).toBeVisible();
+  await settings.click();
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(settings).toHaveAttribute('aria-current', 'page');
 });
 
 test('flips through a deck with flashcards', async ({ page }) => {

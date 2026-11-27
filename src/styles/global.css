@@ -1,74 +1,127 @@
 :root {
-  --bg: #f7f5f0;
-  --surface: #ffffff;
-  --surface-2: #f0ede6;
-  --border: #e2ddd3;
-  --text: #1f2328;
-  --muted: #646b73;
-  --ink: #1f2328;
-  --outline: #dcd8cf;
-  --grid: #e6b8b0;
-  --accent: #c8323a;
-  --accent-soft: #fbe9e8;
-  --drawing: #3b6fd8;
-  --success: #1f8a4c;
-  --success-soft: #e5f4ea;
-  --warn: #b5541c;
-  --warn-soft: #fbeee4;
+  /* Celestial palette: rice paper and ink under a misty dawn sky, cinnabar seals, jade and gold.
+     Text pairs are checked for WCAG AA (4.5:1) against --bg, --surface and --surface-2. */
+  --bg: #f4eedf;
+  --surface: #fffcf4;
+  --surface-2: #f1e9d8;
+  --border: #e0d3b8;
+  --control-border: #897e68;
+  --text: #1f2326;
+  --muted: #4f5e69;
+  --ink: #1f2326;
+  --outline: #ddd2bd;
+  --grid: #e2a597;
+  --accent: #c92b27; /* 枫丹 */
+  --accent-soft: #f9e8e1;
+  --drawing: #1a3e72; /* 宝蓝 */
+  --success: #2e5d4a; /* 苍筤 */
+  --success-soft: #e0ede4;
+  --warn: #93501a;
+  --warn-soft: #f6e8d4;
+  /* Errors and destructive actions get their own red, so the cinnabar seal colour never means wrong. */
+  --danger: #862617; /* 赭石 */
+  --on-danger: #ffffff;
+  --gold-line: #c09351; /* 桂皮淡棕, decorative only */
+  --on-accent: #ffffff;
   --radius: 12px;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px rgb(0 0 0 / 0.04);
+  --shadow: 0 1px 2px rgb(90 70 30 / 0.06), 0 6px 20px rgb(90 70 30 / 0.07);
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-han: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', 'Songti SC', serif;
-  /* Chart colors: one blue ramp, checked with the dataviz palette validator against --surface. */
-  --chart-1: #2a78d6;
-  --chart-stage-1: #86b6ef;
-  --chart-stage-2: #5598e7;
-  --chart-stage-3: #2a78d6;
-  --chart-stage-4: #1c5cab;
-  --chart-stage-5: #104281;
-  --chart-track: #e7f0fb;
-  --heat-0: #eeebe4;
-  --heat-1: #b7d3f6;
-  --heat-2: #6da7ec;
-  --heat-3: #2a78d6;
-  --heat-4: #104281;
+  /* Source Serif is the Latin design inside Source Han Serif (思源宋体), so English headings sit in a Song-style voice. */
+  --font-display: 'Source Serif 4', 'LXGW WenKai', 'Noto Serif SC', Georgia, serif;
+  --font-brush: 'Ma Shan Zheng', 'LXGW WenKai', 'KaiTi', 'STKaiti', serif;
+  --font-han: 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', 'Songti SC', serif;
+
+  /* Sky and artwork */
+  --sky-top: #d5e3df;
+  --sky-mid: #e9eee6;
+  --sky-glow: rgb(255 236 196 / 0.75);
+  --cloud-fill: #fdfaf2;
+  --cloud-line: #c3b787; /* 秋香 */
+  --mist: rgb(250 247 238 / 0.9);
+  --hero-top: #d9e6e1;
+  --hero-bottom: #f7f1e3;
+  --mountain-far: #9fb5b4;
+  --mountain-near: #c4d3cf;
+  --palace: #3a4752;
+  --palace-light: #e8c472;
+  --island: #6f8384;
+  --orb-core: #fff1cf;
+  --orb-halo: rgb(255 228 170 / 0);
+  --crane: #3a4752;
+
+  /* Chart colors: one muted 石青 to 宝蓝 ramp, checked with the dataviz ordinal validator against --surface. */
+  --chart-1: #2e5d8c; /* 石青 */
+  --chart-stage-1: #93aecd;
+  --chart-stage-2: #6c8fb7;
+  --chart-stage-3: #48709e;
+  --chart-stage-4: #2e5d8c;
+  --chart-stage-5: #1a3e72;
+  --chart-track: #e9ecef;
+  --heat-0: #ece4d3;
+  --heat-1: #93aecd;
+  --heat-2: #6c8fb7;
+  --heat-3: #2e5d8c;
+  --heat-4: #1a3e72;
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15171a;
-    --surface: #1e2125;
-    --surface-2: #262a2f;
-    --border: #33383e;
-    --text: #e8e6e3;
-    --muted: #9aa1a9;
-    --ink: #ecebe8;
-    --outline: #3a3f45;
-    --grid: #5a3a38;
-    --accent: #ef5b5f;
-    --accent-soft: #3a2224;
-    --drawing: #7aa5ff;
-    --success: #4cc27b;
-    --success-soft: #1d3326;
-    --warn: #f0975b;
-    --warn-soft: #3a2a1f;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-    /* Stronger stages get lighter on the dark surface. */
-    --chart-1: #3987e5;
-    --chart-stage-1: #1c5cab;
-    --chart-stage-2: #2a78d6;
-    --chart-stage-3: #5598e7;
-    --chart-stage-4: #86b6ef;
-    --chart-stage-5: #b7d3f6;
-    --chart-track: #232f3d;
-    --heat-0: #2a2e33;
-    --heat-1: #184f95;
-    --heat-2: #256abf;
-    --heat-3: #5598e7;
-    --heat-4: #9ec5f4;
-    color-scheme: dark;
-  }
+/* Dark theme: index.html and src/lib/theme.ts set data-theme from the user's pick or the device setting. */
+:root[data-theme='dark'] {
+  /* Night heavens: deep indigo ink, moonlight, glowing mist. */
+  --bg: #10141c;
+  --surface: #182030;
+  --surface-2: #212a3b;
+  --border: #2f3a4f;
+  --control-border: #737f93;
+  --text: #ede6d6;
+  --muted: #a7b1bf;
+  --ink: #ede6d6;
+  --outline: #3a4558;
+  --grid: #6a3c36;
+  --accent: #ec7360;
+  --accent-soft: #3b2420;
+  --drawing: #6c9bca; /* 天青 */
+  --success: #74b8a1;
+  --success-soft: #19302a;
+  --warn: #e8a462;
+  --warn-soft: #382a1b;
+  --danger: #eea2a4; /* 牡丹粉红 */
+  --on-danger: #1a0d0a;
+  --gold-line: #8c7240;
+  --on-accent: #1a0d0a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.25);
+
+  --sky-top: #0c1322;
+  --sky-mid: #121a29;
+  --sky-glow: rgb(170 190 255 / 0.16);
+  --cloud-fill: #2a364c;
+  --cloud-line: #5d6c86;
+  --mist: rgb(22 30 44 / 0.85);
+  --hero-top: #0f1828;
+  --hero-bottom: #1a2232;
+  --mountain-far: #2d3e5c;
+  --mountain-near: #212d43;
+  --palace: #0b0f17;
+  --palace-light: #f0c46a;
+  --island: #0e1520;
+  --orb-core: #f3ecd6;
+  --orb-halo: rgb(200 210 255 / 0);
+  --crane: #8b98b0;
+
+  /* Stronger stages get lighter on the dark surface. */
+  --chart-1: #6c9bca;
+  --chart-stage-1: #33598a;
+  --chart-stage-2: #4874a6;
+  --chart-stage-3: #6992c2;
+  --chart-stage-4: #91b2d8;
+  --chart-stage-5: #bfd4ea;
+  --chart-track: #232f3d;
+  --heat-0: #262f3e;
+  --heat-1: #33598a;
+  --heat-2: #5582b3;
+  --heat-3: #8fb1d6;
+  --heat-4: #c8daee;
+  color-scheme: dark;
 }
 
 *,
@@ -85,7 +138,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--sky-mid);
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -94,14 +147,34 @@ body {
 
 h1,
 h2 {
-  line-height: 1.2;
+  line-height: 1.15;
   margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+/* Keep figures lining so numbers align in titles like Lesson 1. */
+h1,
+h2,
+.brand__name,
+.cta__title,
+.lesson-card__title {
+  font-variant-numeric: lining-nums;
 }
 h1 {
-  font-size: 1.6rem;
+  font-size: 1.8rem;
 }
 h2 {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
+}
+/* Page titles may carry a small Chinese gloss (aria-hidden) after the English title. */
+.h-zh {
+  margin-left: 0.5rem;
+  font-family: var(--font-han);
+  font-weight: 400;
+  font-size: 0.7em;
+  color: var(--accent);
+  letter-spacing: 0.05em;
 }
 p {
   margin: 0 0 0.75rem;
@@ -120,45 +193,120 @@ a {
   margin: 0.75rem 0;
 }
 .error {
-  color: var(--accent);
+  color: var(--danger);
 }
 
 /* Layout */
 .app {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.app > main {
+  flex: 1;
 }
 .topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 1rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  /* Gold double rule, like the edge of a mounted scroll. */
+  border-bottom: 1px solid var(--gold-line);
+  box-shadow: 0 3px 0 -2px var(--gold-line), var(--shadow);
   position: sticky;
   top: 0;
   z-index: 10;
 }
 .brand {
-  font-weight: 700;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
   text-decoration: none;
   white-space: nowrap;
 }
-.brand span {
+.brand__seal {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-brush);
+  font-size: 1.45rem;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3px color-mix(in srgb, var(--on-accent) 55%, transparent);
+  transform: rotate(-2deg);
+}
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+.topbar__end,
+.topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.topbar__end {
+  justify-self: end;
+}
+.theme-toggle,
+.topbar__link--icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover,
+.topbar__link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.topbar__link {
+  color: var(--muted);
+  text-decoration: none;
+}
+.topbar__account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
+  border-radius: 8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.topbar__link.active {
   color: var(--accent);
-  font-family: var(--font-han);
-  font-size: 1.3rem;
+  background: var(--accent-soft);
 }
 .nav {
   display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 0.25rem;
-  min-width: 0;
-  /* On very narrow screens the links scroll sideways instead of widening the page. */
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .nav a {
   text-decoration: none;
+  min-height: 2.75rem;
   padding: 0.4rem 0.7rem;
   border-radius: 8px;
   color: var(--muted);
@@ -166,18 +314,21 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  white-space: nowrap;
 }
 .nav a:hover {
   background: var(--surface-2);
   color: var(--text);
 }
 .nav a.active {
-  color: var(--text);
-  background: var(--surface-2);
+  color: var(--accent);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--gold-line);
+  border-radius: 8px 8px 2px 2px;
 }
 .badge {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.72rem;
   border-radius: 999px;
   padding: 0 0.45rem;
@@ -187,9 +338,9 @@ a {
 }
 
 .page {
-  max-width: 820px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: 1.75rem 1rem 3rem;
 }
 
 /* Buttons */
@@ -200,14 +351,18 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding: 0.55rem 1rem;
-  border-radius: 10px;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.15s, border-color 0.15s;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--gold-line);
 }
 .btn:hover:not(:disabled) {
   background: var(--surface-2);
@@ -219,7 +374,10 @@ a {
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+  font-weight: 600;
+  /* A thin inner rule gives buttons the look of a carved seal. */
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3px color-mix(in srgb, var(--on-accent) 35%, transparent);
 }
 .btn-primary:hover:not(:disabled) {
   background: var(--accent);
@@ -231,9 +389,9 @@ a {
   color: var(--muted);
 }
 .btn-danger {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-danger);
 }
 :focus-visible {
   outline: 2px solid var(--drawing);
@@ -465,19 +623,48 @@ a {
 
 /* Home */
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   text-align: center;
-  padding: 1rem 0 1.5rem;
+  margin-bottom: 1rem;
+  padding: 2rem 1.5rem 11.5rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--hero-top), var(--hero-bottom));
+  box-shadow: var(--shadow);
+}
+.hero > :not(.hero-scene) {
+  position: relative;
 }
 .hero__glyph {
+  /* Regular script (楷书), the same hand the lessons teach. */
   font-family: var(--font-han);
-  font-size: 4rem;
+  font-size: 5rem;
   color: var(--accent);
-  margin: 0;
-  line-height: 1.1;
+  margin: 0 0 0.25rem;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
 }
 .hero .muted {
   max-width: 34rem;
   margin: 0 auto;
+}
+.hero--compact {
+  padding: 1.5rem 1.5rem 9rem;
+}
+.hero__actions {
+  margin: 1.25rem 0 0;
+}
+/* A larger seal-style button, used once per page for the main action. */
+.btn-seal {
+  min-height: 3rem;
+  padding: 0.7rem 1.6rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+.hero--compact h1 {
+  margin: 0;
 }
 .cta-grid {
   display: grid;
@@ -485,9 +672,12 @@ a {
   gap: 0.75rem;
 }
 .cta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.9rem;
+  row-gap: 0.15rem;
+  align-items: center;
   padding: 1.1rem 1.2rem;
   border-radius: var(--radius);
   text-decoration: none;
@@ -497,12 +687,37 @@ a {
   transition: border-color 0.15s, transform 0.15s;
 }
 .cta:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-2px);
+}
+.cta__seal {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-line);
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-family: var(--font-brush);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.cta--primary {
   border-color: var(--accent);
-  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px var(--accent), var(--shadow);
+}
+.cta--primary .cta__seal {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .cta__title {
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  line-height: 1.1;
 }
 .cta__body {
   color: var(--muted);
@@ -524,6 +739,7 @@ a {
   gap: 0.75rem;
 }
 .lesson-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -536,13 +752,16 @@ a {
   transition: border-color 0.15s;
 }
 .lesson-card:hover {
-  border-color: var(--accent);
+  border-color: var(--gold-line);
 }
 .lesson-card.is-complete {
-  border-color: var(--success);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 .lesson-card__title {
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.1;
 }
 .lesson-card__words {
   font-family: var(--font-han);
@@ -622,7 +841,7 @@ a {
 }
 .step.is-active .step__num {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .lesson-done,
 .empty-state {
@@ -681,7 +900,7 @@ a {
 }
 .segmented button.is-active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 select {
   font: inherit;
@@ -698,32 +917,61 @@ select {
   cursor: pointer;
 }
 
-@media (max-width: 520px) {
-  .brand {
-    font-size: 0;
-  }
-  .brand span {
-    font-size: 1.5rem;
-  }
+@media (max-width: 720px) {
   .topbar {
-    gap: 0.5rem;
-    padding: 0.6rem 0.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.5rem;
+    padding: 0.35rem 0.75rem;
   }
   .nav {
-    gap: 0;
+    grid-area: 2 / 1 / 3 / -1;
   }
-  .nav a {
-    padding: 0.4rem 0.45rem;
-    font-size: 0.92rem;
-    white-space: nowrap;
+  .topbar__account {
+    padding: 0;
+    border-radius: 999px;
   }
-  .nav__account .nav__label {
+  .topbar__account-label {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    min-width: 2.75rem;
+  }
+  .brand__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 1.5rem 1rem 8.5rem;
+  }
+  .hero--compact {
+    padding: 1.25rem 1rem 8.5rem;
+  }
+  .hero__glyph {
+    font-size: 3.8rem;
+  }
+  /* Keep the floating hall in view: anchor the wide scene to the right on narrow screens. */
+  .hero-scene {
+    left: auto;
+    width: 150%;
+  }
+  .nav a {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.92rem;
   }
   h1 {
     font-size: 1.35rem;
@@ -762,6 +1010,10 @@ select {
   margin: 1rem 0;
   padding-bottom: 0.25rem;
 }
+.level-tabs {
+  scrollbar-color: var(--gold-line) transparent;
+  scrollbar-width: thin;
+}
 .level-tab {
   font: inherit;
   font-weight: 600;
@@ -777,8 +1029,9 @@ select {
   cursor: pointer;
 }
 .level-tab.is-active {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--gold-line);
+  background: var(--accent-soft);
+  box-shadow: inset 0 -3px 0 var(--accent);
 }
 .level-tab__meta {
   font-size: 0.75rem;
@@ -787,6 +1040,46 @@ select {
 }
 
 /* Account */
+.app > main:has(> .auth-page) {
+  display: grid;
+  align-items: center;
+}
+.auth-page {
+  width: min(100%, 32rem);
+  padding: clamp(1.25rem, 4vw, 2.75rem) 1rem;
+}
+.auth-panel {
+  padding: clamp(1.125rem, 5vw, 2.25rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.auth-panel__heading {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+.auth-panel__seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+.auth-panel__seal::before,
+.auth-panel__seal::after {
+  content: '';
+  width: 2.75rem;
+  border-top: 1px solid var(--gold-line);
+}
+.auth-panel__heading h1 {
+  font-size: clamp(1.8rem, 5vw, 2.35rem);
+}
+.auth-panel__heading p {
+  max-width: 32ch;
+  margin: 0.5rem auto 0;
+  color: var(--muted);
+}
 .account .field {
   max-width: 28rem;
 }
@@ -794,7 +1087,32 @@ select {
   font-size: 1rem;
 }
 .auth-tabs {
-  margin: 0.25rem 0 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.auth-tabs button {
+  min-height: 2.75rem;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-tabs button:hover {
+  color: var(--text);
+}
+.auth-tabs button[aria-selected='true'] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 .auth-notice {
   max-width: 28rem;
@@ -802,6 +1120,7 @@ select {
   border-radius: 10px;
   background: var(--success-soft);
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 .auth-form {
   display: flex;
@@ -822,9 +1141,10 @@ select {
   font-weight: 400;
   width: 100%;
   min-width: 0;
+  min-height: 3rem;
   padding: 0.55rem 0.75rem;
   border-radius: 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--bg);
   color: var(--text);
 }
@@ -833,6 +1153,14 @@ select {
 }
 .auth-form__submit {
   align-self: flex-start;
+}
+.auth-panel .auth-form__submit {
+  align-self: stretch;
+  min-height: 3rem;
+}
+.auth-panel .link-button {
+  align-self: center;
+  min-height: 2.75rem;
 }
 .auth-form__actions {
   justify-content: flex-start;
@@ -848,11 +1176,13 @@ select {
 .password-input__toggle {
   position: absolute;
   top: 50%;
-  right: 0.35rem;
+  right: 0.125rem;
   transform: translateY(-50%);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   padding: 0.25rem 0.5rem;
   border: 0;
   border-radius: 6px;
@@ -901,10 +1231,12 @@ select {
 }
 .footer {
   text-align: center;
-  padding: 1.5rem 1rem 2rem;
+  padding: 0.5rem 1rem 2rem;
   font-size: 0.85rem;
 }
 .footer a {
+  display: inline-block;
+  padding: 0.75rem 0.5rem;
   color: var(--muted);
 }
 
@@ -1179,16 +1511,16 @@ select {
   height: 1.6rem;
   border-radius: 50%;
   background: var(--surface-2);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.8rem;
   font-weight: 700;
 }
 .week-strip__day.is-active .week-strip__dot {
-  background: var(--accent-soft);
-  box-shadow: inset 0 0 0 2px var(--accent);
+  background: var(--success-soft);
+  box-shadow: inset 0 0 0 2px var(--success);
 }
 .week-strip__day.is-goal .week-strip__dot {
-  background: var(--accent);
+  background: var(--success);
 }
 .week-strip__day.is-today .week-strip__name {
   color: var(--text);
@@ -1529,4 +1861,225 @@ select {
 }
 .heat-legend__note {
   margin-left: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Celestial theme: sky backdrop, hero scene, ornaments                */
+/* ------------------------------------------------------------------ */
+
+/* Fixed sky behind every page. Only transforms animate, so drifting stays on the compositor. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--bg) 100%);
+}
+.sky__glow {
+  position: absolute;
+  top: -20vmax;
+  right: -10vmax;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sky-glow), transparent 65%);
+}
+.sky__band {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 24vh;
+  min-height: 140px;
+  transition: opacity 0.6s;
+}
+.sky__band--high {
+  top: 8vh;
+  opacity: 0.75;
+}
+.sky__band--low {
+  bottom: 4vh;
+  opacity: 0.9;
+}
+.sky__mist {
+  position: absolute;
+  inset: auto 0 0;
+  height: 35vh;
+  background: linear-gradient(180deg, transparent, var(--mist));
+}
+.cloud__body {
+  fill: var(--cloud-fill);
+}
+.cloud__line {
+  fill: none;
+  stroke: var(--cloud-line);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.sky .cloud__body {
+  fill-opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky__band--high {
+    animation: cloud-drift 140s ease-in-out infinite alternate;
+  }
+  .sky__band--low {
+    animation: cloud-drift 100s ease-in-out infinite alternate-reverse;
+  }
+}
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+/* Focus mode (lesson, practice, flashcards): the sky holds still and recedes. */
+.app.is-focus .sky__band {
+  animation-play-state: paused;
+  opacity: 0.35;
+}
+
+/* Hero artwork */
+.hero-scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 230px;
+  z-index: -1;
+  /* The top of the scene dissolves into the sky so it never sits under the text. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+}
+.hero--compact .hero-scene {
+  height: 150px;
+}
+/* The compact banner keeps only the island and cloud sea, so nothing reaches the title or date. */
+.hero--compact .hs-crane,
+.hero--compact .hs-orb,
+.hero--compact .hs-far-hall {
+  display: none;
+}
+.hs-orb-core {
+  stop-color: var(--orb-core);
+}
+.hs-orb-halo {
+  stop-color: var(--orb-halo);
+}
+.hs-far-top {
+  stop-color: var(--mountain-far);
+}
+.hs-far-bottom {
+  stop-color: var(--hero-bottom);
+}
+.crane__body {
+  fill: var(--crane);
+}
+.crane__line {
+  fill: none;
+  stroke: var(--crane);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.crane__crown {
+  fill: var(--accent);
+}
+.hall path,
+.hall circle {
+  fill: var(--palace);
+}
+.hall .hall__light {
+  fill: var(--palace-light);
+}
+.hs-far-hall {
+  opacity: 0.55;
+}
+.hs-island {
+  fill: var(--island);
+}
+.hs-island-edge {
+  fill: none;
+  stroke: var(--gold-line);
+  stroke-width: 1.5;
+}
+.hs-sea {
+  fill: var(--cloud-fill);
+}
+.hs-sea--back {
+  fill: var(--mountain-near);
+}
+.hero-scene .cloud__body {
+  fill: var(--cloud-fill);
+}
+
+/* Only the study cards get inner gold corner brackets, like the frame of a hanging scroll;
+   dashboards and lists stay plain so the ornament doesn't repeat into a wall. */
+.prompt-card,
+.flashcard__face {
+  --corner: var(--gold-line);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner));
+  background-repeat: no-repeat;
+  background-size:
+    14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px,
+    14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px;
+  background-position:
+    top 6px left 6px, top 6px left 6px, top 6px right 6px, top 6px right 6px,
+    bottom 6px left 6px, bottom 6px left 6px, bottom 6px right 6px, bottom 6px right 6px;
+}
+
+/* Completed-lesson seal */
+.seal-stamp {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 5px;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-brush);
+  font-size: 1.25rem;
+  line-height: 1;
+  transform: rotate(3deg);
+  opacity: 0.9;
+}
+.seal-stamp--large {
+  position: static;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0.5rem auto 1rem;
+  font-size: 2.2rem;
+  border-width: 3px;
+}
+
+/* Footer cloud divider */
+.cloud-divider {
+  display: block;
+  width: min(320px, 80%);
+  height: 40px;
+  margin: 0 auto 0.5rem;
+}
+.cloud-divider__line {
+  stroke: var(--gold-line);
+  stroke-width: 1;
+}
+.cloud-divider .cloud__body {
+  fill: var(--surface);
+}
+
+/* Practice paper: the writing canvas sits on warm paper with a cinnabar 米字格 grid. */
+.char-canvas {
+  background: var(--surface);
+  border: 1px solid var(--border);
 }

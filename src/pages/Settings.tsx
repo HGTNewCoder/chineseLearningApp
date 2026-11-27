@@ -1,21 +1,26 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { setPenOnly, usePenOnly } from '../lib/pen';
+import { setThemeChoice, useThemeChoice, type ThemeChoice } from '../lib/theme';
 import { useProgress } from '../state/ProgressContext';
 import { useSync } from '../sync/SyncProvider';
 
 const LENIENCY_LABELS: Record<string, string> = { '0.6': 'Strict', '1': 'Normal', '1.4': 'Relaxed' };
+const THEME_LABELS: Record<ThemeChoice, string> = { system: 'Match device', light: 'Light', dark: 'Dark' };
 
 export function SettingsPage() {
   const { state, updateSettings, resetProgress } = useProgress();
   const { settings } = state;
   const sync = useSync();
   const penOnly = usePenOnly();
+  const themeChoice = useThemeChoice();
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   return (
     <section className="page settings">
-      <h1>Settings</h1>
+      <h1>
+        Settings<span className="h-zh" lang="zh-Hans" aria-hidden="true">设置</span>
+      </h1>
 
       <fieldset className="field">
         <legend>Stroke checking</legend>
@@ -50,6 +55,20 @@ export function SettingsPage() {
 
       <fieldset className="field">
         <legend>Display</legend>
+        <div className="segmented" role="radiogroup" aria-label="Appearance">
+          {(Object.keys(THEME_LABELS) as ThemeChoice[]).map((value) => (
+            <button
+              key={value}
+              role="radio"
+              aria-checked={themeChoice === value}
+              className={themeChoice === value ? 'is-active' : ''}
+              onClick={() => setThemeChoice(value)}
+            >
+              {THEME_LABELS[value]}
+            </button>
+          ))}
+        </div>
+        <p className="hint">Light or dark colours. Also switch with the sun and moon button at the top.</p>
         <label className="checkbox">
           <input type="checkbox" checked={settings.showGrid} onChange={(e) => updateSettings({ showGrid: e.target.checked })} />
           Show practice grid (米字格)

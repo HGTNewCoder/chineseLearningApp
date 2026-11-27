@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Learn to write Chinese characters stroke by stroke. Draw each character and get every stroke checked, with lessons for HSK 1–6." />
-    <meta name="theme-color" content="#c8323a" />
+    <meta name="theme-color" content="#e9eee6" />
+    <script>
+      // Pick light or dark before the first paint (src/lib/theme.ts keeps it in sync afterwards).
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('hanzi-trainer:theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0c1322');
+      })();
+    </script>
     <meta property="og:title" content="Hanzi Trainer" />
     <meta property="og:description" content="Learn to write Chinese characters stroke by stroke." />
     <meta property="og:type" content="website" />
