@@ -12,6 +12,16 @@ export function AboutPage() {
       <h2>Credits</h2>
       <ul>
         <li>
+          Mandarin recordings for the HSK examples and AI research terms were synthesized with{' '}
+          <a href="https://huggingface.co/myshell-ai/MeloTTS-Chinese">MeloTTS Chinese</a> (MIT License).
+        </li>
+        <li>
+          Dictionary radicals come from the primary radical-stroke index in{' '}
+          <a href="https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip">Unicode 17 Unihan</a> and{' '}
+          <a href="https://www.unicode.org/Public/17.0.0/ucd/CJKRadicals.txt">CJKRadicals</a>, under the{' '}
+          <a href={`${base}UNICODE-LICENSE.txt`}>Unicode License</a>.
+        </li>
+        <li>
           Stroke checking and animation: <a href="https://hanziwriter.org">Hanzi Writer</a> (MIT License).
         </li>
         <li>

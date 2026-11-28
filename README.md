@@ -3,6 +3,9 @@
 A web app for learning to write Chinese characters. It shows you the English meaning and pinyin, you draw the characters with your mouse (or finger), and it checks every stroke's shape, direction and order.
 
 - **Lessons:** 500 lessons covering HSK 1–6 (4,991 words, 10 per lesson). Each word goes through four steps: watch the animation, step through it stroke by stroke, trace it, then write it from memory.
+- During the Watch step, open **Words in context** on selected words to hear Mandarin sentences, dialogues and short passages with pinyin and Vietnamese notes. Open **Character radicals** to see the dictionary radical of each HSK character and its meaning in Vietnamese.
+- **Roadmap to AI Researcher** is an optional track under Lessons. Study Mandarin terms for machine learning, listen to their pronunciation, trace their characters and practice recall. Topic completion is saved separately from HSK reviews.
+- The **AI vocabulary bank** includes the 16 study terms and 16 additional reference terms. Filter by topic or search in Chinese, pinyin, English or Vietnamese.
 - **Practice:** spaced-repetition review (Leitner boxes, 0/1/3/7/14 days). A word passes with at most one mistake per character, and missed words come back at the end of the session.
 - **Daily goal and streaks:** track words per day and consecutive days practiced.
 - **Accounts and sync (optional):** sign up with a display name, email and password to back up progress and use it on any device. Progress is local-first, so the app works fully without an account and offline.

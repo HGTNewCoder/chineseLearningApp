@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ai-data",
+    "title": "Data and models",
+    "zh": "数据与模型",
+    "description": "Describe the inputs, labels and predictions in a machine-learning experiment.",
+    "terms": [
+      {
+        "hanzi": "数据集",
+        "pinyin": "shùjùjí",
+        "english": "Dataset",
+        "vietnamese": "Tập dữ liệu gồm nhiều mẫu dùng cho một nhiệm vụ học máy.",
+        "example": "我们收集了一个新的数据集。",
+        "translation": "Chúng tôi đã thu thập một tập dữ liệu mới."
+      },
+      {
+        "hanzi": "特征",
+        "pinyin": "tèzhēng",
+        "english": "Feature",
+        "vietnamese": "Đặc trưng là thuộc tính của một mẫu, chẳng hạn chiều cao hoặc màu sắc.",
+        "example": "这个模型使用了三个特征。",
+        "translation": "Mô hình này sử dụng ba đặc trưng."
+      },
+      {
+        "hanzi": "标签",
+        "pinyin": "biāoqiān",
+        "english": "Label",
+        "vietnamese": "Nhãn là đáp án hoặc giá trị đích gắn với một mẫu dữ liệu.",
+        "example": "每张图片都有一个标签。",
+        "translation": "Mỗi hình ảnh đều có một nhãn."
+      },
+      {
+        "hanzi": "模型",
+        "pinyin": "móxíng",
+        "english": "Model",
+        "vietnamese": "Mô hình học quan hệ từ dữ liệu để đưa ra dự đoán cho mẫu mới.",
+        "example": "模型根据输入预测价格。",
+        "translation": "Mô hình dự đoán giá dựa trên đầu vào."
+      }
+    ]
+  },
+  {
+    "id": "ai-training",
+    "title": "Training a network",
+    "zh": "网络训练",
+    "description": "Explain how a neural network measures error and updates its parameters.",
+    "terms": [
+      {
+        "hanzi": "损失函数",
+        "pinyin": "sǔnshī hánshù",
+        "english": "Loss function",
+        "vietnamese": "Hàm mất mát cho biết dự đoán sai lệch bao nhiêu so với giá trị đích.",
+        "example": "我们用损失函数衡量预测误差。",
+        "translation": "Chúng tôi dùng hàm mất mát để đo sai số dự đoán."
+      },
+      {
+        "hanzi": "反向传播",
+        "pinyin": "fǎnxiàng chuánbō",
+        "english": "Backpropagation",
+        "vietnamese": "Lan truyền ngược dùng quy tắc dây chuyền để tính gradient từ đầu ra ngược về các lớp trước.",
+        "example": "反向传播计算各层参数的梯度。",
+        "translation": "Lan truyền ngược tính gradient của các tham số ở mỗi lớp."
+      },
+      {
+        "hanzi": "梯度下降",
+        "pinyin": "tīdù xiàjiàng",
+        "english": "Gradient descent",
+        "vietnamese": "Hạ gradient cập nhật tham số theo hướng ngược với gradient để giảm hàm mục tiêu.",
+        "example": "我们用梯度下降更新参数。",
+        "translation": "Chúng tôi dùng hạ gradient để cập nhật các tham số."
+      },
+      {
+        "hanzi": "学习率",
+        "pinyin": "xuéxílǜ",
+        "english": "Learning rate",
+        "vietnamese": "Tốc độ học điều chỉnh độ lớn của mỗi bước cập nhật tham số.",
+        "example": "学习率太高时，训练可能不稳定。",
+        "translation": "Khi tốc độ học quá cao, quá trình huấn luyện có thể thiếu ổn định."
+      }
+    ]
+  },
+  {
+    "id": "ai-transformers",
+    "title": "Transformers and attention",
+    "zh": "注意力机制",
+    "description": "Read the terms used to describe a Transformer's attention layers and sequence order.",
+    "terms": [
+      {
+        "hanzi": "Transformer 架构",
+        "pinyin": "Transformer jiàgòu",
+        "english": "Transformer architecture",
+        "vietnamese": "Kiến trúc Transformer dùng cơ chế chú ý. Trong văn liệu tiếng Trung, tên Transformer thường giữ nguyên bằng tiếng Anh. 架构 nghĩa là kiến trúc.",
+        "example": "这个语言模型采用了 Transformer 架构。",
+        "translation": "Mô hình ngôn ngữ này sử dụng kiến trúc Transformer."
+      },
+      {
+        "hanzi": "自注意力",
+        "pinyin": "zì zhùyìlì",
+        "english": "Self-attention",
+        "vietnamese": "Cơ chế tự chú ý cho phép một vị trí kết hợp thông tin từ các vị trí trong cùng chuỗi.",
+        "example": "自注意力可以捕捉词与词之间的关系。",
+        "translation": "Cơ chế tự chú ý có thể nắm bắt quan hệ giữa các từ."
+      },
+      {
+        "hanzi": "多头注意力",
+        "pinyin": "duōtóu zhùyìlì",
+        "english": "Multi-head attention",
+        "vietnamese": "Cơ chế chú ý đa đầu tính nhiều phép chú ý song song rồi kết hợp các kết quả.",
+        "example": "这一层使用多头注意力。",
+        "translation": "Lớp này sử dụng cơ chế chú ý đa đầu."
+      },
+      {
+        "hanzi": "位置编码",
+        "pinyin": "wèizhì biānmǎ",
+        "english": "Positional encoding",
+        "vietnamese": "Mã hóa vị trí cung cấp thông tin về thứ tự của các phần tử trong chuỗi.",
+        "example": "位置编码为模型提供顺序信息。",
+        "translation": "Mã hóa vị trí cung cấp thông tin thứ tự cho mô hình."
+      }
+    ]
+  },
+  {
+    "id": "ai-evaluation",
+    "title": "Reading research results",
+    "zh": "实验评估",
+    "description": "Compare models and explain what an experiment actually measures.",
+    "terms": [
+      {
+        "hanzi": "验证集",
+        "pinyin": "yànzhèngjí",
+        "english": "Validation set",
+        "vietnamese": "Tập xác thực giúp chọn mô hình hoặc điều chỉnh siêu tham số trước khi đánh giá trên tập kiểm thử.",
+        "example": "我们在验证集上选择学习率。",
+        "translation": "Chúng tôi chọn tốc độ học dựa trên kết quả ở tập xác thực."
+      },
+      {
+        "hanzi": "基线模型",
+        "pinyin": "jīxiàn móxíng",
+        "english": "Baseline model",
+        "vietnamese": "Mô hình cơ sở là mốc so sánh để đánh giá một phương pháp mới.",
+        "example": "先报告基线模型的准确率。",
+        "translation": "Trước tiên, hãy báo cáo độ chính xác của mô hình cơ sở."
+      },
+      {
+        "hanzi": "消融实验",
+        "pinyin": "xiāoróng shíyàn",
+        "english": "Ablation study",
+        "vietnamese": "Thí nghiệm loại bỏ hoặc thay đổi từng thành phần để đánh giá đóng góp của thành phần đó.",
+        "example": "消融实验比较了移除注意力层前后的结果。",
+        "translation": "Thí nghiệm so sánh kết quả trước và sau khi bỏ lớp chú ý."
+      },
+      {
+        "hanzi": "泛化能力",
+        "pinyin": "fànhuà nénglì",
+        "english": "Generalization ability",
+        "vietnamese": "Khả năng khái quát hóa thể hiện qua cách mô hình hoạt động trên dữ liệu chưa thấy khi huấn luyện.",
+        "example": "测试集帮助我们评估模型的泛化能力。",
+        "translation": "Tập kiểm thử giúp chúng tôi đánh giá khả năng khái quát hóa của mô hình."
+      }
+    ]
+  }
+]

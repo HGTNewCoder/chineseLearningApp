@@ -1,4 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { HeroScene } from '../components/Celestial';
+import { StudyLink } from '../components/StudyLink';
 import { LEVELS, lessonsForLevel } from '../lib/vocab';
 import { useProgress } from '../state/ProgressContext';
 
@@ -17,12 +19,17 @@ export function LessonsPage() {
   };
 
   return (
-    <section className="page">
-      <h1>
-        Lessons<span className="h-zh" lang="zh-Hans" aria-hidden="true">课程</span>
-      </h1>
-      <p className="muted">Each lesson teaches 10 words: watch, step through the strokes, trace, then write from memory.</p>
+    <section className="page library">
+      <header className="hero hero--compact library__header">
+        <HeroScene />
+        <h1>Lessons<span className="h-zh" lang="zh-Hans" aria-hidden="true">课程</span></h1>
+        <p className="muted">Choose an HSK level and learn to write each character, stroke by stroke.</p>
+      </header>
 
+      <div className="library__routes">
+        <h2>HSK curriculum</h2>
+        <StudyLink to="/roadmap/ai">Roadmap to AI Researcher</StudyLink>
+      </div>
       <div className="level-tabs" role="tablist" aria-label="HSK level">
         {LEVELS.map((level) => {
           const { total, done } = levelProgress(level);

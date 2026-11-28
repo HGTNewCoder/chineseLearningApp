@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PromptCard } from '../components/PromptCard';
+import { StudyLink } from '../components/StudyLink';
+import { RadicalNotes } from '../components/RadicalNotes';
 import { ResultBanner } from '../components/ResultBanner';
 import { StrokeStepper } from '../components/StrokeStepper';
+import { WordContextNotes } from '../components/WordContextNotes';
 import { WordWriter, type WordWriterHandle } from '../components/WordWriter';
 import { isPass } from '../lib/srs';
 import type { Lesson } from '../lib/types';
@@ -138,9 +141,7 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   return (
     <section className="page lesson">
       <header className="lesson__header">
-        <Link to="/lessons" className="back-link">
-          ← Lessons
-        </Link>
+        <StudyLink to={'/lessons?hsk=' + lesson.hsk} back>Lessons</StudyLink>
         <h1>{lesson.title}</h1>
         <p className="muted">
           Word {wordIndex + 1} of {lesson.wordIds.length}
@@ -191,6 +192,8 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
                 Stroke by stroke →
               </button>
             </div>
+            <WordContextNotes key={wordId} word={wordId} />
+            <RadicalNotes key={'radicals-' + wordId} hanzi={word.hanzi} />
           </>
         )}
 

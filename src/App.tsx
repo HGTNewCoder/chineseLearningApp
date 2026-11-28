@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { CloudDivider, SkyBackdrop } from './components/Celestial';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -9,18 +9,22 @@ import { AccountPage } from './pages/Account';
 import { DeckEditorPage } from './pages/DeckEditor';
 import { FlashcardsPage } from './pages/Flashcards';
 import { HomePage } from './pages/Home';
-import { LessonPage } from './pages/Lesson';
 import { LessonsPage } from './pages/Lessons';
 import { PracticePage } from './pages/Practice';
 import { SettingsPage } from './pages/Settings';
 import { useProgress } from './state/ProgressContext';
 import { useSync } from './sync/SyncProvider';
 
+const AiRoadmapPage = lazy(() => import('./pages/AiRoadmap').then((module) => ({ default: module.AiRoadmapPage })));
+const LessonPage = lazy(() => import('./pages/Lesson').then((module) => ({ default: module.LessonPage })));
+
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const params = new URLSearchParams(search);
+  const topic = pathname === '/roadmap/ai' ? params.get('topic') ?? params.get('view') : '';
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, topic]);
   return null;
 }
 
@@ -58,7 +62,7 @@ export function App() {
   const due = Object.values(state.srs).filter((c) => isDue(c, now)).length;
   const { pathname } = useLocation();
   // While writing, the sky stops drifting and fades back so nothing competes with the canvas.
-  const focus = /^\/(lessons\/[^/]+|practice|flashcards)/.test(pathname);
+  const focus = /^\/(lessons\/[^/]+|practice|flashcards|roadmap\/ai)/.test(pathname);
 
   return (
     <div className={`app${focus ? ' is-focus' : ''}`}>
@@ -105,7 +109,16 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/lessons" element={<LessonsPage />} />
-            <Route path="/lessons/:lessonId" element={<LessonPage />} />
+            <Route path="/lessons/:lessonId" element={
+              <Suspense fallback={<p className="page muted" role="status">Loading lesson…</p>}>
+                <LessonPage />
+              </Suspense>
+            } />
+            <Route path="/roadmap/ai" element={
+              <Suspense fallback={<p className="page muted" role="status">Loading roadmap…</p>}>
+                <AiRoadmapPage />
+              </Suspense>
+            } />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/flashcards" element={<FlashcardsPage />} />
             <Route path="/flashcards/decks/new" element={<DeckEditorPage />} />

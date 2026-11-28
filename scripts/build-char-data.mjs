@@ -1,4 +1,4 @@
-// Copies stroke data for every character in public/vocab/*.json from
+// Copies stroke data for HSK vocabulary and AI roadmap terms from
 // hanzi-writer-data into public/char-data/ (plus its license) so the app
 // works offline. Runs automatically before `npm run dev` and `npm run build`.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
@@ -16,6 +16,12 @@ const words = readdirSync(vocabDir)
   .filter((f) => /^hsk\d+\.json$/.test(f))
   .flatMap((f) => JSON.parse(readFileSync(join(vocabDir, f), 'utf8')));
 const chars = new Set(words.flatMap((w) => [...w.hanzi]));
+const roadmap = JSON.parse(readFileSync(join(root, 'src/data/ai-roadmap.json'), 'utf8'));
+for (const topic of roadmap) {
+  for (const term of topic.terms) {
+    for (const char of term.hanzi.match(/\p{Script=Han}/gu) ?? []) chars.add(char);
+  }
+}
 
 mkdirSync(outDir, { recursive: true });
 const missing = [];

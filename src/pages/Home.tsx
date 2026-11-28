@@ -38,8 +38,7 @@ export function HomePage() {
           </p>
           <h1>Learn to write Chinese, stroke by stroke</h1>
           <p className="muted">
-            See the English and pinyin, then draw the characters with your mouse or finger. Every stroke is checked
-            against the real stroke order.
+            Follow the HSK lessons from your first character to level six. Watch each stroke, then write it yourself.
           </p>
           {nextLesson && (
             <p className="hero__actions">
@@ -106,6 +105,11 @@ export function HomePage() {
           </span>
           <span className="cta__title">Flashcards</span>
           <span className="cta__body">Study your own word decks</span>
+        </Link>
+        <Link to="/roadmap/ai" className="cta">
+          <span className="cta__seal" lang="zh-Hans" aria-hidden="true">研</span>
+          <span className="cta__title">Roadmap to AI Researcher</span>
+          <span className="cta__body">Study the Chinese vocabulary of AI research.</span>
         </Link>
       </div>
 

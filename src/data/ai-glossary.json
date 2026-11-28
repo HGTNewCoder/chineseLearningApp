@@ -1,0 +1,26 @@
+{
+  "ai-data": [
+    ["训练集", "xùnliànjí", "Training set", "Tập dữ liệu dùng để học các tham số của mô hình."],
+    ["测试集", "cèshìjí", "Test set", "Tập kiểm tra dành cho đánh giá cuối cùng sau khi chọn mô hình."],
+    ["嵌入", "qiànrù", "Embedding", "Cách biểu diễn một đối tượng bằng véc-tơ, chẳng hạn biểu diễn một từ trong không gian nhiều chiều."],
+    ["标注", "biāozhù", "Annotation", "Việc gắn nhãn hoặc ghi chú dữ liệu để phục vụ huấn luyện và đánh giá."]
+  ],
+  "ai-training": [
+    ["梯度", "tīdù", "Gradient", "Véc-tơ các đạo hàm riêng cho biết hàm thay đổi thế nào khi từng tham số thay đổi."],
+    ["优化器", "yōuhuàqì", "Optimizer", "Thuật toán cập nhật tham số để giảm hàm mất mát."],
+    ["微调", "wēitiáo", "Fine-tuning", "Tiếp tục huấn luyện một mô hình đã học trước để thích nghi với tác vụ hoặc dữ liệu mới."],
+    ["过拟合", "guònǐhé", "Overfitting", "Hiện tượng mô hình học quá sát dữ liệu huấn luyện nên dự đoán kém trên dữ liệu mới."]
+  ],
+  "ai-transformers": [
+    ["编码器", "biānmǎqì", "Encoder", "Thành phần biến đầu vào thành biểu diễn để mô hình xử lý."],
+    ["解码器", "jiěmǎqì", "Decoder", "Thành phần tạo đầu ra từ biểu diễn đã học, chẳng hạn sinh từng phần của một câu."],
+    ["注意力权重", "zhùyìlì quánzhòng", "Attention weights", "Các hệ số xác định mức đóng góp của từng vị trí khi tổng hợp thông tin."],
+    ["上下文窗口", "shàngxiàwén chuāngkǒu", "Context window", "Số lượng token mà mô hình có thể xét trong một ngữ cảnh."]
+  ],
+  "ai-evaluation": [
+    ["准确率", "zhǔnquèlǜ", "Accuracy", "Tỷ lệ dự đoán đúng trên toàn bộ mẫu được đánh giá."],
+    ["召回率", "zhàohuílǜ", "Recall", "Tỷ lệ mẫu dương tính thực sự được mô hình tìm thấy."],
+    ["精确率", "jīngquèlǜ", "Precision", "Tỷ lệ mẫu dương tính thực sự trong số các mẫu được dự đoán là dương tính."],
+    ["可复现性", "kě fùxiànxìng", "Reproducibility", "Khả năng tái tạo kết quả nghiên cứu khi thực hiện lại thí nghiệm."]
+  ]
+}

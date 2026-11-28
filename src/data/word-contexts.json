@@ -1,0 +1,222 @@
+[
+  {
+    "id": "two-books",
+    "kind": "Sentence",
+    "title": "Whose book is it?",
+    "words": ["这","是","我","的","书","那","你"],
+    "chinese": "这是我的书，那是你的书。",
+    "pinyin": "Zhè shì wǒ de shū, nà shì nǐ de shū.",
+    "vietnamese": "Đây là sách của tôi, kia là sách của bạn.",
+    "note": "的 đứng giữa người sở hữu và đồ vật. 我的书 là “sách của tôi”."
+  },
+  {
+    "id": "tea-counter",
+    "kind": "Dialogue",
+    "title": "At the tea counter",
+    "words": ["你","有","茶","吗","这","的"],
+    "chinese": "你有茶吗？\n有，这是你的茶。",
+    "pinyin": "Nǐ yǒu chá ma?\nYǒu, zhè shì nǐ de chá.",
+    "vietnamese": "Bạn có trà không?\nCó, đây là trà của bạn.",
+    "note": "Thêm 吗 vào cuối câu kể để hỏi có hay không. Có thể đáp ngắn gọn bằng chính động từ 有."
+  },
+  {
+    "id": "after-class",
+    "kind": "Passage",
+    "title": "After class",
+    "words": ["我们","都","是","学生","了","一起","去"],
+    "chinese": "我们都是学生。下课了，我们一起去吃饭。",
+    "pinyin": "Wǒmen dōu shì xuésheng. Xiàkè le, wǒmen yìqǐ qù chīfàn.",
+    "vietnamese": "Chúng tôi đều là học sinh. Tan học rồi, chúng tôi cùng đi ăn.",
+    "note": "都 đứng trước động từ và cho biết điều được nói đến đúng với tất cả mọi người trong nhóm."
+  },
+  {
+    "id": "at-the-station",
+    "kind": "Dialogue",
+    "title": "Meeting at the station",
+    "words": ["在","我","你","等","到"],
+    "chinese": "你在哪儿？\n我在车站等你。你到了吗？",
+    "pinyin": "Nǐ zài nǎr?\nWǒ zài chēzhàn děng nǐ. Nǐ dào le ma?",
+    "vietnamese": "Bạn đang ở đâu?\nTôi đang đợi bạn ở trạm xe. Bạn đến chưa?",
+    "note": "在车站 đứng trước 等 để nói hành động “đợi” diễn ra ở đâu. 到了 diễn tả việc đã đến nơi."
+  },
+  {
+    "id": "a-good-idea",
+    "kind": "Sentence",
+    "title": "Choosing a plan",
+    "words": ["一","个","很","好","办法"],
+    "chinese": "这是一个很好的办法。",
+    "pinyin": "Zhè shì yí ge hěn hǎo de bànfǎ.",
+    "vietnamese": "Đây là một cách rất hay.",
+    "note": "个 là lượng từ trong 一个办法. Cụm 很好的 bổ nghĩa cho 办法."
+  },
+  {
+    "id": "warm-water",
+    "kind": "Sentence",
+    "title": "Ordering a drink",
+    "words": ["今天","不","热","想","喝","水"],
+    "chinese": "今天不热，我不想喝冰水。",
+    "pinyin": "Jīntiān bú rè, wǒ bù xiǎng hē bīngshuǐ.",
+    "vietnamese": "Hôm nay trời không nóng, tôi không muốn uống nước đá.",
+    "note": "不 thường đọc thành bú trước thanh bốn như trong 不热. Trước 想, từ này vẫn đọc là bù."
+  },
+  {
+    "id": "bookshop",
+    "kind": "Dialogue",
+    "title": "In a bookshop",
+    "words": ["想","买","本","书","看","什么","喜欢"],
+    "chinese": "我想买一本书。\n你想看什么书？\n我喜欢看故事书。",
+    "pinyin": "Wǒ xiǎng mǎi yì běn shū.\nNǐ xiǎng kàn shénme shū?\nWǒ xǐhuan kàn gùshishū.",
+    "vietnamese": "Tôi muốn mua một cuốn sách.\nBạn muốn đọc sách gì?\nTôi thích đọc truyện.",
+    "note": "本 là lượng từ dùng để đếm sách. Trong 什么书, từ hỏi đứng ngay trước danh từ."
+  },
+  {
+    "id": "coworkers",
+    "kind": "Passage",
+    "title": "Weekend plans",
+    "words": ["他","她","和","工作","周末","也","做"],
+    "chinese": "他和她是同事。他们每天一起工作，周末有时也一起做饭。",
+    "pinyin": "Tā hé tā shì tóngshì. Tāmen měitiān yìqǐ gōngzuò, zhōumò yǒushí yě yìqǐ zuòfàn.",
+    "vietnamese": "Anh ấy và cô ấy là đồng nghiệp. Họ làm việc cùng nhau mỗi ngày, cuối tuần đôi khi còn nấu ăn cùng nhau.",
+    "note": "他 và 她 viết khác nhau nhưng đều đọc là tā. 也 bổ sung một hoạt động nữa của hai người."
+  },
+  {
+    "id": "class-begins",
+    "kind": "Sentence",
+    "title": "Starting class",
+    "words": ["老师","已经","来","现在","就","开始","吧"],
+    "chinese": "老师已经来了，我们现在就开始上课吧。",
+    "pinyin": "Lǎoshī yǐjīng lái le, wǒmen xiànzài jiù kāishǐ shàngkè ba.",
+    "vietnamese": "Thầy giáo đã đến rồi, chúng ta bắt đầu học ngay bây giờ nhé.",
+    "note": "已经…了 cho biết một việc đã xảy ra. Trợ từ 吧 làm lời đề nghị nhẹ nhàng hơn."
+  },
+  {
+    "id": "after-the-rain",
+    "kind": "Passage",
+    "title": "Waiting out the rain",
+    "words": ["因为","下雨","以后","才","散步"],
+    "chinese": "因为下雨，我们没有出门。雨停了以后，我们才出去散步。",
+    "pinyin": "Yīnwèi xiàyǔ, wǒmen méiyǒu chūmén. Yǔ tíng le yǐhòu, wǒmen cái chūqù sànbù.",
+    "vietnamese": "Vì trời mưa, chúng tôi không ra ngoài. Chỉ sau khi mưa tạnh, chúng tôi mới đi dạo.",
+    "note": "Trong cấu trúc 以后…才…, 才 nhấn mạnh phải đến thời điểm đó hành động mới diễn ra."
+  },
+  {
+    "id": "change-trains",
+    "kind": "Dialogue",
+    "title": "Asking for directions",
+    "words": ["可以","先","再","坐","地铁"],
+    "chinese": "我可以在这儿换车吗？\n可以，先下车，再坐地铁。",
+    "pinyin": "Wǒ kěyǐ zài zhèr huànchē ma?\nKěyǐ, xiān xiàchē, zài zuò dìtiě.",
+    "vietnamese": "Tôi có thể đổi xe ở đây không?\nĐược, hãy xuống xe trước rồi đi tàu điện ngầm.",
+    "note": "先…再… sắp xếp hai hành động theo thứ tự. 再 ở đây có nghĩa là “rồi sau đó”."
+  },
+  {
+    "id": "a-new-character",
+    "kind": "Sentence",
+    "title": "A new character",
+    "words": ["如果","不","认识","字","就","问"],
+    "chinese": "如果你不认识这个字，就问老师。",
+    "pinyin": "Rúguǒ nǐ bú rènshi zhège zì, jiù wèn lǎoshī.",
+    "vietnamese": "Nếu bạn không biết chữ này thì hãy hỏi giáo viên.",
+    "note": "如果 nêu điều kiện. 就 mở đầu vế nói về hành động tương ứng với điều kiện đó."
+  },
+  {
+    "id": "packing-a-bag",
+    "kind": "Passage",
+    "title": "Packing a schoolbag",
+    "words": ["把","又","检查","遍","发现","带"],
+    "chinese": "我把书放进书包，又检查了一遍。到了学校才发现，我忘了带笔。",
+    "pinyin": "Wǒ bǎ shū fàngjìn shūbāo, yòu jiǎnchá le yí biàn. Dào le xuéxiào cái fāxiàn, wǒ wàng le dài bǐ.",
+    "vietnamese": "Tôi cho sách vào cặp rồi kiểm tra lại một lượt. Đến trường tôi mới phát hiện mình quên mang bút.",
+    "note": "把 đưa đồ vật chịu tác động lên trước động từ. 一遍 là một lượt thực hiện hành động từ đầu đến cuối."
+  },
+  {
+    "id": "reading-a-map",
+    "kind": "Dialogue",
+    "title": "Reading a map",
+    "words": ["地图","怎么","用","先","位置","跟","走"],
+    "chinese": "这张地图怎么用？\n先找到我们的位置，再跟着蓝线走。",
+    "pinyin": "Zhè zhāng dìtú zěnme yòng?\nXiān zhǎodào wǒmen de wèizhi, zài gēnzhe lánxiàn zǒu.",
+    "vietnamese": "Bản đồ này dùng thế nào?\nTrước tiên hãy tìm vị trí của chúng ta, rồi đi theo đường màu xanh lam.",
+    "note": "跟着 ở đây có nghĩa là “đi theo”. 着 cho biết việc bám theo đường chỉ dẫn diễn ra trong lúc đi."
+  },
+  {
+    "id": "library-card",
+    "kind": "Sentence",
+    "title": "Borrowing library books",
+    "words": ["通过","手机","能","借","不过","要"],
+    "chinese": "通过手机就能借书，不过还书时要带上借书证。",
+    "pinyin": "Tōngguò shǒujī jiù néng jiè shū, búguò huán shū shí yào dàishang jièshūzhèng.",
+    "vietnamese": "Bạn có thể mượn sách bằng điện thoại, nhưng khi trả phải mang theo thẻ mượn sách.",
+    "note": "通过 nêu phương thức thực hiện. 还 trong 还书 đọc là huán, nghĩa là “trả lại”."
+  },
+  {
+    "id": "weather-plans",
+    "kind": "Passage",
+    "title": "A change of venue",
+    "words": ["活动","天气","突然","情况","最后","决定","继续"],
+    "chinese": "活动开始前，天气突然变了。我们讨论了情况，最后决定在室内继续。",
+    "pinyin": "Huódòng kāishǐ qián, tiānqì tūrán biàn le. Wǒmen tǎolùn le qíngkuàng, zuìhòu juédìng zài shìnèi jìxù.",
+    "vietnamese": "Trước khi hoạt động bắt đầu, thời tiết đột nhiên thay đổi. Chúng tôi bàn bạc tình hình và cuối cùng quyết định tiếp tục ở trong nhà.",
+    "note": "突然 chỉ sự thay đổi bất ngờ. 最后 giới thiệu quyết định được đưa ra sau khi bàn bạc."
+  },
+  {
+    "id": "restoring-a-photo",
+    "kind": "Dialogue",
+    "title": "Restoring a photograph",
+    "words": ["照片","如何","处理","保留","调整"],
+    "chinese": "这张照片该如何处理？\n先保留原件，再调整亮度。",
+    "pinyin": "Zhè zhāng zhàopiàn gāi rúhé chǔlǐ?\nXiān bǎoliú yuánjiàn, zài tiáozhěng liàngdù.",
+    "vietnamese": "Nên xử lý bức ảnh này như thế nào?\nHãy giữ lại bản gốc trước rồi điều chỉnh độ sáng.",
+    "note": "如何 là cách hỏi “như thế nào” trong văn viết hoặc lời nói trang trọng. 处理 chỉ việc xử lý đối tượng được nêu."
+  },
+  {
+    "id": "the-archive",
+    "kind": "Passage",
+    "title": "Building an archive",
+    "words": ["来自","信息","资料","系统","记录","整理"],
+    "chinese": "我们整理了来自各地的信息，并把资料录入系统。现在大家都能查到这些记录。",
+    "pinyin": "Wǒmen zhěnglǐ le láizì gèdì de xìnxī, bìng bǎ zīliào lùrù xìtǒng. Xiànzài dàjiā dōu néng chádào zhèxiē jìlù.",
+    "vietnamese": "Chúng tôi tổng hợp thông tin từ nhiều nơi rồi nhập tư liệu vào hệ thống. Giờ đây ai cũng có thể tra được những bản ghi này.",
+    "note": "来自各地的 bổ nghĩa cho 信息 và cho biết nguồn thông tin. 到 trong 查到 nhấn mạnh kết quả tra cứu."
+  },
+  {
+    "id": "project-goals",
+    "kind": "Sentence",
+    "title": "Reviewing a project",
+    "words": ["目标","达到","需要","定期","根据","计划"],
+    "chinese": "要达到目标，我们需要定期检查进度，并根据结果调整计划。",
+    "pinyin": "Yào dádào mùbiāo, wǒmen xūyào dìngqī jiǎnchá jìndù, bìng gēnjù jiéguǒ tiáozhěng jìhuà.",
+    "vietnamese": "Để đạt mục tiêu, chúng ta cần kiểm tra tiến độ định kỳ và điều chỉnh kế hoạch dựa trên kết quả.",
+    "note": "达到 đi với mục tiêu hoặc mức độ đạt được. 根据 giới thiệu căn cứ dùng để điều chỉnh kế hoạch."
+  },
+  {
+    "id": "reporting-live",
+    "kind": "Passage",
+    "title": "Reporting from the scene",
+    "words": ["现场","采访","报道","媒体"],
+    "chinese": "记者赶到现场时，采访刚刚开始。她先核实消息，再把报道发给媒体。",
+    "pinyin": "Jìzhě gǎndào xiànchǎng shí, cǎifǎng gānggāng kāishǐ. Tā xiān héshí xiāoxi, zài bǎ bàodào fāgěi méitǐ.",
+    "vietnamese": "Khi phóng viên đến hiện trường, buổi phỏng vấn vừa bắt đầu. Cô xác minh thông tin trước rồi gửi bài cho cơ quan truyền thông.",
+    "note": "现场 là nơi sự việc đang diễn ra. 核实 nhấn mạnh việc đối chiếu để xác nhận thông tin là đúng."
+  },
+  {
+    "id": "network-outage",
+    "kind": "Dialogue",
+    "title": "A network outage",
+    "words": ["网络","或许","检查","恢复"],
+    "chinese": "网络怎么断了？\n管理员正在检查线路，或许很快就能恢复。",
+    "pinyin": "Wǎngluò zěnme duàn le?\nGuǎnlǐyuán zhèngzài jiǎnchá xiànlù, huòxǔ hěn kuài jiù néng huīfù.",
+    "vietnamese": "Sao mạng lại bị ngắt?\nQuản trị viên đang kiểm tra đường truyền, có lẽ mạng sẽ sớm hoạt động trở lại.",
+    "note": "正在 diễn tả hành động đang diễn ra. 或许 cho biết người nói chỉ phỏng đoán việc khôi phục mạng."
+  },
+  {
+    "id": "team-vote",
+    "kind": "Sentence",
+    "title": "Choosing a team captain",
+    "words": ["队伍","成员","投票","方式"],
+    "chinese": "队伍的成员用投票的方式选出了新队长。",
+    "pinyin": "Duìwu de chéngyuán yòng tóupiào de fāngshì xuǎnchū le xīn duìzhǎng.",
+    "vietnamese": "Các thành viên trong đội đã bầu đội trưởng mới bằng hình thức bỏ phiếu.",
+    "note": "用…的方式 có nghĩa là “bằng hình thức…”. 出 trong 选出 nhấn mạnh kết quả lựa chọn."
+  }
+]

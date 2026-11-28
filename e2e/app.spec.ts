@@ -107,6 +107,33 @@ test('walks through a word stroke by stroke', async ({ page }) => {
   await expect(page.getByText('Character 2 of 2 · Stroke 1 of 5')).toBeVisible();
 });
 
+test('listens to a contextual example and inspects a dictionary radical during a lesson', async ({ page }) => {
+  await page.goto('/lessons/hsk1-1');
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.getByRole('button', { name: '的', exact: true }).click();
+  await page.getByText('Words in context', { exact: true }).click();
+  const examples = page.locator('.context-notes');
+  await expect(examples.getByText('Đây là sách của tôi, kia là sách của bạn.')).toBeVisible();
+  await examples.getByLabel('Example').selectOption({ label: 'Dialogue · At the tea counter' });
+  await expect(examples.getByText(/Bạn có trà không/)).toBeVisible();
+  const player = examples.locator('audio');
+  await player.evaluate((audio: HTMLAudioElement) => audio.play());
+  await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+  await page.context().setOffline(true);
+  await examples.locator('summary').click();
+  await expect(player).toHaveCount(0);
+  await examples.locator('summary').click();
+  await player.evaluate((audio: HTMLAudioElement) => audio.play());
+  await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+  await page.context().setOffline(false);
+  await page.getByText('Character radicals', { exact: true }).click();
+  await expect(page.locator('.radical-list dt')).toHaveText('的');
+  await expect(page.locator('.radical-glyph')).toHaveText('白');
+  await page.getByRole('button', { name: /From memory/ }).click();
+  await expect(examples).toHaveCount(0);
+  await expect(page.locator('.radical-list')).toHaveCount(0);
+});
+
 test('browses higher HSK levels', async ({ page }) => {
   await page.goto('/lessons');
   await page.getByRole('tab', { name: /HSK 6/ }).click();
