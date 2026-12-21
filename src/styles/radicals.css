@@ -1,0 +1,45 @@
+.radical-directory { max-width: 72rem; }
+.radical-directory__header {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.radical-directory__header p { margin-bottom: 0; }
+.radical-directory__cards, .radical-directory__words {
+  list-style: none;
+  padding: 0;
+}
+.radical-directory__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: .85rem;
+}
+.radical-directory__card {
+  border: 1px solid var(--border);
+  border-block-start: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+}
+.radical-directory__title { display: flex; align-items: center; gap: .8rem; }
+.radical-directory__seal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font: 2.25rem/1 var(--font-han);
+}
+.radical-directory__title h2 { margin: 0; font-size: 1.15rem; }
+.radical-directory__title small, .radical-directory__forms { color: var(--muted); }
+.radical-directory__forms { margin: 0; font-size: .9rem; }
+.radical-directory__forms span { color: var(--text); font-family: var(--font-han), var(--font-sans); }
+.radical-directory__card h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
+.radical-directory__words { margin: 0; }
+.radical-directory__words li { padding: .45rem 0; border-top: 1px solid var(--border); }
+.radical-directory__words [lang="zh"] { font: 1.3rem/1.4 var(--font-han); }
+.radical-directory__words [lang="vi"] { display: block; }

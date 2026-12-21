@@ -76,7 +76,7 @@ export function FlashcardsPage() {
                     ({d.wordIds.length} word{d.wordIds.length === 1 ? '' : 's'})
                   </span>
                 </label>
-                <Link to={`/flashcards/decks/${id}`} className="btn btn-ghost" aria-label={`Edit ${d.name}`}>
+                <Link to={`/zh/flashcards/decks/${id}`} className="btn btn-ghost" aria-label={`Edit ${d.name}`}>
                   Edit
                 </Link>
               </li>
@@ -85,7 +85,7 @@ export function FlashcardsPage() {
         ) : (
           <p className="hint">No decks yet. Make one by picking any words from HSK 1–6.</p>
         )}
-        <Link to="/flashcards/decks/new" className={`btn${decks.length ? '' : ' btn-primary'}`}>
+        <Link to="/zh/flashcards/decks/new" className={`btn${decks.length ? '' : ' btn-primary'}`}>
           + New deck
         </Link>
       </fieldset>

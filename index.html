@@ -3,30 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Learn to write Chinese characters stroke by stroke. Draw each character and get every stroke checked, with lessons for HSK 1–6." />
-    <meta name="theme-color" content="#e9eee6" />
+    <meta name="description" content="Glyphwise teaches you to read and write new scripts: write Chinese characters stroke by stroke with HSK 1–6 lessons, and learn to read Korean Hangul." />
+    <meta name="theme-color" content="#fbf7f1" />
     <script>
-      // Pick light or dark before the first paint (src/lib/theme.ts keeps it in sync afterwards).
+      // Pick the language skin and light or dark before the first paint.
+      // src/lib/theme.ts and src/App.tsx keep these in sync afterwards.
       (function () {
-        var t = null;
-        try { t = localStorage.getItem('hanzi-trainer:theme'); } catch (e) {}
+        var root = document.documentElement;
+        var t = null, lang = null;
+        try {
+          t = localStorage.getItem('hanzi-trainer:theme');
+          lang = localStorage.getItem('hanzi-trainer:language');
+        } catch (e) {}
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', t);
-        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0c1322');
+        var first = location.pathname.split('/')[1];
+        if (first === 'zh' || first === 'ko') lang = first;
+        if (lang !== 'ko') lang = 'zh';
+        root.setAttribute('data-theme', t);
+        root.setAttribute('data-lang', lang);
+        var bar = { zh: { light: '#fbf7f1', dark: '#191612' }, ko: { light: '#f4f9f8', dark: '#0b1514' } };
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', bar[lang][t]);
       })();
     </script>
-    <meta property="og:title" content="Hanzi Trainer" />
-    <meta property="og:description" content="Learn to write Chinese characters stroke by stroke." />
+    <meta property="og:title" content="Glyphwise" />
+    <meta property="og:description" content="Write Chinese characters stroke by stroke and learn to read Korean Hangul." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/icon-512.png" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Hanzi Trainer</title>
+    <title>Glyphwise</title>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Hanzi Trainer needs JavaScript to run.</noscript>
+    <noscript>Glyphwise needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

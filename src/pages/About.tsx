@@ -1,15 +1,18 @@
+import { APP_NAME } from '../lib/brand';
+
 export function AboutPage() {
   const base = import.meta.env.BASE_URL;
   return (
     <section className="page about">
       <h1>About</h1>
       <p>
-        Hanzi Trainer helps you memorize how to write Chinese characters. Each word is taught stroke by stroke, then
-        practiced from memory on a spaced-repetition schedule: words you miss come back sooner, words you know come
-        back less often.
+        {APP_NAME} helps you learn new scripts. In Chinese, each word is taught stroke by stroke, then practiced from
+        memory. In Korean, you learn to read Hangul letter by letter, then whole words. Both use a spaced-repetition
+        schedule: what you miss comes back sooner, what you know comes back less often.
       </p>
 
       <h2>Credits</h2>
+      <p>Semantic and phonetic component records are adapted from <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> for the HSK vocabulary. <a href={`${base}HANZI-DICTIONARY-LICENSE.txt`}>Attribution</a> · <a href={`${base}HANZI-DICTIONARY-LGPL.txt`}>Data license</a>.</p>
       <ul>
         <li>
           Mandarin recordings for the HSK examples and AI research terms were synthesized with{' '}
@@ -28,6 +31,14 @@ export function AboutPage() {
           Stroke order data: <a href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data</a>, derived from{' '}
           <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> and the Arphic PL KaitiM GB and UKai
           fonts, under the <a href={`${base}char-data/ARPHICPL.TXT`}>Arphic Public License</a>.
+        </li>
+        <li>
+          Korean sounds are spoken by your device’s own text-to-speech voice. Romanization follows the Revised
+          Romanization of Korean.
+        </li>
+        <li>
+          Fonts: <a href="https://github.com/lxgw/LxgwWenKai">LXGW WenKai</a>, Noto Sans KR, Inter and
+          Outfit, all under the SIL Open Font License.
         </li>
         <li>
           Vocabulary lists: <a href="https://github.com/drkameleon/complete-hsk-vocabulary">complete-hsk-vocabulary</a>{' '}

@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const { strokes } = JSON.parse(readFileSync(require.resolve('hanzi-writer-data/字.json'), 'utf8'));
 
-const RED = '#c8323a';
+const RED = '#c2410c';
 
 /** Character data spans x 0–1024 and y -124–900 with y pointing up. */
 function iconSvg(size, { padding, radius }) {

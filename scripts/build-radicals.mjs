@@ -25,12 +25,14 @@ for (const line of readFileSync(radicalsFile, 'utf8').split(/\r?\n/)) {
 
 const groups = new Map();
 const matched = new Set();
+const omitNotes = new Set(radicalForms.values());
 for (const line of readFileSync(unihanFile, 'utf8').split(/\r?\n/)) {
   if (!line.startsWith('U+')) continue;
   const [codePoint, property, value] = line.split('\t');
-  if (property !== 'kRSUnicode') continue;
   const character = String.fromCodePoint(parseInt(codePoint.slice(2), 16));
   if (!characters.has(character)) continue;
+  if (property === 'kTotalStrokes' && Number(value.split(' ')[0]) < 6) omitNotes.add(character);
+  if (property !== 'kRSUnicode') continue;
   // The first value is the primary index. Keep the apostrophe that marks a simplified radical.
   const id = value.split('.')[0];
   const radical = radicalForms.get(id);
@@ -41,4 +43,12 @@ for (const line of readFileSync(unihanFile, 'utf8').split(/\r?\n/)) {
 if (matched.size !== characters.size) throw new Error('Incomplete HSK radical coverage.');
 const ordered = Object.fromEntries([...radicalForms.values()].filter((form) => groups.has(form)).map((form) => [form, groups.get(form)]));
 writeFileSync(new URL('../src/data/radical-groups.json', import.meta.url), JSON.stringify(ordered, null, 2) + '\n');
+const strokeDir = fileURLToPath(new URL('../node_modules/hanzi-writer-data/', import.meta.url));
+// A lesson note should point to a recognizable part of the drawing.
+const omissions = [...characters].filter(char => {
+  if (omitNotes.has(char)) return true;
+  const { radStrokes, strokes } = JSON.parse(readFileSync(join(strokeDir, char + '.json'), 'utf8'));
+  return !radStrokes?.length || radStrokes.length === strokes.length;
+}).sort().join('');
+writeFileSync(new URL('../src/data/radical-note-omissions.json', import.meta.url), JSON.stringify(omissions) + '\n');
 console.log(`Indexed ${matched.size} characters in ${groups.size} radical groups.`);

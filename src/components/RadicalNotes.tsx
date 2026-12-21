@@ -1,25 +1,101 @@
-import { wordRadicals } from '../lib/radicals';
+import type { Word } from '../lib/types';
+import glosses from '../data/context-glosses.json';
+import indexed from '../data/component-notes.json';
+import radicalGlosses from '../data/radical-glosses.json';
+import { lessonRadicals } from '../lib/radicals';
 
-export function RadicalNotes({ hanzi }: { hanzi: string }) {
-  const entries = wordRadicals(hanzi);
-  if (!entries.length) return null;
+// These are learning notes for modern simplified forms. Mnemonics are labelled explicitly.
+const notes: Record<string, [string, string, string[], string]> = {
+  客: ['kè', 'khách', ['Bộ 宀 (miên) ở trên là mái nhà.', 'Chữ 各 (gè, mỗi/từng) ở dưới cũng gợi âm cổ của 客. Trong 各 có 夂 (truy, đến sau) ở trên và 口 (khẩu, miệng) ở dưới.'], 'Hình dung người từ phương xa đến dưới mái nhà. Đó là khách.'],
+  厅: ['tīng', 'sảnh, phòng lớn', ['Bộ 厂 (hán) bao phía trên và bên trái, có hình sườn núi hoặc mái che.', 'Chữ 丁 (dīng, đinh) ở trong. Khi đứng riêng, 丁 có thể chỉ đinh tráng. Trong chữ 厅, 丁 gợi cách đọc tīng.'], 'Mẹo nhớ: hình dung một gian sảnh rộng dưới mái che.'],
+  你: ['nǐ', 'bạn', ['亻 (nhân đứng) bên trái là dạng viết của 人, chỉ người.', '尔 (ěr) ở bên phải.'], 'Bộ nhân giúp nhận ra 你 là từ dùng để gọi người đối diện.'],
+  他: ['tā', 'anh ấy, ông ấy', ['亻 (nhân đứng) bên trái chỉ người.', '也 (yě) ở bên phải.'], 'Bộ nhân gợi người đang được nhắc đến.'],
+  们: ['men', 'dấu hiệu số nhiều', ['亻 (nhân đứng) bên trái gợi người.', '门 (mén, cửa) bên phải gợi âm men.'], 'Thêm 们 sau đại từ chỉ người để nói về nhiều người, như 我们 và 你们.'],
+  字: ['zì', 'chữ', ['宀 (miên) ở trên là mái nhà.', '子 (tử) ở dưới là đứa trẻ.'], 'Mẹo nhớ: hình dung đứa trẻ học chữ dưới mái nhà.'],
+  话: ['huà', 'lời nói', ['讠 (ngôn) bên trái là dạng giản thể của 言, chỉ lời nói.', '舌 (shé, lưỡi) ở bên phải.'], 'Bộ ngôn giúp liên hệ chữ này với lời nói trong 说话 và 电话.'],
+  脑: ['nǎo', 'não', ['月 bên trái là dạng của bộ 肉 (nhục, thịt) khi dùng trong tên bộ phận cơ thể.', 'Phần bên phải gồm 亠 ở trên và 凶 ở dưới.'], 'Bộ nhục giúp nhận ra 脑 chỉ một bộ phận cơ thể.'],
+  饭: ['fàn', 'cơm, bữa ăn', ['饣 (thực) bên trái là dạng giản thể của 食, chỉ việc ăn uống.', '反 (fǎn) bên phải gợi âm fan.'], 'Nhìn bộ thực để nhớ nghĩa bữa ăn, như trong 米饭.'],
+  校: ['xiào', 'trường học', ['木 (mộc) bên trái là cây hoặc gỗ.', '交 (jiāo) bên phải là thành phần gợi âm.'], 'Trong 学校, 校 mang nghĩa trường. Có thể học nghĩa này qua từ ghép.'],
+  休: ['xiū','nghỉ',['亻 (nhân) bên trái: người.', '木 (mộc) bên phải: cây.'],'Hình người tựa vào cây giúp nhớ nghĩa nghỉ ngơi.'],
+  林: ['lín','rừng',['木 bên trái: cây.', '木 bên phải: thêm một cây.'],'Nhiều cây đứng cạnh nhau tạo thành rừng.'],
+  森: ['sēn','rậm rạp',['木 ở trên: cây.', '林 ở dưới gồm hai chữ 木.'],'Ba hình cây gợi rừng mọc dày.'],
+  明: ['míng','sáng',['日 bên trái: mặt trời.', '月 bên phải: mặt trăng.'],'Mẹo nhớ: hai nguồn ánh sáng cùng soi.'],
+  从: ['cóng','theo',['人 bên trái: một người.', '人 bên phải: người phía trước.'],'Mẹo nhớ: người này bước theo người kia.'],
+  岩: ['yán','đá, vách đá',['山 ở trên: núi.', '石 ở dưới: đá.'],'Núi và đá gợi hình vách đá.'],
+  尖: ['jiān','nhọn',['小 ở trên: nhỏ.', '大 ở dưới: lớn.'],'Hình thu nhỏ dần từ đáy lên đỉnh giúp nhớ nghĩa nhọn.'],
+  众: ['zhòng','đám đông',['人 ở trên: một người.', '从 ở dưới: hai hình người.'],'Ba hình người gợi một đám đông.'],
+  吗: ['ma','trợ từ nghi vấn',['口 bên trái: miệng, gợi lời nói.', '马 (mǎ) bên phải: gợi âm.'],'Trong câu hỏi có/không, 吗 đứng cuối câu.'],
+  妈: ['mā','mẹ',['女 bên trái: nữ, gợi nghĩa.', '马 (mǎ) bên phải: gợi âm.'],'Phần bên trái gợi người, phần bên phải giúp nhớ âm mā.'],
+  河: ['hé','sông',['氵 bên trái: dạng của 水, nước.', '可 (kě) bên phải: thành phần gợi âm cổ.'],'Nước gợi dòng sông.'],
+  湖: ['hú','hồ',['氵 bên trái: nước.', '胡 (hú) bên phải: gợi âm.'],'Bộ nước cho biết chữ liên quan đến nước, 胡 cho cách đọc hú.'],
+  海: ['hǎi','biển',['氵 bên trái: nước.', '每 (měi) bên phải: thành phần gợi âm cổ.'],'Bộ nước gợi biển.'],
+  花: ['huā','hoa',['艹 ở trên: bộ thảo, gợi cây cỏ.', '化 (huà) ở dưới: gợi âm.'],'Hoa thuộc thực vật, còn 化 giúp nhớ phần âm hua.'],
+  草: ['cǎo','cỏ',['艹 ở trên: cây cỏ.', '早 (zǎo) ở dưới: gợi âm.'],'Bộ thảo cho biết chữ chỉ thực vật.'],
+  清: ['qīng','trong, sạch',['氵 bên trái: nước.', '青 (qīng) bên phải: gợi âm.'],'Hình nước trong gợi nghĩa, 青 cho âm qīng.'],
+  晴: ['qíng','trời quang',['日 bên trái: mặt trời.', '青 (qīng) bên phải: gợi âm.'],'Trời có nắng gợi nghĩa quang đãng.'],
+  请: ['qǐng','mời, xin',['讠 bên trái: dạng giản thể của 言, lời nói.', '青 (qīng) bên phải: gợi âm.'],'Lời mời được nói ra bằng miệng.'],
+  情: ['qíng','tình cảm',['忄 bên trái: dạng của 心, trái tim.', '青 (qīng) bên phải: gợi âm.'],'Trái tim gợi cảm xúc.'],
+  想: ['xiǎng','nghĩ, nhớ',['相 (xiāng) ở trên: gợi âm, gồm 木 và 目.', '心 ở dưới: tim, gợi hoạt động tâm trí.'],'Bộ tâm giúp liên hệ với suy nghĩ.'],
+  问: ['wèn','hỏi',['门 bao ngoài: thành phần gợi âm cổ.', '口 ở trong: miệng, gợi lời nói.'],'Miệng gợi hành động đặt câu hỏi.'],
+  闻: ['wén','nghe, ngửi',['门 bao ngoài: thành phần gợi âm.', '耳 bên trong: tai.'],'Tai gợi nghĩa nghe trong 新闻 (tin tức).'],
+  语: ['yǔ','ngôn ngữ',['讠 bên trái: lời nói.', '吾 (wú) bên phải: gợi âm cổ.'],'Bộ ngôn gợi ngôn ngữ và lời nói.'],
+  看: ['kàn / kān','nhìn / trông coi',['Phía trên là biến thể của 手 (tay).', '目 ở dưới: mắt.'],'Mẹo nhớ: đưa tay lên trán để nhìn xa.'],
+};
+const compounds: Record<string,string> = {
+  客厅: 'Phòng khách: gian phòng (厅) dùng để tiếp khách (客).', 森林: 'Rừng: nơi có nhiều cây mọc dày.',
+  休息: 'Nghỉ ngơi.', 妈妈: 'Mẹ: lặp lại chữ 妈 để gọi mẹ.', 明天: 'Ngày mai.', 新闻: 'Tin tức, những điều mới nghe được.',
+  请问: 'Xin hỏi: nói lời xin phép trước khi đặt câu hỏi.', 心情: 'Tâm trạng.', 汉语: 'Tiếng Hán.',
+  我们: 'Chúng tôi, chúng ta: 我 là tôi, thêm 们 để chỉ cả nhóm.',
+  名字: 'Tên: 名 là tên, 字 là chữ. Cả từ dùng để hỏi hoặc nói tên của một người.',
+  电脑: 'Máy tính: 电 là điện, 脑 là bộ não. Có thể nhớ máy tính như một bộ não điện tử.',
+  说话: 'Nói chuyện: 说 là nói, 话 là lời nói.',
+  打电话: 'Gọi điện thoại: 电话 là điện thoại, 打电话 là thực hiện một cuộc gọi.',
+  看见: 'Nhìn thấy: 看 là nhìn, 见 cho biết việc nhìn đã có kết quả.',
+  学校: 'Trường học: 学 là học, 校 là trường.',
+  同学: 'Bạn học: 同 là cùng, 学 là học. 同学 là người cùng học với mình.',
+  米饭: 'Cơm: 米 là gạo, 饭 là cơm hoặc bữa ăn. 米饭 là cơm đã nấu.',
+  饭馆: 'Quán ăn: 饭 chỉ bữa ăn, 馆 chỉ cơ sở phục vụ khách.',
+};
+type Entry = { character: string; note: (typeof notes)[string] } | { character: string; radical: string; gloss: string };
 
-  return (
-    <details key={hanzi} className="radical-notes">
-      <summary>Character radicals</summary>
-      <p className="muted" lang="vi">Bộ thủ giúp tra chữ trong từ điển. Bên cạnh mỗi chữ là bộ thủ chính và nghĩa tiếng Việt của bộ.</p>
-      <dl className="radical-list">
-        {entries.map(({ character, radical, gloss }) => (
-          <div key={character}>
-            <dt lang="zh-Hans">{character}</dt>
-            <dd>
-              <span className="radical-glyph" lang="zh">{radical}</span>
-              {' '}
-              <span lang="vi">{gloss}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </details>
-  );
+export function lessonComponentNotes(hanzi: string): Entry[] {
+  const eligible = new Map(lessonRadicals(hanzi).map(entry => [entry.character, entry]));
+  return [...new Set(hanzi)].flatMap<Entry>(character => {
+    if (notes[character]) return [{ character, note: notes[character] }];
+    const dictionaryEntry = eligible.get(character);
+    if (!dictionaryEntry) return [];
+    const row = indexed[character as keyof typeof indexed];
+    // A lookup radical alone is not evidence for how the modern meaning arose.
+    if (!row) return [dictionaryEntry];
+    const [sound, meaning, layout, order, semantic, hint, phonetic, reading] = row;
+    const locations = layout === '⿰' ? ['bên trái','bên phải'] : layout === '⿱' ? ['ở trên','ở dưới'] : ['bao ngoài','ở trong'];
+    const semanticGloss = radicalGlosses[semantic as keyof typeof radicalGlosses]?.split('.')[0]
+      ?? hint;
+    const parts = [semantic + ' ' + locations[Number(order)] + ': phần gợi nghĩa (' + semanticGloss + ').',
+      phonetic + ' ' + locations[1-Number(order)] + (reading ? ' (' + reading + ')' : '') + ': phần gợi âm.'];
+    const characterGloss = glosses[character as keyof typeof glosses] ?? String(meaning);
+    const note: (typeof notes)[string] = [String(sound),characterGloss,parts,
+      'Dựa vào ' + semantic + ' để nhớ nghĩa và ' + phonetic + ' để nhớ cách đọc.'];
+    return [{ character, note }];
+  });
+}
+
+export function RadicalNotes({ word, entries }: { word: Word; entries: Entry[] }) {
+  const synthesis = compounds[word.hanzi];
+  const wordGloss = glosses[word.hanzi as keyof typeof glosses] ?? synthesis?.split(/[:.]/)[0] ?? word.english;
+  return <section className="radical-notes" id="character-radicals" aria-label="Character radicals" tabIndex={-1}>
+    <h2>Character radicals</h2>
+    <h3><span lang="zh-Hans">{word.hanzi}</span> · <span lang="zh-Latn-pinyin">{word.pinyin}</span> · {wordGloss}</h3>
+    {entries.map(entry => {
+      const c = entry.character;
+      if (!('note' in entry)) {
+        const { radical, gloss } = entry;
+        return <p key={c} lang="vi"><strong lang="zh-Hans">{c}</strong> · Bộ tra từ điển: <span lang="zh">{radical}</span> · {gloss.split('.')[0]}.</p>;
+      }
+      const [sound, gloss, parts, explanation] = entry.note;
+      return <section key={c} lang="vi"><h4>{c} ({sound} · {gloss})</h4>
+        <ul>{parts.map(part => <li key={part}>{part}</li>)}</ul><p>{explanation}</p></section>;
+    })}
+    {synthesis && <p className="radical-notes__meaning" lang="vi"><strong>Nghĩa của từ</strong> · {synthesis}</p>}
+  </section>;
 }

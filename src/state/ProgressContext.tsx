@@ -8,8 +8,8 @@ interface ProgressApi {
   state: AppState;
   /** Records a practice result for a word already in (or new to) the deck. */
   recordReview: (wordId: string, passed: boolean) => void;
-  /** Both tracks keep lesson progress. Only HSK words enter the review deck and daily counts. */
-  completeLessonWord: (lessonId: string, wordId: string, track?: 'hsk' | 'roadmap') => void;
+  /** Adds a newly learned word to lesson progress, the review deck and daily activity. */
+  completeLessonWord: (lessonId: string, wordId: string) => void;
   updateSettings: (patch: Partial<Settings>) => void;
   /** Creates a deck (no id) or replaces an existing one's name and words; returns its id. */
   saveDeck: (deck: { name: string; wordIds: string[] }, id?: string) => string;
@@ -40,12 +40,11 @@ export function ProgressProvider({ children, userId = null }: { children: ReactN
     });
   }, []);
 
-  const completeLessonWord = useCallback((lessonId: string, wordId: string, track: 'hsk' | 'roadmap' = 'hsk') => {
+  const completeLessonWord = useCallback((lessonId: string, wordId: string) => {
     setState((s) => {
       const done = s.lessons[lessonId]?.completedWordIds ?? [];
       if (done.includes(wordId)) return s;
       const lessons = { ...s.lessons, [lessonId]: { completedWordIds: [...done, wordId] } };
-      if (track === 'roadmap') return { ...s, lessons };
       const now = Date.now();
       return {
         ...s,

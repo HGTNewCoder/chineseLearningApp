@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { Icon } from '../components/Icon';
 import { PromptCard } from '../components/PromptCard';
 import { StudyLink } from '../components/StudyLink';
-import { RadicalNotes } from '../components/RadicalNotes';
+import { lessonComponentNotes, RadicalNotes } from '../components/RadicalNotes';
 import { ResultBanner } from '../components/ResultBanner';
 import { StrokeStepper } from '../components/StrokeStepper';
 import { WordContextNotes } from '../components/WordContextNotes';
@@ -29,8 +30,8 @@ export function LessonPage() {
     return (
       <section className="page">
         <h1>Lesson not found</h1>
-        <Link to="/lessons" className="btn">
-          Back to lessons
+        <Link to="/zh/vocabulary" className="btn">
+          Back to Vocabulary
         </Link>
       </section>
     );
@@ -86,8 +87,8 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   if (finished) {
     return (
       <section className="page lesson-done">
-        <p className="seal-stamp seal-stamp--large" lang="zh-Hans" aria-hidden="true">
-          成
+        <p className="done-mark" aria-hidden="true">
+          <Icon name="check" />
         </p>
         <h1>Lesson complete</h1>
         <p className="muted">
@@ -102,15 +103,15 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
           ))}
         </div>
         <div className="button-row">
-          <Link to="/practice" className="btn btn-primary">
+          <Link to="/zh/practice" className="btn btn-primary">
             Practice now
           </Link>
           {nextLesson && (
-            <Link to={`/lessons/${nextLesson.id}`} className="btn">
+            <Link to={`/zh/vocabulary/${nextLesson.id}`} className="btn">
               Next lesson →
             </Link>
           )}
-          <Link to="/lessons" className="btn btn-ghost">
+          <Link to="/zh/vocabulary" className="btn btn-ghost">
             All lessons
           </Link>
         </div>
@@ -137,11 +138,12 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
   }
 
   const writerKey = `${wordId}-${step}-${attempt}`;
+  const radicalEntries = step !== 'recall' || recallMistakes !== null ? lessonComponentNotes(word.hanzi) : [];
 
   return (
     <section className="page lesson">
       <header className="lesson__header">
-        <StudyLink to={'/lessons?hsk=' + lesson.hsk} back>Lessons</StudyLink>
+        <StudyLink to={'/zh/vocabulary?hsk=' + lesson.hsk} back>Vocabulary</StudyLink>
         <h1>{lesson.title}</h1>
         <p className="muted">
           Word {wordIndex + 1} of {lesson.wordIds.length}
@@ -179,6 +181,7 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
 
       <div className="lesson__body">
         <PromptCard word={word} showHanzi={step !== 'recall' || recallMistakes !== null} />
+        {radicalEntries.length > 0 && <a className="lesson-radical-link" href="#character-radicals">View radicals ↓</a>}
 
         {step === 'intro' && (
           <>
@@ -192,8 +195,6 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
                 Stroke by stroke →
               </button>
             </div>
-            <WordContextNotes key={wordId} word={wordId} />
-            <RadicalNotes key={'radicals-' + wordId} hanzi={word.hanzi} />
           </>
         )}
 
@@ -256,6 +257,8 @@ function LessonFlow({ lesson }: { lesson: Lesson }) {
             )}
           </>
         )}
+        {radicalEntries.length > 0 && <RadicalNotes word={word} entries={radicalEntries} />}
+        {step === 'intro' && <WordContextNotes key={wordId} word={wordId} />}
       </div>
     </section>
   );

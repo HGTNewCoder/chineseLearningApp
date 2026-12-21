@@ -1,0 +1,56 @@
+.listening-active {
+  color: var(--text);
+  background: var(--warn-soft);
+  border-bottom: 2px solid var(--warn);
+  border-radius: .15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.practice-modes {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  padding-bottom: 0;
+}
+.listening-library__choice {
+  display: grid;
+  gap: .5rem;
+  font-weight: 600;
+}
+.listening-library__choice select {
+  width: min(100%, 26rem);
+  min-height: 44px;
+}
+.listening-library__clip {
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.listening-library__clip h2 {
+  margin-top: 0;
+}
+.listening-speeds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .65rem 0;
+}
+.listening-speeds button {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--control-border);
+  border-radius: .45rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.listening-speeds button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}

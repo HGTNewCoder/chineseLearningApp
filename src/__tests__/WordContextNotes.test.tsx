@@ -18,7 +18,11 @@ it('links every example to its bundled audio, HSK words and Vietnamese glosses',
   expect(new Set(words.map(levelOf))).toEqual(new Set(LEVELS));
   expect(new Set(contexts.map(({ kind }) => kind))).toEqual(new Set(['Sentence', 'Dialogue', 'Passage']));
   for (const example of contexts) {
-    expect(example.vietnamese.trim()).not.toBe('');
+    expect(example.wordStarts).toHaveLength(example.pinyin.split(/\s+/).length);
+    expect(example.wordStarts.every((time, i, times) => time >= 0 && (!i || time > times[i - 1]))).toBe(true);
+    expect(example.translation[0].from).toBe(0);
+    expect(example.translation.every(({ from, text }, i, phrases) =>
+      text.trim() && from < example.wordStarts.length && (!i || from > phrases[i - 1].from))).toBe(true);
     expect(example.note.trim()).not.toBe('');
     expect(example.pinyin.trim()).not.toBe('');
     for (const word of example.words) expect(example.chinese).toContain(word);
@@ -35,10 +39,10 @@ it('opens and switches examples for a headword without loading audio while colla
   details.open = true;
   fireEvent(details, new Event('toggle'));
   expect(await screen.findByText(glosses['的'])).toHaveAttribute('lang', 'vi');
-  expect(screen.getByText(contexts[0].vietnamese)).toBeVisible();
+  expect(details.querySelector('[lang="vi"].context-notes__translation')).toHaveTextContent('Đây là sách của tôi, kia là sách của bạn.');
   fireEvent.change(screen.getByRole('combobox', { name: 'Example' }), { target: { value: '1' } });
-  expect(screen.getByText(contexts[1].pinyin.replace('\n', ' '))).toBeVisible();
-  expect(screen.getByText(contexts[1].vietnamese.replace('\n', ' '))).toBeVisible();
+  expect(details.querySelector('.context-notes__pinyin')).toHaveTextContent(contexts[1].pinyin.replace('\n', ' '));
+  expect(details.querySelector('.context-notes__translation')).toHaveTextContent('Bạn có trà không? Có, đây là trà của bạn.');
   expect(await screen.findByRole('button', { name: 'Retry audio' })).toBeVisible();
   expect(fetchAudio).toHaveBeenCalledTimes(2);
 });

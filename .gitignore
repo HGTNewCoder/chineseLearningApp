@@ -7,3 +7,7 @@ coverage
 playwright-report
 test-results
 .env.local
+
+# Local tools and side projects, not part of the app
+.claude/
+video/

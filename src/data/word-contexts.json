@@ -6,7 +6,8 @@
     "words": ["这","是","我","的","书","那","你"],
     "chinese": "这是我的书，那是你的书。",
     "pinyin": "Zhè shì wǒ de shū, nà shì nǐ de shū.",
-    "vietnamese": "Đây là sách của tôi, kia là sách của bạn.",
+    "wordStarts": [0.06, 0.21, 0.42, 0.57, 0.69, 1.17, 1.38, 1.53, 1.74, 1.86],
+    "translation": [{"from": 0, "text": "Đây là"}, {"from": 2, "text": " sách của tôi,"}, {"from": 5, "text": " kia là"}, {"from": 7, "text": " sách của bạn."}],
     "note": "的 đứng giữa người sở hữu và đồ vật. 我的书 là “sách của tôi”."
   },
   {
@@ -16,7 +17,8 @@
     "words": ["你","有","茶","吗","这","的"],
     "chinese": "你有茶吗？\n有，这是你的茶。",
     "pinyin": "Nǐ yǒu chá ma?\nYǒu, zhè shì nǐ de chá.",
-    "vietnamese": "Bạn có trà không?\nCó, đây là trà của bạn.",
+    "wordStarts": [0.0, 0.18, 0.33, 0.57, 1.404, 1.705, 1.86, 2.04, 2.25, 2.37],
+    "translation": [{"from": 0, "text": "Bạn có trà không?"}, {"from": 4, "text": "\nCó,"}, {"from": 5, "text": " đây là"}, {"from": 7, "text": " trà của bạn."}],
     "note": "Thêm 吗 vào cuối câu kể để hỏi có hay không. Có thể đáp ngắn gọn bằng chính động từ 有."
   },
   {
@@ -26,7 +28,8 @@
     "words": ["我们","都","是","学生","了","一起","去"],
     "chinese": "我们都是学生。下课了，我们一起去吃饭。",
     "pinyin": "Wǒmen dōu shì xuésheng. Xiàkè le, wǒmen yìqǐ qù chīfàn.",
-    "vietnamese": "Chúng tôi đều là học sinh. Tan học rồi, chúng tôi cùng đi ăn.",
+    "wordStarts": [0.06, 0.36, 0.51, 0.69, 1.5, 1.89, 2.22, 2.58, 2.91, 3.06],
+    "translation": [{"from": 0, "text": "Chúng tôi đều là"}, {"from": 3, "text": " học sinh."}, {"from": 4, "text": " Tan học rồi,"}, {"from": 6, "text": " chúng tôi cùng"}, {"from": 8, "text": " đi ăn."}],
     "note": "都 đứng trước động từ và cho biết điều được nói đến đúng với tất cả mọi người trong nhóm."
   },
   {
@@ -36,7 +39,8 @@
     "words": ["在","我","你","等","到"],
     "chinese": "你在哪儿？\n我在车站等你。你到了吗？",
     "pinyin": "Nǐ zài nǎr?\nWǒ zài chēzhàn děng nǐ. Nǐ dào le ma?",
-    "vietnamese": "Bạn đang ở đâu?\nTôi đang đợi bạn ở trạm xe. Bạn đến chưa?",
+    "wordStarts": [0.06, 0.21, 0.39, 1.2, 1.41, 1.56, 1.95, 2.13, 2.49, 2.64, 2.85, 2.97],
+    "translation": [{"from": 0, "text": "Bạn đang ở đâu?"}, {"from": 3, "text": "\nTôi đang đợi bạn ở trạm xe."}, {"from": 8, "text": " Bạn đến chưa?"}],
     "note": "在车站 đứng trước 等 để nói hành động “đợi” diễn ra ở đâu. 到了 diễn tả việc đã đến nơi."
   },
   {
@@ -46,7 +50,8 @@
     "words": ["一","个","很","好","办法"],
     "chinese": "这是一个很好的办法。",
     "pinyin": "Zhè shì yí ge hěn hǎo de bànfǎ.",
-    "vietnamese": "Đây là một cách rất hay.",
+    "wordStarts": [0.03, 0.21, 0.42, 0.57, 0.75, 0.93, 1.17, 1.29],
+    "translation": [{"from": 0, "text": "Đây là"}, {"from": 2, "text": " một cách rất hay."}],
     "note": "个 là lượng từ trong 一个办法. Cụm 很好的 bổ nghĩa cho 办法."
   },
   {
@@ -56,7 +61,8 @@
     "words": ["今天","不","热","想","喝","水"],
     "chinese": "今天不热，我不想喝冰水。",
     "pinyin": "Jīntiān bú rè, wǒ bù xiǎng hē bīngshuǐ.",
-    "vietnamese": "Hôm nay trời không nóng, tôi không muốn uống nước đá.",
+    "wordStarts": [0.06, 0.36, 0.54, 0.93, 1.14, 1.26, 1.5, 1.71],
+    "translation": [{"from": 0, "text": "Hôm nay"}, {"from": 1, "text": " trời không nóng,"}, {"from": 3, "text": " tôi không muốn"}, {"from": 6, "text": " uống nước đá."}],
     "note": "不 thường đọc thành bú trước thanh bốn như trong 不热. Trước 想, từ này vẫn đọc là bù."
   },
   {
@@ -66,7 +72,8 @@
     "words": ["想","买","本","书","看","什么","喜欢"],
     "chinese": "我想买一本书。\n你想看什么书？\n我喜欢看故事书。",
     "pinyin": "Wǒ xiǎng mǎi yì běn shū.\nNǐ xiǎng kàn shénme shū?\nWǒ xǐhuan kàn gùshishū.",
-    "vietnamese": "Tôi muốn mua một cuốn sách.\nBạn muốn đọc sách gì?\nTôi thích đọc truyện.",
+    "wordStarts": [0.06, 0.21, 0.42, 0.6, 0.72, 0.96, 1.89, 2.07, 2.34, 2.55, 2.85, 3.66, 3.87, 4.32, 4.53],
+    "translation": [{"from": 0, "text": "Tôi muốn mua"}, {"from": 3, "text": " một cuốn sách."}, {"from": 6, "text": "\nBạn muốn đọc"}, {"from": 9, "text": " sách gì?"}, {"from": 11, "text": "\nTôi thích đọc"}, {"from": 14, "text": " truyện."}],
     "note": "本 là lượng từ dùng để đếm sách. Trong 什么书, từ hỏi đứng ngay trước danh từ."
   },
   {
@@ -76,7 +83,8 @@
     "words": ["他","她","和","工作","周末","也","做"],
     "chinese": "他和她是同事。他们每天一起工作，周末有时也一起做饭。",
     "pinyin": "Tā hé tā shì tóngshì. Tāmen měitiān yìqǐ gōngzuò, zhōumò yǒushí yě yìqǐ zuòfàn.",
-    "vietnamese": "Anh ấy và cô ấy là đồng nghiệp. Họ làm việc cùng nhau mỗi ngày, cuối tuần đôi khi còn nấu ăn cùng nhau.",
+    "wordStarts": [0.06, 0.18, 0.36, 0.48, 0.69, 1.44, 1.77, 2.16, 2.43, 3.03, 3.42, 3.78, 3.9, 4.26],
+    "translation": [{"from": 0, "text": "Anh ấy và cô ấy"}, {"from": 3, "text": " là đồng nghiệp."}, {"from": 5, "text": " Họ làm việc cùng nhau mỗi ngày,"}, {"from": 9, "text": " cuối tuần đôi khi"}, {"from": 11, "text": " còn nấu ăn cùng nhau."}],
     "note": "他 và 她 viết khác nhau nhưng đều đọc là tā. 也 bổ sung một hoạt động nữa của hai người."
   },
   {
@@ -86,7 +94,8 @@
     "words": ["老师","已经","来","现在","就","开始","吧"],
     "chinese": "老师已经来了，我们现在就开始上课吧。",
     "pinyin": "Lǎoshī yǐjīng lái le, wǒmen xiànzài jiù kāishǐ shàngkè ba.",
-    "vietnamese": "Thầy giáo đã đến rồi, chúng ta bắt đầu học ngay bây giờ nhé.",
+    "wordStarts": [0.06, 0.36, 0.69, 0.87, 1.17, 1.5, 1.86, 2.04, 2.43, 2.91],
+    "translation": [{"from": 0, "text": "Thầy giáo"}, {"from": 1, "text": " đã đến rồi,"}, {"from": 4, "text": " chúng ta bắt đầu học ngay bây giờ nhé."}],
     "note": "已经…了 cho biết một việc đã xảy ra. Trợ từ 吧 làm lời đề nghị nhẹ nhàng hơn."
   },
   {
@@ -96,7 +105,8 @@
     "words": ["因为","下雨","以后","才","散步"],
     "chinese": "因为下雨，我们没有出门。雨停了以后，我们才出去散步。",
     "pinyin": "Yīnwèi xiàyǔ, wǒmen méiyǒu chūmén. Yǔ tíng le yǐhòu, wǒmen cái chūqù sànbù.",
-    "vietnamese": "Vì trời mưa, chúng tôi không ra ngoài. Chỉ sau khi mưa tạnh, chúng tôi mới đi dạo.",
+    "wordStarts": [0.06, 0.33, 0.9, 1.23, 1.56, 2.16, 2.34, 2.58, 2.67, 3.21, 3.54, 3.75, 4.08],
+    "translation": [{"from": 0, "text": "Vì trời mưa,"}, {"from": 2, "text": " chúng tôi không ra ngoài."}, {"from": 5, "text": " Chỉ sau khi mưa tạnh,"}, {"from": 9, "text": " chúng tôi mới đi dạo."}],
     "note": "Trong cấu trúc 以后…才…, 才 nhấn mạnh phải đến thời điểm đó hành động mới diễn ra."
   },
   {
@@ -106,7 +116,8 @@
     "words": ["可以","先","再","坐","地铁"],
     "chinese": "我可以在这儿换车吗？\n可以，先下车，再坐地铁。",
     "pinyin": "Wǒ kěyǐ zài zhèr huànchē ma?\nKěyǐ, xiān xiàchē, zài zuò dìtiě.",
-    "vietnamese": "Tôi có thể đổi xe ở đây không?\nĐược, hãy xuống xe trước rồi đi tàu điện ngầm.",
+    "wordStarts": [0.06, 0.21, 0.48, 0.69, 0.96, 1.44, 2.198, 2.7, 2.91, 3.63, 3.81, 3.99],
+    "translation": [{"from": 0, "text": "Tôi có thể đổi xe ở đây không?"}, {"from": 6, "text": "\nĐược,"}, {"from": 7, "text": " hãy xuống xe trước"}, {"from": 9, "text": " rồi đi tàu điện ngầm."}],
     "note": "先…再… sắp xếp hai hành động theo thứ tự. 再 ở đây có nghĩa là “rồi sau đó”."
   },
   {
@@ -116,7 +127,8 @@
     "words": ["如果","不","认识","字","就","问"],
     "chinese": "如果你不认识这个字，就问老师。",
     "pinyin": "Rúguǒ nǐ bú rènshi zhège zì, jiù wèn lǎoshī.",
-    "vietnamese": "Nếu bạn không biết chữ này thì hãy hỏi giáo viên.",
+    "wordStarts": [0.06, 0.36, 0.51, 0.69, 1.02, 1.44, 1.98, 2.093, 2.28],
+    "translation": [{"from": 0, "text": "Nếu bạn"}, {"from": 2, "text": " không biết"}, {"from": 4, "text": " chữ này"}, {"from": 6, "text": " thì hãy hỏi giáo viên."}],
     "note": "如果 nêu điều kiện. 就 mở đầu vế nói về hành động tương ứng với điều kiện đó."
   },
   {
@@ -126,7 +138,8 @@
     "words": ["把","又","检查","遍","发现","带"],
     "chinese": "我把书放进书包，又检查了一遍。到了学校才发现，我忘了带笔。",
     "pinyin": "Wǒ bǎ shū fàngjìn shūbāo, yòu jiǎnchá le yí biàn. Dào le xuéxiào cái fāxiàn, wǒ wàng le dài bǐ.",
-    "vietnamese": "Tôi cho sách vào cặp rồi kiểm tra lại một lượt. Đến trường tôi mới phát hiện mình quên mang bút.",
+    "wordStarts": [0.0, 0.21, 0.39, 0.57, 0.99, 1.74, 1.89, 2.4, 2.49, 2.67, 3.18, 3.33, 3.42, 3.78, 3.99, 4.53, 4.68, 4.89, 4.98, 5.22],
+    "translation": [{"from": 0, "text": "Tôi cho sách vào cặp"}, {"from": 5, "text": " rồi kiểm tra lại một lượt."}, {"from": 10, "text": " Đến trường"}, {"from": 13, "text": " tôi mới phát hiện"}, {"from": 15, "text": " mình quên mang bút."}],
     "note": "把 đưa đồ vật chịu tác động lên trước động từ. 一遍 là một lượt thực hiện hành động từ đầu đến cuối."
   },
   {
@@ -136,7 +149,8 @@
     "words": ["地图","怎么","用","先","位置","跟","走"],
     "chinese": "这张地图怎么用？\n先找到我们的位置，再跟着蓝线走。",
     "pinyin": "Zhè zhāng dìtú zěnme yòng?\nXiān zhǎodào wǒmen de wèizhi, zài gēnzhe lánxiàn zǒu.",
-    "vietnamese": "Bản đồ này dùng thế nào?\nTrước tiên hãy tìm vị trí của chúng ta, rồi đi theo đường màu xanh lam.",
+    "wordStarts": [0.03, 0.21, 0.42, 0.75, 1.05, 1.71, 1.98, 2.31, 2.61, 2.7, 3.39, 3.6, 3.9, 4.32],
+    "translation": [{"from": 0, "text": "Bản đồ này"}, {"from": 3, "text": " dùng thế nào?"}, {"from": 5, "text": "\nTrước tiên hãy tìm"}, {"from": 7, "text": " vị trí của chúng ta,"}, {"from": 10, "text": " rồi đi theo đường màu xanh lam."}],
     "note": "跟着 ở đây có nghĩa là “đi theo”. 着 cho biết việc bám theo đường chỉ dẫn diễn ra trong lúc đi."
   },
   {
@@ -146,7 +160,8 @@
     "words": ["通过","手机","能","借","不过","要"],
     "chinese": "通过手机就能借书，不过还书时要带上借书证。",
     "pinyin": "Tōngguò shǒujī jiù néng jiè shū, búguò huán shū shí yào dàishang jièshūzhèng.",
-    "vietnamese": "Bạn có thể mượn sách bằng điện thoại, nhưng khi trả phải mang theo thẻ mượn sách.",
+    "wordStarts": [0.06, 0.39, 0.75, 0.96, 1.11, 1.32, 1.83, 2.16, 2.37, 2.61, 2.79, 2.94, 3.33],
+    "translation": [{"from": 0, "text": "Bạn có thể mượn sách bằng điện thoại,"}, {"from": 6, "text": " nhưng khi trả"}, {"from": 10, "text": " phải mang theo"}, {"from": 12, "text": " thẻ mượn sách."}],
     "note": "通过 nêu phương thức thực hiện. 还 trong 还书 đọc là huán, nghĩa là “trả lại”."
   },
   {
@@ -156,7 +171,8 @@
     "words": ["活动","天气","突然","情况","最后","决定","继续"],
     "chinese": "活动开始前，天气突然变了。我们讨论了情况，最后决定在室内继续。",
     "pinyin": "Huódòng kāishǐ qián, tiānqì tūrán biàn le. Wǒmen tǎolùn le qíngkuàng, zuìhòu juédìng zài shìnèi jìxù.",
-    "vietnamese": "Trước khi hoạt động bắt đầu, thời tiết đột nhiên thay đổi. Chúng tôi bàn bạc tình hình và cuối cùng quyết định tiếp tục ở trong nhà.",
+    "wordStarts": [0.06, 0.36, 0.75, 1.29, 1.71, 2.04, 2.31, 2.61, 2.94, 3.36, 3.45, 4.29, 4.74, 5.13, 5.31, 5.7],
+    "translation": [{"from": 0, "text": "Trước khi hoạt động bắt đầu,"}, {"from": 3, "text": " thời tiết đột nhiên thay đổi."}, {"from": 7, "text": " Chúng tôi bàn bạc tình hình"}, {"from": 11, "text": " và cuối cùng quyết định"}, {"from": 13, "text": " tiếp tục ở trong nhà."}],
     "note": "突然 chỉ sự thay đổi bất ngờ. 最后 giới thiệu quyết định được đưa ra sau khi bàn bạc."
   },
   {
@@ -166,7 +182,8 @@
     "words": ["照片","如何","处理","保留","调整"],
     "chinese": "这张照片该如何处理？\n先保留原件，再调整亮度。",
     "pinyin": "Zhè zhāng zhàopiàn gāi rúhé chǔlǐ?\nXiān bǎoliú yuánjiàn, zài tiáozhěng liàngdù.",
-    "vietnamese": "Nên xử lý bức ảnh này như thế nào?\nHãy giữ lại bản gốc trước rồi điều chỉnh độ sáng.",
+    "wordStarts": [0.03, 0.21, 0.39, 0.84, 1.05, 1.41, 2.34, 2.61, 2.97, 3.69, 3.87, 4.23],
+    "translation": [{"from": 0, "text": "Nên xử lý bức ảnh này như thế nào?"}, {"from": 6, "text": "\nHãy giữ lại bản gốc trước"}, {"from": 9, "text": " rồi điều chỉnh độ sáng."}],
     "note": "如何 là cách hỏi “như thế nào” trong văn viết hoặc lời nói trang trọng. 处理 chỉ việc xử lý đối tượng được nêu."
   },
   {
@@ -176,7 +193,8 @@
     "words": ["来自","信息","资料","系统","记录","整理"],
     "chinese": "我们整理了来自各地的信息，并把资料录入系统。现在大家都能查到这些记录。",
     "pinyin": "Wǒmen zhěnglǐ le láizì gèdì de xìnxī, bìng bǎ zīliào lùrù xìtǒng. Xiànzài dàjiā dōu néng chádào zhèxiē jìlù.",
-    "vietnamese": "Chúng tôi tổng hợp thông tin từ nhiều nơi rồi nhập tư liệu vào hệ thống. Giờ đây ai cũng có thể tra được những bản ghi này.",
+    "wordStarts": [0.06, 0.3, 0.66, 0.78, 1.14, 1.47, 1.56, 2.31, 2.55, 2.76, 3.12, 3.36, 3.96, 4.29, 4.65, 4.8, 4.98, 5.4, 5.73],
+    "translation": [{"from": 0, "text": "Chúng tôi tổng hợp"}, {"from": 3, "text": " thông tin từ nhiều nơi"}, {"from": 7, "text": " rồi nhập tư liệu vào hệ thống."}, {"from": 12, "text": " Giờ đây ai cũng có thể tra được"}, {"from": 17, "text": " những bản ghi này."}],
     "note": "来自各地的 bổ nghĩa cho 信息 và cho biết nguồn thông tin. 到 trong 查到 nhấn mạnh kết quả tra cứu."
   },
   {
@@ -186,7 +204,8 @@
     "words": ["目标","达到","需要","定期","根据","计划"],
     "chinese": "要达到目标，我们需要定期检查进度，并根据结果调整计划。",
     "pinyin": "Yào dádào mùbiāo, wǒmen xūyào dìngqī jiǎnchá jìndù, bìng gēnjù jiéguǒ tiáozhěng jìhuà.",
-    "vietnamese": "Để đạt mục tiêu, chúng ta cần kiểm tra tiến độ định kỳ và điều chỉnh kế hoạch dựa trên kết quả.",
+    "wordStarts": [0.12, 0.27, 0.6, 1.29, 1.56, 1.86, 2.25, 2.73, 3.33, 3.54, 3.9, 4.23, 4.71],
+    "translation": [{"from": 0, "text": "Để đạt mục tiêu,"}, {"from": 3, "text": " chúng ta cần"}, {"from": 5, "text": " kiểm tra tiến độ định kỳ"}, {"from": 8, "text": " và điều chỉnh kế hoạch dựa trên kết quả."}],
     "note": "达到 đi với mục tiêu hoặc mức độ đạt được. 根据 giới thiệu căn cứ dùng để điều chỉnh kế hoạch."
   },
   {
@@ -196,7 +215,8 @@
     "words": ["现场","采访","报道","媒体"],
     "chinese": "记者赶到现场时，采访刚刚开始。她先核实消息，再把报道发给媒体。",
     "pinyin": "Jìzhě gǎndào xiànchǎng shí, cǎifǎng gānggāng kāishǐ. Tā xiān héshí xiāoxi, zài bǎ bàodào fāgěi méitǐ.",
-    "vietnamese": "Khi phóng viên đến hiện trường, buổi phỏng vấn vừa bắt đầu. Cô xác minh thông tin trước rồi gửi bài cho cơ quan truyền thông.",
+    "wordStarts": [0.06, 0.3, 0.57, 1.02, 1.5, 1.95, 2.37, 3.03, 3.24, 3.45, 3.78, 4.59, 4.83, 5.01, 5.31, 5.61],
+    "translation": [{"from": 0, "text": "Khi phóng viên đến hiện trường,"}, {"from": 4, "text": " buổi phỏng vấn vừa bắt đầu."}, {"from": 7, "text": " Cô xác minh thông tin trước"}, {"from": 11, "text": " rồi gửi bài cho cơ quan truyền thông."}],
     "note": "现场 là nơi sự việc đang diễn ra. 核实 nhấn mạnh việc đối chiếu để xác nhận thông tin là đúng."
   },
   {
@@ -206,7 +226,8 @@
     "words": ["网络","或许","检查","恢复"],
     "chinese": "网络怎么断了？\n管理员正在检查线路，或许很快就能恢复。",
     "pinyin": "Wǎngluò zěnme duàn le?\nGuǎnlǐyuán zhèngzài jiǎnchá xiànlù, huòxǔ hěn kuài jiù néng huīfù.",
-    "vietnamese": "Sao mạng lại bị ngắt?\nQuản trị viên đang kiểm tra đường truyền, có lẽ mạng sẽ sớm hoạt động trở lại.",
+    "wordStarts": [0.06, 0.39, 0.69, 0.96, 1.8, 2.37, 2.67, 3.12, 3.75, 4.2, 4.38, 4.62, 4.8, 4.98],
+    "translation": [{"from": 0, "text": "Sao mạng lại bị ngắt?"}, {"from": 4, "text": "\nQuản trị viên"}, {"from": 5, "text": " đang kiểm tra đường truyền,"}, {"from": 8, "text": " có lẽ mạng sẽ sớm"}, {"from": 11, "text": " hoạt động trở lại."}],
     "note": "正在 diễn tả hành động đang diễn ra. 或许 cho biết người nói chỉ phỏng đoán việc khôi phục mạng."
   },
   {
@@ -216,7 +237,8 @@
     "words": ["队伍","成员","投票","方式"],
     "chinese": "队伍的成员用投票的方式选出了新队长。",
     "pinyin": "Duìwu de chéngyuán yòng tóupiào de fāngshì xuǎnchū le xīn duìzhǎng.",
-    "vietnamese": "Các thành viên trong đội đã bầu đội trưởng mới bằng hình thức bỏ phiếu.",
+    "wordStarts": [0.06, 0.39, 0.48, 0.84, 1.02, 1.41, 1.53, 1.92, 2.34, 2.43, 2.67],
+    "translation": [{"from": 0, "text": "Các thành viên trong đội"}, {"from": 3, "text": " đã bầu đội trưởng mới bằng hình thức bỏ phiếu."}],
     "note": "用…的方式 có nghĩa là “bằng hình thức…”. 出 trong 选出 nhấn mạnh kết quả lựa chọn."
   }
 ]

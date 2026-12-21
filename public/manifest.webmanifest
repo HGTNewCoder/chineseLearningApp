@@ -1,12 +1,12 @@
 {
-  "name": "Hanzi Trainer",
-  "short_name": "Hanzi",
-  "description": "Learn to write Chinese characters stroke by stroke.",
+  "name": "Glyphwise",
+  "short_name": "Glyphwise",
+  "description": "Write Chinese characters stroke by stroke and learn to read Korean Hangul.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4eedf",
-  "theme_color": "#b8372a",
+  "background_color": "#fbf7f1",
+  "theme_color": "#c2410c",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },

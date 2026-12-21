@@ -12,8 +12,11 @@ export type Theme = 'light' | 'dark';
 export type ThemeChoice = Theme | 'system';
 
 const KEY = 'hanzi-trainer:theme';
-/** Matches --sky-top in each theme, for the browser and phone status bar. */
-const BAR_COLOR: Record<Theme, string> = { light: '#e9eee6', dark: '#0c1322' };
+/** Matches --bg of each language skin and theme, for the browser and phone status bar. */
+const BAR_COLOR: Record<'zh' | 'ko', Record<Theme, string>> = {
+  zh: { light: '#fbf7f1', dark: '#191612' },
+  ko: { light: '#f4f9f8', dark: '#0b1514' },
+};
 
 function readChoice(): ThemeChoice {
   try {
@@ -40,9 +43,14 @@ export const getTheme = (): Theme => (choice === 'system' ? systemTheme() : choi
 function apply() {
   if (typeof document === 'undefined') return;
   const theme = getTheme();
-  document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLOR[theme]);
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  const skin = root.dataset.lang === 'ko' ? 'ko' : 'zh';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLOR[skin][theme]);
 }
+
+/** Re-colors the browser bar after the language skin changes. */
+export const refreshThemeColor = (): void => apply();
 
 function notify() {
   apply();

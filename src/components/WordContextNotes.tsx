@@ -1,13 +1,7 @@
 import { useState } from 'react';
 import glosses from '../data/context-glosses.json';
 import contexts from '../data/word-contexts.json';
-import { MandarinRecording } from './MandarinRecording';
-
-const recordings = import.meta.glob<string>('../assets/audio/context/*.mp3', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-});
+import { ContextRecording } from './ContextRecording';
 
 const meanings: Record<string, string> = glosses;
 
@@ -18,7 +12,6 @@ export function WordContextNotes({ word }: { word: string }) {
   const [open, setOpen] = useState(false);
   const example = examples[selected];
   if (!example) return null;
-  const audioSrc = recordings[`../assets/audio/context/${example.id}.mp3`];
 
   return (
     <details className="study-disclosure context-notes" onToggle={(event) => setOpen(event.currentTarget.open)}>
@@ -40,15 +33,7 @@ export function WordContextNotes({ word }: { word: string }) {
           ) : (
             <h3 className="context-notes__title">{example.kind} · {example.title}</h3>
           )}
-          <p className="context-notes__chinese" lang="zh-Hans">
-            {example.chinese.split(word).map((part, index) => (
-              <span key={index}>{index > 0 && <strong>{word}</strong>}{part}</span>
-            ))}
-          </p>
-          <p className="context-notes__pinyin" lang="zh-Latn">{example.pinyin}</p>
-          <MandarinRecording key={example.id} src={audioSrc} label={`Mandarin audio: ${example.title}`} />
-          <p className="context-notes__translation" lang="vi">{example.vietnamese}</p>
-          <p className="context-notes__gloss" lang="vi"><strong>Chú giải</strong> · {example.note}</p>
+          <ContextRecording key={example.id} example={example} highlight={word} />
         </div>
       )}
     </details>

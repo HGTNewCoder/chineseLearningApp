@@ -1,15 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { PromptCard } from '../components/PromptCard';
 import { ResultBanner } from '../components/ResultBanner';
 import { WordWriter, type WordWriterHandle } from '../components/WordWriter';
+import { forLanguage } from '../lib/language';
 import { buildQueue, isPass, type Card } from '../lib/srs';
 import type { LessonProgress } from '../lib/storage';
 import { LESSONS, levelOf } from '../lib/vocab';
 import { useProgress } from '../state/ProgressContext';
 import { useWords } from '../state/useWords';
+import '../styles/listening.css';
 
 export const SESSION_SIZE = 10;
+const ListeningPractice = lazy(() => import('./ListeningPractice'));
 
 interface Result {
   mistakes: number;
@@ -33,6 +36,22 @@ function makeQueue(srs: Record<string, Card>, lessons: Record<string, LessonProg
 }
 
 export function PracticePage() {
+  const [params] = useSearchParams();
+  const listening = params.get('mode') === 'listening';
+  return (
+    <>
+      <nav className="page practice-modes" aria-label="Practice mode">
+        <Link className={listening ? 'btn' : 'btn btn-primary'} aria-current={!listening ? 'page' : undefined} to="/zh/practice">Handwriting</Link>
+        <Link className={listening ? 'btn btn-primary' : 'btn'} aria-current={listening ? 'page' : undefined} to="/zh/practice?mode=listening">Listening</Link>
+      </nav>
+      {listening ? (
+        <Suspense fallback={<p className="page muted" role="status">Loading recordings…</p>}><ListeningPractice /></Suspense>
+      ) : <WritingPractice />}
+    </>
+  );
+}
+
+function WritingPractice() {
   const { state, recordReview } = useProgress();
   const { settings } = state;
   const [queue, setQueue] = useState<string[]>(() => makeQueue(state.srs, state.lessons));
@@ -76,7 +95,7 @@ export function PracticePage() {
     setTally({ passed: 0, failed: 0 });
   };
 
-  const hasCards = Object.keys(state.srs).length > 0;
+  const hasCards = Object.keys(forLanguage(state.srs, 'zh')).length > 0;
 
   if (queue.length === 0) {
     return (
@@ -89,7 +108,7 @@ export function PracticePage() {
               <button className="btn btn-primary" onClick={() => restart(true)}>
                 Practice ahead
               </button>
-              <Link to="/lessons" className="btn">
+              <Link to="/zh/vocabulary" className="btn">
                 Learn new words
               </Link>
             </div>
@@ -97,8 +116,8 @@ export function PracticePage() {
         ) : (
           <>
             <p className="muted">Start a lesson to add words to your review deck.</p>
-            <Link to="/lessons" className="btn btn-primary">
-              Go to lessons
+            <Link to="/zh/vocabulary" className="btn btn-primary">
+              Go to Vocabulary
             </Link>
           </>
         )}
@@ -117,7 +136,7 @@ export function PracticePage() {
           <button className="btn btn-primary" onClick={() => restart(false)}>
             Practice more
           </button>
-          <Link to="/" className="btn">
+          <Link to="/zh" className="btn">
             Home
           </Link>
         </div>

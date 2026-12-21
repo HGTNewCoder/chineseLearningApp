@@ -36,7 +36,7 @@ export function DeckEditorPage() {
     return (
       <section className="page">
         <h1>Deck not found</h1>
-        <Link to="/flashcards" className="btn">
+        <Link to="/zh/flashcards" className="btn">
           Back to flashcards
         </Link>
       </section>
@@ -85,12 +85,12 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
   const trimmedName = name.trim();
   const save = () => {
     const id = saveDeck({ name: trimmedName, wordIds: selected }, deckId);
-    navigate(`/flashcards?deck=${id}`);
+    navigate(`/zh/flashcards?deck=${id}`);
   };
 
   return (
     <section className="page deck-editor">
-      <Link to="/flashcards" className="back-link">
+      <Link to="/zh/flashcards" className="back-link">
         ← Flashcards
       </Link>
       <h1>{deckId ? 'Edit deck' : 'New deck'}</h1>
@@ -200,7 +200,7 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
         <button className="btn btn-primary" onClick={save} disabled={!trimmedName || selected.length === 0}>
           Save deck
         </button>
-        <Link to="/flashcards" className="btn">
+        <Link to="/zh/flashcards" className="btn">
           Cancel
         </Link>
         {deckId &&
@@ -210,7 +210,7 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
                 className="btn btn-danger"
                 onClick={() => {
                   deleteDeck(deckId);
-                  navigate('/flashcards');
+                  navigate('/zh/flashcards');
                 }}
               >
                 Yes, delete deck

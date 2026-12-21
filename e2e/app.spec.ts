@@ -21,27 +21,32 @@ async function stroke(page: Page, from: [number, number], to: [number, number]) 
 const writeYi = (page: Page) => stroke(page, [0.12, 0.5], [0.88, 0.49]);
 
 async function openYiFromMemory(page: Page) {
-  await page.goto('/lessons/hsk1-2');
+  await page.goto('/zh/vocabulary/hsk1-2');
   await page.getByRole('button', { name: '一', exact: true }).click();
   await page.getByRole('button', { name: /From memory/ }).click();
   await expect(page.getByText('one; single')).toBeVisible();
 }
 
-test('learns a word in a lesson, then reviews it in practice', async ({ page }) => {
+test('learns a word in a lesson, then reviews it', async ({ page }) => {
+  test.slow(); // writes the same character twice
   await openYiFromMemory(page);
   await writeYi(page);
   await expect(page.getByRole('status')).toContainText('Perfect!');
 
-  // The learned word is now due for review.
-  await page.getByRole('link', { name: /Practice/ }).click();
+  // The learned word is now due for review; Home links to it.
+  await page.getByRole('navigation', { name: 'Learning', exact: true }).getByRole('link', { name: 'Home' }).click();
+  await page.getByRole('link', { name: /1\s*Due for review/ }).click();
+  await expect(page).toHaveURL(/\/zh\/practice$/);
+  await expect(page.getByRole('navigation', { name: 'Learning', exact: true }).getByRole('link', { name: /Vocabulary/ })).toHaveAttribute('aria-current', 'page');
   await expect(page.getByText('one; single')).toBeVisible();
   await writeYi(page);
   await expect(page.getByRole('status')).toContainText('Perfect!');
 
   // Progress survives a reload: one word learned, two activities today (learn + review).
   await page.goto('/');
+  await expect(page).toHaveURL(/\/zh$/);
   await expect(page.locator('.donut__center')).toHaveText(/^1\s*words learned$/);
-  await expect(page.getByText(/Today: 2 \/ 10 words/)).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: 'Daily goal' })).toHaveAttribute('aria-valuenow', '2');
   await expect(page.getByText('1-day streak')).toBeVisible();
 });
 
@@ -97,7 +102,7 @@ test('writes with Apple Pencil while a palm rests on the screen', async ({ page,
 });
 
 test('walks through a word stroke by stroke', async ({ page }) => {
-  await page.goto('/lessons/hsk1-2');
+  await page.goto('/zh/vocabulary/hsk1-2');
   await page.getByRole('button', { name: '我们', exact: true }).click();
   await page.getByRole('button', { name: /^2\s*Stroke by stroke$/ }).click();
   await expect(page.getByText('Character 1 of 2 · Stroke 1 of 7')).toBeVisible();
@@ -107,8 +112,8 @@ test('walks through a word stroke by stroke', async ({ page }) => {
   await expect(page.getByText('Character 2 of 2 · Stroke 1 of 5')).toBeVisible();
 });
 
-test('listens to a contextual example and inspects a dictionary radical during a lesson', async ({ page }) => {
-  await page.goto('/lessons/hsk1-1');
+test('listens to a contextual example during a lesson', async ({ page }) => {
+  await page.goto('/zh/vocabulary/hsk1-1');
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await page.getByRole('button', { name: '的', exact: true }).click();
   await page.getByText('Words in context', { exact: true }).click();
@@ -126,32 +131,30 @@ test('listens to a contextual example and inspects a dictionary radical during a
   await player.evaluate((audio: HTMLAudioElement) => audio.play());
   await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
   await page.context().setOffline(false);
-  await page.getByText('Character radicals', { exact: true }).click();
-  await expect(page.locator('.radical-list dt')).toHaveText('的');
-  await expect(page.locator('.radical-glyph')).toHaveText('白');
   await page.getByRole('button', { name: /From memory/ }).click();
   await expect(examples).toHaveCount(0);
-  await expect(page.locator('.radical-list')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Character radicals' })).toHaveCount(0);
 });
 
-test('browses higher HSK levels', async ({ page }) => {
-  await page.goto('/lessons');
+test('browses higher HSK levels in Vocabulary', async ({ page }) => {
+  await page.goto('/zh/vocabulary');
   await page.getByRole('tab', { name: /HSK 6/ }).click();
   await expect(page).toHaveURL(/hsk=6/);
   await page.getByRole('link', { name: /Lesson 1\b/ }).first().click();
-  await expect(page.getByRole('heading', { name: 'HSK 6 · Lesson 1' })).toBeVisible();
+  // HSK 6 words load as their own chunk, which can be slow while other tests run in parallel.
+  await expect(page.getByRole('heading', { name: 'HSK 6 · Lesson 1' })).toBeVisible({ timeout: 20_000 });
   await expect(page.locator('.prompt-card__pinyin')).not.toBeEmpty();
 });
 
 test('works offline after the first visit', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('/zh');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload(); // now controlled by the service worker, which caches the app
   await expect(page.getByRole('heading', { name: /Learn to write Chinese/ })).toBeVisible();
 
   await context.setOffline(true);
-  await page.goto('/lessons');
-  await expect(page.getByRole('heading', { name: 'Lessons' })).toBeVisible();
+  await page.goto('/zh/vocabulary');
+  await expect(page.getByRole('heading', { name: /^Vocabulary/ })).toBeVisible();
 });
 
 test('explains that sync is off when no backend is configured', async ({ page }) => {
@@ -161,16 +164,14 @@ test('explains that sync is off when no backend is configured', async ({ page })
   await expect(page.getByRole('link', { name: 'Arphic Public License' })).toHaveAttribute('href', '/char-data/ARPHICPL.TXT');
 });
 
-test('centers the learning links and opens settings from the gear', async ({ page, isMobile }) => {
+test('shows the Chinese links and opens settings from the gear', async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto('/lessons');
+  await page.goto('/zh/lessons');
 
   const header = page.getByRole('banner');
-  const learning = header.getByRole('navigation', { name: 'Learning' });
-  await expect(learning.getByRole('link')).toHaveText(['Lessons', 'Practice', 'Flashcards']);
-  const bar = (await header.boundingBox())!;
-  const links = (await learning.boundingBox())!;
-  expect(Math.abs(bar.x + bar.width / 2 - links.x - links.width / 2)).toBeLessThan(1);
+  const learning = header.getByRole('navigation', { name: 'Learning', exact: true });
+  await expect(learning.getByRole('link')).toHaveText(['Home', 'Lessons', 'Vocabulary', 'Flashcards', 'Radicals']);
+  await expect(learning.getByRole('link', { name: 'Lessons' })).toHaveAttribute('aria-current', 'page');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
 
   const settings = header.getByRole('link', { name: 'Settings' });
@@ -180,8 +181,25 @@ test('centers the learning links and opens settings from the gear', async ({ pag
   await expect(settings).toHaveAttribute('aria-current', 'page');
 });
 
+test('keeps the HSK lessons in Vocabulary while Lessons is empty', async ({ page }) => {
+  await page.goto('/zh/lessons');
+  await expect(page.getByRole('heading', { name: 'New lessons are on the way' })).toBeVisible();
+  await expect(page.locator('.lesson-card')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Go to Vocabulary' }).click();
+  await expect(page.getByRole('heading', { name: /^Vocabulary/ })).toBeVisible();
+  await page.getByRole('link', { name: /Lesson 1\b/ }).first().click();
+  await expect(page).toHaveURL(/\/zh\/vocabulary\/hsk1-1$/);
+  await expect(page.getByRole('navigation', { name: 'Learning', exact: true }).getByRole('link', { name: /Vocabulary/ })).toHaveAttribute('aria-current', 'page');
+  // Old lesson links open the same lesson in its new place.
+  await page.goto('/zh/lessons/hsk1-3');
+  await expect(page).toHaveURL(/\/zh\/vocabulary\/hsk1-3$/);
+  // The old Skills page is gone; its links go home.
+  await page.goto('/zh/skills');
+  await expect(page).toHaveURL(/\/zh$/);
+});
+
 test('flips through a deck with flashcards', async ({ page }) => {
-  await page.goto('/flashcards');
+  await page.goto('/zh/flashcards');
   await expect(page.getByText('No decks yet.')).toBeVisible();
   await page.getByRole('link', { name: '+ New deck' }).click();
   await page.getByLabel('Deck name').fill('Lesson 2');
@@ -214,7 +232,7 @@ test('flips through a deck with flashcards', async ({ page }) => {
 });
 
 test('builds a custom deck from picked words and studies it', async ({ page }) => {
-  await page.goto('/flashcards');
+  await page.goto('/zh/flashcards');
   await page.getByRole('link', { name: '+ New deck' }).click();
   await page.getByLabel('Deck name').fill('Food');
 
@@ -225,13 +243,13 @@ test('builds a custom deck from picked words and studies it', async ({ page }) =
   await expect(page.getByText('2 words selected')).toBeVisible();
 
   await page.getByRole('button', { name: 'Save deck' }).click();
-  await expect(page).toHaveURL(/\/flashcards\?deck=/);
+  await expect(page).toHaveURL(/\/zh\/flashcards\?deck=/);
   await expect(page.getByRole('radio', { name: /Food/ })).toBeChecked();
   await page.getByRole('button', { name: 'Start · 2 cards' }).click();
   await expect(page.getByRole('heading', { name: 'Food' })).toBeVisible();
 
   // The deck survives a reload and can be edited.
-  await page.goto('/flashcards');
+  await page.goto('/zh/flashcards');
   await page.getByRole('link', { name: 'Edit Food' }).click();
   await page.getByRole('button', { name: 'Remove 米饭' }).click();
   await page.getByRole('button', { name: 'Save deck' }).click();
