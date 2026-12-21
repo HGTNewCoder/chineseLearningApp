@@ -1,0 +1,30 @@
+/* A · Clean slate — neutral greys, one blue accent, thin borders, no shadows. */
+html[data-direction='a'] {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ko: 'Noto Sans KR', 'Plus Jakarta Sans', sans-serif;
+  --font-zh: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --display-tracking: -0.02em;
+  --radius: 14px; --radius-sm: 10px; --radius-btn: 12px; --radius-pill: 10px;
+
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f5; --border: #e4e4e7; --card-border: #e4e4e7;
+  --nav-bg: rgba(255,255,255,.85); --nav-bg-solid: #ffffff;
+  --text: #18181b; --muted: #52525b; --track: #e4e4e7;
+  --primary: #2563eb; --primary-hover: #1d4ed8; --on-primary: #ffffff; --primary-soft: #eff4ff; --primary-text: #1d4ed8; --ring: #2563eb;
+  --success: #15803d; --success-ink: #14532d; --success-soft: #ecfdf3; --success-border: #bbf7d0;
+  --warm-soft: #fff4e5; --warm-ink: #9a3412;
+  --tint-1: #eff4ff; --tint-1-ink: #1d4ed8; --tint-2: #f4f4f5; --tint-2-ink: #18181b; --tint-3: #ecfdf3; --tint-3-ink: #15803d;
+  --shadow: none; --shadow-sm: 0 1px 2px rgba(0,0,0,.06); --btn-shadow: none;
+}
+html[data-direction='a'][data-theme='dark'] {
+  --bg: #0b0b0d; --surface: #141417; --surface-2: #1d1d21; --border: #2a2a30; --card-border: #2a2a30;
+  --nav-bg: rgba(11,11,13,.85); --nav-bg-solid: #0b0b0d;
+  --text: #f4f4f5; --muted: #a1a1aa; --track: #2a2a30;
+  --primary: #2563eb; --primary-hover: #1d4ed8; --on-primary: #ffffff; --primary-soft: #172033; --primary-text: #93b8ff; --ring: #60a5fa;
+  --success: #4ade80; --success-ink: #bbf7d0; --success-soft: #0f2418; --success-border: #1f4d32;
+  --warm-soft: #2a1d10; --warm-ink: #fdba74;
+  --tint-1: #172033; --tint-1-ink: #93b8ff; --tint-2: #1d1d21; --tint-2-ink: #f4f4f5; --tint-3: #0f2418; --tint-3-ink: #4ade80;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+}
+html[data-direction='a'] .nav__links a[aria-current='page'] { background: var(--surface-2); color: var(--text); }
+html[data-direction='a'] .tile { box-shadow: none; border: 1px solid var(--border); }

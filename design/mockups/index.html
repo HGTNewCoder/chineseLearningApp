@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redesign — pick a direction</title>
+  <style>
+    body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #ececec; color: #1a1a1a; }
+    header { padding: 28px 32px 8px; max-width: 1240px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    p { margin: 0 0 8px; color: #444; }
+    .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 16px 24px 32px; max-width: 1240px; margin: 0 auto; }
+    .col h2 { margin: 0 0 4px; font-size: 1.1rem; }
+    .col p { font-size: .9rem; min-height: 88px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .links a { padding: 8px 10px; border-radius: 8px; background: #fff; color: #1a1a1a; text-decoration: none; font-size: .85rem; border: 1px solid #d4d4d4; }
+    .links a:hover { border-color: #1a1a1a; }
+    .phones { display: flex; gap: 10px; }
+    iframe { width: 375px; height: 720px; border: 0; border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.15); zoom: .78; }
+    @media (max-width: 960px) { .row { grid-template-columns: 1fr; } }
+    .names { max-width: 1240px; margin: 0 auto; padding: 0 32px 48px; }
+    .names li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Three directions for the redesign</h1>
+    <p>Same screens in each: Home (Korean selected) and a Hangul reading question. Phones below are 375px wide. Open the full view to see desktop, dark mode and the lesson screen. Content is placeholder.</p>
+  </header>
+  <div class="row">
+    <section class="col">
+      <h2>A · Clean slate</h2>
+      <p>White and grey, one blue accent, thin borders, no shadows. Quiet and tool-like, close to Notion or Linear. Plus Jakarta Sans.</p>
+      <div class="links">
+        <a href="app.html?d=a">Desktop · light</a><a href="app.html?d=a&theme=dark">Desktop · dark</a><a href="app.html?d=a&screen=lesson">Lesson</a><a href="app.html?d=a&screen=lesson&theme=dark">Lesson · dark</a>
+      </div>
+      <iframe title="Direction A on a phone" src="app.html?d=a"></iframe>
+    </section>
+    <section class="col">
+      <h2>B · Soft mint</h2>
+      <p>Airy teal, large rounded cards with soft shadows, icon rail on the left, pastel letter tiles. Closest to the reference feel. Outfit + Inter.</p>
+      <div class="links">
+        <a href="app.html?d=b">Desktop · light</a><a href="app.html?d=b&theme=dark">Desktop · dark</a><a href="app.html?d=b&screen=lesson">Lesson</a><a href="app.html?d=b&screen=lesson&theme=dark">Lesson · dark</a>
+      </div>
+      <iframe title="Direction B on a phone" src="app.html?d=b"></iframe>
+    </section>
+    <section class="col">
+      <h2>C · Warm notebook</h2>
+      <p>Cream paper, ink text, coral accent, pill buttons, a serif only for headings. Calm and personal, a light nod to paper without any old-style art. Fraunces + DM Sans.</p>
+      <div class="links">
+        <a href="app.html?d=c">Desktop · light</a><a href="app.html?d=c&theme=dark">Desktop · dark</a><a href="app.html?d=c&screen=lesson">Lesson</a><a href="app.html?d=c&screen=lesson&theme=dark">Lesson · dark</a>
+      </div>
+      <iframe title="Direction C on a phone" src="app.html?d=c"></iframe>
+    </section>
+  </div>
+  <section class="names">
+    <h2>Name ideas</h2>
+    <ol>
+      <li><b>Glyphwise</b> — about learning scripts, works for any language. Used in the mockups as a placeholder.</li>
+      <li><b>ZiJa</b> — 字 is “zì” in Chinese and “ja” (자) in Korean; both mean “character”. Short and specific to the idea.</li>
+      <li><b>Inkstep</b> — step by step, stroke by stroke. Fits writing more than reading.</li>
+      <li><b>Letterway</b> — plain English, friendly, says “a path through letters”.</li>
+      <li><b>Scriptling</b> — playful, suggests starting small with a new script.</li>
+    </ol>
+    <p>None of these has been checked for trademarks or domain availability.</p>
+  </section>
+</body>
+</html>

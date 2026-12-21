@@ -1,0 +1,33 @@
+/* C · Warm notebook — cream paper, ink text, coral accent, a serif for headings only. */
+html[data-direction='c'] {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-ko: 'Noto Sans KR', 'DM Sans', sans-serif;
+  --font-zh: 'Noto Serif SC', 'SimSun', serif;
+  --display-weight: 600; --display-tracking: -0.01em;
+  --radius: 18px; --radius-sm: 12px; --radius-btn: 999px; --radius-pill: 999px;
+
+  --bg: #fbf7f1; --surface: #fffdf9; --surface-2: #f3ece2; --border: #e8dfd2; --card-border: #ece3d6;
+  --nav-bg: rgba(251,247,241,.88); --nav-bg-solid: #fbf7f1;
+  --text: #2a2520; --muted: #675d52; --track: #ebe2d5;
+  --primary: #c2410c; --primary-hover: #a8380a; --on-primary: #ffffff; --primary-soft: #fbe8dc; --primary-text: #9f3a0e; --ring: #c2410c;
+  --success: #3d7a4c; --success-ink: #24502f; --success-soft: #e8f2e6; --success-border: #c8e0c6;
+  --warm-soft: #fbe8dc; --warm-ink: #9f3a0e;
+  --tint-1: #fbe8dc; --tint-1-ink: #9f3a0e; --tint-2: #e8f2e6; --tint-2-ink: #24502f; --tint-3: #e6ecf5; --tint-3-ink: #2f4a78;
+  --shadow: 0 1px 0 rgba(42,37,32,.04); --shadow-sm: 0 2px 6px rgba(42,37,32,.08); --btn-shadow: none;
+}
+html[data-direction='c'][data-theme='dark'] {
+  --bg: #191612; --surface: #221e19; --surface-2: #2b2620; --border: #3a332b; --card-border: #332d26;
+  --nav-bg: rgba(25,22,18,.88); --nav-bg-solid: #191612;
+  --text: #f3ece2; --muted: #b9ad9e; --track: #3a332b;
+  --primary: #f0844f; --primary-hover: #f59b6c; --on-primary: #1d120b; --primary-soft: #3a2519; --primary-text: #f7a77c; --ring: #f7a77c;
+  --success: #7cc28d; --success-ink: #c9ebcf; --success-soft: #1b2a1e; --success-border: #2f4b35;
+  --warm-soft: #3a2519; --warm-ink: #f7a77c;
+  --tint-1: #3a2519; --tint-1-ink: #f7a77c; --tint-2: #1b2a1e; --tint-2-ink: #7cc28d; --tint-3: #1f2a3d; --tint-3-ink: #a9bfe6;
+  --shadow: none; --shadow-sm: 0 2px 6px rgba(0,0,0,.35);
+}
+html[data-direction='c'] .page--home { max-width: 980px; }
+html[data-direction='c'] .nav__links a[aria-current='page'] { background: var(--text); color: var(--bg); }
+html[data-direction='c'] .meta { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+html[data-direction='c'] .stat__num, html[data-direction='c'] .ring b { font-family: var(--font-display); }
+html[data-direction='c'] .quiz__glyph { background: var(--surface); border-style: dashed; border-width: 2px; }

@@ -1,0 +1,48 @@
+/* B · Soft mint — airy teal, big rounded cards, soft shadows, icon rail on the left. */
+html[data-direction='b'] {
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-ko: 'Noto Sans KR', 'Inter', sans-serif;
+  --font-zh: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --display-weight: 600;
+  --radius: 22px; --radius-sm: 14px; --radius-btn: 16px; --radius-pill: 999px;
+
+  --bg: #f4f9f8; --surface: #ffffff; --surface-2: #edf5f3; --border: #d9e8e5; --card-border: transparent;
+  --nav-bg: #ffffff; --nav-bg-solid: #ffffff;
+  --text: #13302c; --muted: #4a625e; --track: #dcebe8;
+  --primary: #0f766e; --primary-hover: #0b5f58; --on-primary: #ffffff; --primary-soft: #dcf3ef; --primary-text: #0b5f58; --ring: #0f766e;
+  --success: #15803d; --success-ink: #14532d; --success-soft: #e6f7ec; --success-border: #bfe8cc;
+  --warm-soft: #fff0eb; --warm-ink: #a3361f;
+  --tint-1: #ffe4de; --tint-1-ink: #a3361f; --tint-2: #dcf3ef; --tint-2-ink: #0b5f58; --tint-3: #e2e8ff; --tint-3-ink: #3343a8;
+  --shadow: 0 1px 2px rgba(19,48,44,.04), 0 8px 24px rgba(19,48,44,.06);
+  --shadow-sm: 0 2px 8px rgba(19,48,44,.08);
+  --btn-shadow: 0 6px 16px rgba(15,118,110,.25);
+}
+html[data-direction='b'][data-theme='dark'] {
+  --bg: #0b1514; --surface: #122120; --surface-2: #182b29; --border: #23403c; --card-border: #1d3532;
+  --nav-bg: #0f1c1b; --nav-bg-solid: #0f1c1b;
+  --text: #e6f2f0; --muted: #9bb4b0; --track: #23403c;
+  --primary: #2dd4bf; --primary-hover: #5eead4; --on-primary: #06201d; --primary-soft: #133a35; --primary-text: #5eead4; --ring: #5eead4;
+  --success: #4ade80; --success-ink: #bbf7d0; --success-soft: #10291b; --success-border: #1f4d32;
+  --warm-soft: #2d1a14; --warm-ink: #fca58f;
+  --tint-1: #3a211a; --tint-1-ink: #fca58f; --tint-2: #133a35; --tint-2-ink: #5eead4; --tint-3: #1c2550; --tint-3-ink: #aab6ff;
+  --shadow: 0 8px 24px rgba(0,0,0,.25); --shadow-sm: 0 2px 8px rgba(0,0,0,.3); --btn-shadow: none;
+}
+
+/* Icon rail on wide screens */
+@media (min-width: 761px) {
+  html[data-direction='b'] .nav {
+    position: fixed; inset: 0 auto 0 0; width: 92px; flex-direction: column; align-items: center; gap: 20px;
+    padding: 16px 8px; border-bottom: 0; border-right: 1px solid var(--border); backdrop-filter: none;
+  }
+  html[data-direction='b'] .brand { flex-direction: column; gap: 4px; }
+  html[data-direction='b'] .brand__name { font-size: .7rem; color: var(--muted); }
+  html[data-direction='b'] .brand__mark { width: 44px; height: 44px; border-radius: 14px; }
+  html[data-direction='b'] .nav__links { flex-direction: column; margin: 0; gap: 6px; }
+  html[data-direction='b'] .nav__links a {
+    flex-direction: column; gap: 4px; width: 72px; min-height: 60px; padding: 8px 4px; border-radius: 16px; font-size: .72rem; justify-content: center;
+  }
+  html[data-direction='b'] .nav__links .badge { position: absolute; top: 4px; right: 8px; height: 18px; min-width: 18px; font-size: .65rem; }
+  html[data-direction='b'] .nav__tools { flex-direction: column; margin-top: auto; }
+  html[data-direction='b'] .page--home { padding-left: 116px; max-width: 1180px; }
+}
