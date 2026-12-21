@@ -1,12 +1,21 @@
-# Hanzi Trainer
+# Glyphwise
 
-A web app for learning to write Chinese characters. It shows you the English meaning and pinyin, you draw the characters with your mouse (or finger), and it checks every stroke's shape, direction and order.
+A web app for learning new scripts, formerly Hanzi Trainer. Pick a language on the first visit and switch at any time from the header; each language keeps its own progress.
 
-- **Lessons:** 500 lessons covering HSK 1–6 (4,991 words, 10 per lesson). Each word goes through four steps: watch the animation, step through it stroke by stroke, trace it, then write it from memory.
-- During the Watch step, open **Words in context** on selected words to hear Mandarin sentences, dialogues and short passages with pinyin and Vietnamese notes. Open **Character radicals** to see the dictionary radical of each HSK character and its meaning in Vietnamese.
-- **Roadmap to AI Researcher** is an optional track under Lessons. Study Mandarin terms for machine learning, listen to their pronunciation, trace their characters and practice recall. Topic completion is saved separately from HSK reviews.
-- The **AI vocabulary bank** includes the 16 study terms and 16 additional reference terms. Filter by topic or search in Chinese, pinyin, English or Vietnamese.
-- **Practice:** spaced-repetition review (Leitner boxes, 0/1/3/7/14 days). A word passes with at most one mistake per character, and missed words come back at the end of the session.
+## Korean: read Hangul
+
+- **Hangul course:** thirteen short units in the order Mirinae uses, from the basic vowels and consonants to syllable blocks, batchim, linking sounds and first words. Each unit has a short intro, letter cards with romanization (Revised Romanization) and an example word, then a quiz. Letter cards draw each letter stroke by stroke, and show a new letter growing from one you know when the sound is related too: ㅏ plus one stroke is ㅑ (a → ya), ㄱ plus one stroke is ㅋ (g → k with a puff of air), ㄱ written twice is ㄲ.
+- **Quiz and review:** reading questions ("How is this read?"), building words from syllable tiles, and, when the device has a Korean voice, listening questions. Right and wrong answers play a short sound (turn it off in Settings). A missed question comes back at the end. Learned letters join a spaced-repetition review.
+- **Chart:** all 40 letters, with the ones you have learned marked. Sounds use the device's own text-to-speech, so nothing is downloaded.
+
+## Chinese: write characters
+
+It shows you the English meaning and pinyin, you draw the characters with your mouse (or finger), and it checks every stroke's shape, direction and order.
+
+- **Vocabulary:** 500 word lessons covering HSK 1–6 (4,991 words, 10 per lesson). The Lessons tab is empty for now while new structured lessons are written. Each word goes through four steps: watch the animation, step through it stroke by stroke, trace it, then write it from memory.
+- During Watch, open **Words in context** on selected words to follow the recording with synchronized pinyin and Vietnamese translations. **Character radicals** appears below the writing exercise for more complex characters and returns after recall. The **Radical** tab indexes the 214 Kangxi radicals with examples.
+- In **Practice → Listening**, choose from all 22 recordings. Playback follows the pinyin word by word and highlights the corresponding Vietnamese phrase at slow, normal or fast speed.
+- **Practice** (from Home or the end of a lesson): spaced-repetition review (Leitner boxes, 0/1/3/7/14 days). A word passes with at most one mistake per character, and missed words come back at the end of the session.
 - **Daily goal and streaks:** track words per day and consecutive days practiced.
 - **Accounts and sync (optional):** sign up with a display name, email and password to back up progress and use it on any device. Progress is local-first, so the app works fully without an account and offline.
 - **Installable and offline:** a Progressive Web App that works offline after the first visit.

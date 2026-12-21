@@ -6,6 +6,8 @@ Tài liệu này dẫn bạn đi hết các bước để bật **tài khoản v
 - Đăng nhập bằng **Google** được hoãn. Bản hiện tại dùng email và mật khẩu.
 - Tiến độ học, lịch ôn, thẻ tự tạo và cài đặt được lưu lên cloud, dùng chung trên nhiều thiết bị.
 
+Tiến độ tiếng Hàn dùng chung các bảng này, với id có tiền tố `ko:` (ví dụ `ko:ㅏ`, `ko:vowels`), nên không cần thêm cột hay bảng nào.
+
 Không có Supabase thì app vẫn chạy bình thường, chỉ lưu trong trình duyệt. Mọi bước dưới đây đều làm trên giao diện web, không cần cài Supabase CLI.
 
 Thời gian ước tính: khoảng 20–30 phút.

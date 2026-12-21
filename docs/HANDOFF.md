@@ -1,0 +1,160 @@
+# Handoff — trạng thái dự án và việc cần làm
+
+Cập nhật: 2026-12-21. File này giữ lại context của các phiên làm việc trước, để chuyển sang công cụ khác (Codex, Claude Code…) vẫn làm tiếp được. Quy tắc kỹ thuật và cấu trúc code nằm ở [AGENTS.md](../AGENTS.md).
+
+## 0. Mới nhất (2026-12-22, phiên 3)
+
+- **Tiếng Trung:** các bài HSK (500 bài, 4.991 từ) chuyển từ Lessons sang **Vocabulary**: `/zh/vocabulary` và `/zh/vocabulary/:lessonId`.
+  - Danh sách từ tìm kiếm được của phiên 2 đã bỏ.
+  - **Lessons** (`/zh/lessons`) tạm là trang trống, có nút dẫn sang Vocabulary.
+  - Link cũ `/zh/lessons/:id` và `/lessons` tự chuyển sang Vocabulary.
+- **Tiếng Hàn, sửa lại ý "thêm nét":** chỉ nối hai chữ khi âm cũng liên quan:
+  - ㅏ→ㅑ (thêm y), ㄱ→ㅋ (thêm hơi), ㄱ→ㄲ (căng), ㅗ+ㅏ→ㅘ.
+  - Bỏ các cặp chỉ giống hình mà khác âm: ㅣ→ㅏ, ㅡ→ㅗ, ㄴ→ㄷ, ㅁ→ㅂ, ㅅ→ㅈ, ㅇ→ㅎ. Người dùng nói rõ đây là hiểu sai ý.
+  - Các chữ này giờ được vẽ theo thứ tự nét, không có chữ gốc đi kèm. Có test chặn việc nối lại các cặp này.
+
+## 0.1 Phiên 2 (2026-12-21): giáo trình Hangul mới, âm thanh, tiếng Trung theo style B
+
+- **Âm thanh đúng/sai:** `src/lib/sfx.ts` (Web Audio, dưới 300ms, không cần file). Có thể tắt ở Settings → Sound effects (key `hanzi-trainer:sfx`, lưu theo thiết bị).
+- **Giáo trình Hangul làm lại theo Mirinae** (xem `docs/research/mirinae-curriculum.md`). Có 13 bài; phần ngữ pháp người dùng bảo tạm bỏ qua.
+  - Mã thẻ ôn tập giữ nguyên, nên tiến độ cũ vẫn còn.
+  - Tiến độ mỗi bài giờ đếm từ thẻ ôn tập.
+  - Slug cũ (`vowels`, `consonants`…) vẫn mở đúng bài.
+- **Chữ hình thành bằng cách thêm nét:** `src/lib/jamo.ts` (nét SVG vẽ tay cho 40 chữ) và `LetterBuild.tsx` (hoạt hình stroke-dashoffset, nút "Watch again", đứng yên khi giảm chuyển động).
+- **Câu hỏi ghép từ:** mỗi bài có 3 câu "Build the word", ghép từ các ô âm tiết.
+- **Tiếng Trung:**
+  - **Bỏ hẳn Skills:** trang, bài gõ pinyin và test liên quan. `/zh/skills` chuyển về `/zh`.
+  - **Thêm trang Vocabulary** (`/zh/vocabulary`): danh sách mọi từ HSK, tìm kiếm, lọc All/Learned/Due/New, và nút ôn bằng cách viết (`/zh/practice`) hoặc nghe. Practice không còn trên thanh điều hướng.
+  - **Thanh điều hướng:** Home, Lessons, Vocabulary, Flashcards, Radicals.
+- **Style B cho cả hai ngôn ngữ:** thanh dọc bên trái trên desktop, card bo 22px, nút bo 16px, font Inter/Outfit. Tiếng Trung giữ bảng màu ấm. Đã gỡ font DM Sans và Fraunces.
+- **Kiểm tra:** typecheck và build OK; Vitest pass hết. Có 2 lỗi e2e đã biết:
+  - "explains that sync is off" fail vì máy có `.env.local` thật.
+  - "listens to a contextual example during a lesson" lúc pass lúc fail ở bước âm thanh offline. Việc sửa đã được đề xuất thành task riêng.
+- **Chưa commit.**
+
+## 0.2 Phiên 1 (2026-12-21): thiết kế lại + thêm tiếng Hàn
+
+Thay cho phong cách tiên hiệp ở mục 2.1. Phần mô tả kỹ thuật đầy đủ nằm ở AGENTS.md (Routes and languages, Design rules).
+
+- **Đổi tên tạm thành "Glyphwise".** Tên nằm ở `src/lib/brand.ts`, `index.html`, `public/manifest.webmanifest`, `README.md`. Người dùng chưa chốt tên, nên đổi được dễ.
+- **Bỏ toàn bộ phong cách cổ trang** (mây, hạc, con dấu, font thư pháp, `Celestial.tsx`). Người dùng chọn từ 3 mockup trong `design/mockups/`: nội dung tiếng Trung theo **C (Warm notebook)**, nội dung tiếng Hàn theo **B (Soft mint)**. Ở phiên 2, tiếng Trung chuyển sang bố cục B nhưng giữ màu của C.
+- **Đa ngôn ngữ:** route `/zh/...` và `/ko/...`, đường dẫn cũ tự chuyển về `/zh/...`. `/` hiện trang chọn ngôn ngữ ở lần đầu.
+- **Khóa đọc Hangul:** 8 chương (đã làm lại thành 13 bài ở phiên 2), quiz đọc và nghe (nghe chỉ hiện khi thiết bị có giọng tiếng Hàn), ôn tập theo SRS, bảng chữ cái. Chưa có phần viết.
+- **Lưu tiến độ tiếng Hàn:** dùng id có tiền tố `ko:` trong cùng state, nên không cần migration Supabase. Mục tiêu ngày và streak tính chung cho hai ngôn ngữ.
+- **Kiểm tra:**
+  - typecheck và build OK; `npm test` 110 test pass; e2e 38 test pass, 1 skip.
+  - Test "explains that sync is off" chỉ pass khi build không có `.env.local`. Máy này đã có `.env.local` thật, nên khi chạy e2e cục bộ test đó sẽ fail.
+- **Chưa commit.**
+- **Việc tồn tại:**
+  - Ảnh `.webp` chưa track trong `src/assets/landscapes` không còn được dùng.
+  - Trang About vẫn nhắc "AI research terms" dù phần AI roadmap đã bị xoá trước đó.
+
+## 1. Bối cảnh
+
+- Repo được clone từ https://github.com/FilPTNK/chineseLearningApp vào `C:\Users\HP\Desktop\Project\Duolingo`. Remote `origin` vẫn trỏ về repo gốc đó.
+- **Mục tiêu của người dùng:**
+  1. Thiết kế lại giao diện theo phong cách **tiên hiệp / tu tiên Trung Quốc**, chỉ về mặt hình ảnh: mây mờ, thiên đình, hạc, núi, giấy và mực.
+  2. Thêm nút chuyển sáng/tối.
+  3. Thêm tài khoản bằng Supabase: email, tên hiển thị, mật khẩu, và đăng nhập bằng Google.
+- **Quyết định quan trọng:** người dùng đã **bỏ ý tưởng "cảnh giới tu luyện"**, nên không thêm cơ chế game (cấp bậc, cảnh giới…). Chỉ giữ phong cách thiết kế.
+
+## 2. Những gì đã làm
+
+Tất cả là thay đổi **chưa commit** trên nhánh `master`.
+
+### 2.1 Thiết kế lại theo phong cách tiên hiệp
+
+- **Màu:** toàn bộ token màu trong `src/styles/global.css` được làm lại theo bảng màu truyền thống Trung Hoa. Ví dụ: 枫丹 cho accent, 宝蓝 cho nét vẽ, 苍筤 cho success, 赭石 cho danger, 石青 cho biểu đồ, 秋香 cho viền mây.
+- **Font:**
+  - Source Serif 4 cho tiêu đề.
+  - Ma Shan Zheng (thư pháp) cho con dấu thương hiệu.
+  - LXGW WenKai cho chữ Hán.
+- **Hình trang trí mới:** file `src/components/Celestial.tsx` gồm:
+  - `SkyBackdrop`: nền trời có mây trôi.
+  - `HeroScene`: núi, đảo bay, cung điện, hạc, mặt trời hoặc trăng.
+  - `CloudDivider`: dải mây phân cách ở footer.
+- Đã sửa lại các trang Home, Lessons, Lesson, Flashcards, Settings, Account cho hợp phong cách.
+- **Chế độ tập trung:** khi đang viết chữ (`/lessons/:id`, `/practice`, `/flashcards`), nền trời ngừng trôi và mờ đi (`.app.is-focus`).
+- **Review và sửa lỗi:**
+  - Đã review bằng các skill `han-design` và `xxd-existing-design-audit`.
+  - Đã sửa cả 12 vấn đề tìm được: độ tương phản, màu biểu đồ quá chói được đổi sang dải 石青/宝蓝, reduced-motion, kích thước vùng chạm, bố cục mobile…
+
+### 2.2 Nút sáng/tối
+
+- **Logic:** `src/lib/theme.ts` có ba lựa chọn: theo thiết bị, sáng, tối. Lựa chọn lưu ở `localStorage` key `hanzi-trainer:theme`, riêng cho từng thiết bị và không đồng bộ lên cloud.
+- **Tránh nháy màu:** một đoạn script trong `index.html` đặt `data-theme` trước khi trang vẽ lần đầu.
+- **Hai chỗ đổi theme:**
+  - Nút mặt trời/mặt trăng trên thanh top bar.
+  - Nhóm "Appearance" trong Settings → Display.
+- **Canvas viết chữ:** Hanzi Writer được đổi màu ngay khi đổi theme (`CharacterCanvas.tsx`).
+- **Test:** `src/__tests__/theme.test.ts`.
+
+### 2.3 Tài khoản Supabase
+
+- **Đăng ký:** gồm tên hiển thị (tối đa 40 ký tự), email và mật khẩu (tối thiểu 8 ký tự).
+- **Đăng nhập:** bằng email và mật khẩu, hoặc nút "Continue with Google" có ở cả tab đăng nhập lẫn đăng ký.
+- **Trang tài khoản** khi đã đăng nhập có:
+  - Lời chào bằng tên hiển thị.
+  - Mục "Display name" để đổi tên.
+  - Mục "Password" để đổi mật khẩu.
+- **Thông báo lỗi** dễ hiểu cho các trường hợp: Google chưa bật trên Supabase, người dùng huỷ đăng nhập Google, và lỗi Google trả về qua URL.
+- **File đã sửa:** `src/sync/SyncProvider.tsx`, `src/pages/Account.tsx`, `src/App.tsx`, `src/styles/global.css`, `src/__tests__/Account.test.tsx`.
+
+### 2.4 Tài liệu
+
+- `docs/supabase-setup.md`: hướng dẫn tiếng Việt, end-to-end, gồm 11 mục: tạo project, SQL đầy đủ chép thẳng vào, Redirect URL, email, SMTP qua Resend, Google OAuth, biến môi trường, checklist kiểm thử, deploy Vercel, xử lý sự cố, bảo mật.
+- `README.md`: thêm phần Google sign-in, display name và link tới hướng dẫn trên.
+- `AGENTS.md` và file này: để chuyển công cụ mà không mất context.
+
+### 2.5 Kiểm tra lần gần nhất
+
+| Bước kiểm tra | Kết quả |
+| --- | --- |
+| `npm run typecheck` | OK |
+| `npm test` | 75 test, 13 file, đều pass |
+| `npm run build` | OK |
+| `npm run e2e` | 17 pass, 1 skip (cố ý: test cần màn hình cảm ứng, bỏ qua ở bản desktop) |
+| Theme trên trình duyệt | Đã kiểm tra: sáng, tối, Settings, mobile 375px |
+| Giao diện đăng nhập/đăng ký | Đã kiểm tra bằng env giả (cấu hình `hanzi-trainer-auth-ui`, cổng 5174) |
+| SQL trong `docs/supabase-setup.md` | Đối chiếu bằng script: khớp 100% với `supabase/migrations/` (5 bảng, 5 policy) |
+
+## 3. Việc cần làm tiếp
+
+Xếp theo thứ tự nên làm.
+
+1. **Commit thay đổi.**
+   - Hiện chưa có commit nào cho các phần trên: khoảng 18 file đã sửa, cùng các file mới `src/lib/theme.ts`, `src/components/Celestial.tsx`, `src/__tests__/theme.test.ts`, `docs/`, `AGENTS.md`, `CLAUDE.md`.
+   - Thư mục `.claude/` chứa `launch.json`. Có thể commit hoặc bỏ qua, tuỳ người dùng.
+   - Nên tách thành 2–3 commit: redesign, nút sáng/tối, tài khoản + tài liệu.
+2. **Chọn nơi push.**
+   - `origin` đang là repo gốc `FilPTNK/chineseLearningApp`, có thể người dùng không có quyền push.
+   - Nếu cần, tạo repo hoặc fork của người dùng rồi `git remote set-url origin …`. Phải hỏi người dùng trước khi push.
+3. **Tạo project Supabase thật** theo `docs/supabase-setup.md`, rồi điền `.env.local`:
+   ```
+   VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+   VITE_SUPABASE_ANON_KEY=<publishable hoặc anon key>
+   ```
+   Sau đó chạy lại `npm run dev`.
+4. **Kiểm thử luồng thật**, vì chưa từng chạy với Supabase thật. Dùng checklist ở mục 8 của `docs/supabase-setup.md`:
+   - Đăng ký và nhận email xác nhận.
+   - Tên hiển thị được lưu vào `raw_user_meta_data`.
+   - Đăng nhập Google và quay về `/account`.
+   - Đồng bộ giữa hai trình duyệt.
+   - Quên mật khẩu.
+   - RLS chặn truy cập ẩn danh.
+5. **Cấu hình SMTP riêng** (ví dụ Resend). Bộ gửi mặc định của Supabase chỉ gửi email tới thành viên team của project, nên người dùng thật sẽ không nhận được email xác nhận.
+6. **Deploy lên Vercel:**
+   - Thêm hai biến `VITE_SUPABASE_*`, rồi bấm **Redeploy**.
+   - Thêm domain thật vào Redirect URLs của Supabase, và kiểm tra lại Authorized redirect URI trên Google Cloud.
+7. ~~Lỗi cung điện khó thấy ở chế độ tối~~: không còn, vì hero cổ trang đã bị bỏ.
+8. **Tuỳ chọn, chỉ làm khi người dùng yêu cầu:**
+   - Đồng bộ lựa chọn theme lên tài khoản. Hiện cố ý chỉ lưu theo thiết bị.
+   - Thêm nhà cung cấp đăng nhập khác.
+   - Dịch giao diện sang tiếng Việt.
+
+## 4. Lưu ý khi làm tiếp
+
+- Đọc [AGENTS.md](../AGENTS.md) trước khi sửa code. Phần quy tắc thiết kế và cơ chế theme ở đó giải thích những chỗ dễ làm hỏng.
+- **Không bao giờ** đưa `service_role` key hay secret key vào app hoặc vào git. `.env.local` đã được git ignore.
+- **Skill thiết kế** đã cài cho Claude Code ở `C:\Users\HP\.claude\skills\`, gồm `ui-ux-pro-max`, `han-design`, các skill `xxd-*` (màu truyền thống Trung Hoa) và `design`. Codex không đọc được các skill này. Nếu cần dùng, mở file `SKILL.md` trong từng thư mục để làm theo thủ công.
+- **Muốn xem giao diện đăng nhập mà chưa có Supabase:** chạy `npx vite --port 5174 --strictPort` với hai biến `VITE_SUPABASE_URL=https://placeholder.supabase.co` và `VITE_SUPABASE_ANON_KEY=placeholder-key-for-ui-preview`.
