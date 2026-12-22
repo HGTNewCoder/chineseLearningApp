@@ -5,6 +5,8 @@ import { LetterBuild } from '../../components/korean/LetterBuild';
 import { QuizRunner, type QuizResult } from '../../components/korean/QuizRunner';
 import { SoundButton, VoiceNote } from '../../components/korean/SoundButton';
 import { getHangulUnit, HANGUL_UNITS, type HangulUnit } from '../../lib/hangul';
+import { getCourseLesson } from '../../lib/koreanCourse';
+import { CourseLessonFlow } from './CourseLesson';
 import { buildUnitQuiz, type Question } from '../../lib/hangulQuiz';
 import { JAMO } from '../../lib/jamo';
 import { useKoreanVoice } from '../../lib/speech';
@@ -15,12 +17,14 @@ type Step = 'intro' | 'learn' | 'quiz' | 'done';
 export default function KoreanUnitPage() {
   const { slug = '' } = useParams();
   const unit = getHangulUnit(slug);
+  const lesson = unit ? undefined : getCourseLesson(slug);
+  if (lesson) return <CourseLessonFlow key={lesson.id} lesson={lesson} />;
   if (!unit) {
     return (
       <section className="page empty-state">
-        <h1>Unit not found</h1>
+        <h1>Lesson not found</h1>
         <Link to="/ko/lessons" className="btn btn-primary">
-          See all units
+          See all lessons
         </Link>
       </section>
     );

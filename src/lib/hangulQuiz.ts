@@ -1,4 +1,10 @@
-import { ALL_HANGUL_ITEMS, unitOfItem, type HangulItem, type HangulUnit } from './hangul';
+import { ALL_HANGUL_ITEMS, getHangulItem, unitOfItem, type HangulItem, type HangulUnit } from './hangul';
+import { COURSE_ITEMS, lessonOfCard, lessonOfWord } from './koreanCourse';
+import type { Sentence } from './koreanLesson';
+import { buildPatternQuestion, buildWordQuestion } from './koreanLessonQuiz';
+import { shuffle, type Random } from './random';
+
+export { shuffle };
 
 /**
  * Multiple-choice reading questions for the Hangul course. All builders take `random`
@@ -8,8 +14,11 @@ import { ALL_HANGUL_ITEMS, unitOfItem, type HangulItem, type HangulUnit } from '
  * - listen: hear it, pick the matching letter or word. Only offered when a Korean voice exists.
  * - spell:  see a word's romanization and meaning, build it from syllable tiles. `options` are
  *           the tiles (a syllable can appear twice, as in 요요) and `answer` is the whole word.
+ *
+ * The beginner course adds meaning, fill, conjugate, order, translate and hear questions; they are
+ * built in koreanLessonQuiz.ts.
  */
-export type QuestionKind = 'read' | 'listen' | 'spell';
+export type QuestionKind = 'read' | 'listen' | 'spell' | 'meaning' | 'fill' | 'conjugate' | 'order' | 'translate' | 'hear';
 
 export interface Question {
   kind: QuestionKind;
@@ -18,6 +27,16 @@ export interface Question {
   answer: string;
   /** For spell questions: what to build. */
   word?: SpellWord;
+  /** Tile questions: the tiles of the answer in order. Spell questions use the answer's syllables. */
+  pieces?: string[];
+  /** Sentence questions: what is shown (a sentence with a blank, a verb, an English sentence). */
+  prompt?: string;
+  /** Sentence questions: a gloss shown under the prompt. */
+  hint?: string;
+  /** Sentence questions: the finished sentence and its meaning, shown after answering. */
+  full?: Sentence;
+  /** A tip shown after answering. */
+  note?: string;
 }
 
 export interface SpellWord {
@@ -35,16 +54,6 @@ export function spellWordOf(item: HangulItem): SpellWord | null {
 const SPELL_WORDS = ALL_HANGUL_ITEMS.map(spellWordOf).filter((w): w is SpellWord => w !== null);
 
 export const OPTION_COUNT = 4;
-type Random = () => number;
-
-export function shuffle<T>(list: readonly T[], random: Random = Math.random): T[] {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
 
 /** A single letter (jamo) rather than a syllable block or word. */
 export const isLetter = (item: HangulItem) => /^[\u3131-\u318e]$/.test(item.text);
@@ -110,10 +119,21 @@ export function buildUnitQuiz(unit: HangulUnit, { listen, random = Math.random }
   return shuffle([...read, ...heard, ...spelled], random);
 }
 
-/** One question per review card id: about a third listening (when a voice exists), some spelling, the rest reading. */
+/**
+ * One question per review card id. Hangul cards: about a third listening (when a voice exists),
+ * some spelling, the rest reading. Course words: their meaning. Lesson cards: one of the lesson's
+ * own practice questions.
+ */
 export function buildReviewQuiz(ids: string[], { listen, random = Math.random }: { listen: boolean; random?: Random }): Question[] {
   return ids.flatMap((id) => {
-    const item = ALL_HANGUL_ITEMS.find((i) => i.id === id);
+    const lesson = lessonOfCard(id);
+    if (lesson) return [buildPatternQuestion(lesson, random)];
+    const item = getHangulItem(id);
+    const courseLesson = lessonOfWord(id);
+    if (!item && courseLesson) {
+      const word = COURSE_ITEMS.find((i) => i.id === id)!;
+      return [buildWordQuestion(word, courseLesson, listen, random)];
+    }
     if (!item) return [];
     const roll = random();
     if (listen && canListen(item) && roll < 1 / 3) return [buildQuestion(item, 'listen', random)];

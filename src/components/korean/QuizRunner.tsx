@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { Question } from '../../lib/hangulQuiz';
+import type { Question, QuestionKind } from '../../lib/hangulQuiz';
+import { BLANK } from '../../lib/koreanLesson';
 import { playSfx } from '../../lib/sfx';
 import { speakKorean } from '../../lib/speech';
 import { Icon } from '../Icon';
@@ -21,7 +22,33 @@ interface Props {
   onFinish: (result: QuizResult) => void;
 }
 
-const PROMPT = { read: 'How is this read?', listen: 'Which one did you hear?', spell: 'Build the word' } as const;
+const PROMPT: Record<QuestionKind, string> = {
+  read: 'How is this read?',
+  listen: 'Which one did you hear?',
+  spell: 'Build the word',
+  meaning: 'What does this mean?',
+  fill: 'Fill in the blank',
+  conjugate: 'Pick the right form',
+  order: 'Put the words in order',
+  translate: 'Which sentence means this?',
+  hear: 'What did you hear?',
+};
+
+/** Kinds whose options are Korean (the rest offer romanization or English). */
+const KOREAN_OPTIONS = new Set<QuestionKind>(['listen', 'fill', 'conjugate', 'translate']);
+const TILES = new Set<QuestionKind>(['spell', 'order']);
+
+/** A sentence with its ___ blank drawn as a box, showing the picked answer once there is one. */
+function Blanked({ text, filled }: { text: string; filled: string | null }) {
+  const [before, after = ''] = text.split(BLANK);
+  return (
+    <>
+      {before}
+      <span className={`blank${filled ? ' is-filled' : ''}`}>{filled ?? <span className="visually-hidden">blank</span>}</span>
+      {after}
+    </>
+  );
+}
 
 /**
  * Runs a list of questions. A missed question comes back once at the end, so the learner
@@ -40,11 +67,14 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
 
   const question = queue[index];
   const isRight = picked !== null && picked === question?.answer;
-  const slots = question?.kind === 'spell' ? [...question.answer].length : 0;
+  const tiled = question ? TILES.has(question.kind) : false;
+  const pieces = question?.pieces ?? [...(question?.answer ?? '')];
+  const joiner = question?.kind === 'order' ? ' ' : '';
+  const slots = tiled ? pieces.length : 0;
 
   // Listening questions play as soon as they appear.
   useEffect(() => {
-    if (question?.kind === 'listen') speakKorean(question.item.say);
+    if (question?.kind === 'listen' || question?.kind === 'hear') speakKorean(question.item.say);
   }, [question]);
 
   useEffect(() => {
@@ -68,7 +98,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
     if (picked !== null || !question || tiles.includes(i)) return;
     const next = [...tiles, i];
     setTiles(next);
-    if (next.length === slots) choose(next.map((t) => question.options[t]).join(''));
+    if (next.length === slots) choose(next.map((t) => question.options[t]).join(joiner));
   };
 
   const removeTile = () => {
@@ -85,10 +115,10 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLInputElement || event.metaKey || event.ctrlKey || event.altKey || !question) return;
-      if (question.kind === 'spell' && event.key === 'Backspace') return removeTile();
+      if (tiled && event.key === 'Backspace') return removeTile();
       const n = Number(event.key);
       if (picked !== null || !(n >= 1 && n <= question.options.length)) return;
-      if (question.kind === 'spell') placeTile(n - 1);
+      if (tiled) placeTile(n - 1);
       else choose(question.options[n - 1]);
     };
     window.addEventListener('keydown', onKey);
@@ -96,9 +126,11 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
   });
 
   if (!question) return null;
-  const { item } = question;
+  const { item, kind } = question;
   const isWord = [...item.text].length > 1;
   const spoken = question.word ?? { word: item.text, roman: item.roman, meaning: item.meaning };
+  const long = question.options.some((o) => [...o].length > 12);
+  const placed = tiles.map((t) => question.options[t]).join(joiner);
 
   return (
     <section className="page quiz-page">
@@ -123,27 +155,48 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
 
       <div className="card quiz">
         <p className="eyebrow">{label}</p>
-        <h1>{PROMPT[question.kind]}</h1>
-        {question.kind === 'read' && (
+        <h1>{PROMPT[kind]}</h1>
+        {(kind === 'read' || kind === 'meaning') && (
           <span className={`quiz__glyph${isWord ? ' quiz__glyph--word' : ''}`} lang="ko">
             {item.text}
           </span>
         )}
-        {question.kind === 'listen' && (
+        {(kind === 'listen' || kind === 'hear') && (
           <button type="button" className="quiz__listen" onClick={() => speakKorean(item.say)} aria-label="Play the sound again">
             <Icon name="sound" />
           </button>
         )}
-
-        {question.kind === 'spell' ? (
+        {kind === 'fill' && question.prompt && (
           <>
-            <p className="spell__target">
-              <b>{question.word?.roman}</b> · “{question.word?.meaning}”
+            <p className="quiz__sentence" lang="ko">
+              <Blanked text={question.prompt} filled={picked} />
             </p>
+            <p className="quiz__hint">“{question.hint}”</p>
+          </>
+        )}
+        {kind === 'conjugate' && (
+          <>
+            <p className="quiz__sentence" lang="ko">
+              {question.prompt}
+            </p>
+            <p className="quiz__hint">
+              {question.hint} · “{question.full?.en}”
+            </p>
+          </>
+        )}
+        {(kind === 'translate' || kind === 'order') && <p className="quiz__sentence">“{question.prompt}”</p>}
+
+        {tiled ? (
+          <>
+            {kind === 'spell' && (
+              <p className="spell__target">
+                <b>{question.word?.roman}</b> · “{question.word?.meaning}”
+              </p>
+            )}
             <div
-              className={`spell__slots${picked === null ? '' : isRight ? ' is-correct' : ' is-wrong'}`}
+              className={`spell__slots${kind === 'order' ? ' spell__slots--words' : ''}${picked === null ? '' : isRight ? ' is-correct' : ' is-wrong'}`}
               lang="ko"
-              aria-label={`Your word: ${tiles.map((t) => question.options[t]).join('') || 'empty'}`}
+              aria-label={`Your ${kind === 'order' ? 'sentence' : 'word'}: ${placed || 'empty'}`}
               aria-live="polite"
             >
               {Array.from({ length: slots }, (_, i) => (
@@ -152,7 +205,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
                 </span>
               ))}
             </div>
-            <div className="choices choices--tiles" role="group" aria-label="Syllables">
+            <div className={`choices choices--tiles${kind === 'order' ? ' choices--words' : ''}`} role="group" aria-label={kind === 'order' ? 'Words' : 'Syllables'}>
               {question.options.map((syllable, i) => (
                 <button
                   key={i}
@@ -173,7 +226,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
             </button>
           </>
         ) : (
-          <div className="choices" role="group" aria-label="Answers">
+          <div className={`choices${long ? ' choices--long' : ''}`} role="group" aria-label="Answers">
             {question.options.map((option, i) => {
               const state =
                 picked === null ? '' : option === question.answer ? ' is-correct' : option === picked ? ' is-wrong' : '';
@@ -182,7 +235,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
                   key={option}
                   type="button"
                   className={`choice${state}`}
-                  lang={question.kind === 'listen' ? 'ko' : undefined}
+                  lang={KOREAN_OPTIONS.has(kind) ? 'ko' : undefined}
                   disabled={picked !== null}
                   aria-pressed={picked === option}
                   onClick={() => choose(option)}
@@ -205,12 +258,20 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
               <Icon name={isRight ? 'check' : 'x'} />
               {isRight ? 'Correct' : 'Not quite'}
             </p>
-            <p>
-              <span lang="ko">{spoken.word}</span> is read <b>{spoken.roman}</b>
-              {spoken.meaning ? ` and means “${spoken.meaning}”.` : '. '}
-              {!spoken.meaning && item.sound}
-              {!isRight && ' It will come back at the end.'}
-            </p>
+            {question.full ? (
+              <p>
+                <span lang="ko">{question.full.ko}</span> · “{question.full.en}”
+                {question.note && ` ${question.note}`}
+                {!isRight && ' It will come back at the end.'}
+              </p>
+            ) : (
+              <p>
+                <span lang="ko">{spoken.word}</span> is read <b>{spoken.roman}</b>
+                {spoken.meaning ? ` and means “${spoken.meaning}”.` : '. '}
+                {!spoken.meaning && item.sound}
+                {!isRight && ' It will come back at the end.'}
+              </p>
+            )}
           </div>
           <button ref={continueRef} type="button" className="btn btn-primary btn-large" onClick={next}>
             Continue

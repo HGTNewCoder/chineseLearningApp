@@ -3,6 +3,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { QuizRunner } from '../components/korean/QuizRunner';
 import { getHangulItem } from '../lib/hangul';
 import type { Question } from '../lib/hangulQuiz';
+import { getCourseLesson } from '../lib/koreanCourse';
+import { fill } from '../lib/koreanLesson';
+import { exerciseQuestion, orderQuestion } from '../lib/koreanLessonQuiz';
 
 const question = (id: string, options: string[]): Question => {
   const item = getHangulItem(id)!;
@@ -79,4 +82,40 @@ it('builds a word from syllable tiles and can take a tile back', () => {
   expect(onAnswer).toHaveBeenCalledWith(spell, true);
   expect(screen.getByRole('status')).toHaveTextContent('Correct');
   expect(screen.getByRole('status')).toHaveTextContent('means “milk”');
+});
+
+describe('beginner course questions', () => {
+  const lesson = getCourseLesson('i-am')!;
+  const render1 = (q: Question) => {
+    const onAnswer = vi.fn();
+    render(
+      <MemoryRouter>
+        <QuizRunner questions={[q]} label="Lesson" exitTo="/ko" onAnswer={onAnswer} onFinish={vi.fn()} />
+      </MemoryRouter>,
+    );
+    return onAnswer;
+  };
+
+  it('fills a blank and shows the finished sentence', () => {
+    const q = exerciseQuestion(lesson, fill('저는 학생___.', 'I am a student.', ['이에요', '예요']), () => 0.5);
+    const onAnswer = render1(q);
+    expect(screen.getByRole('heading', { name: 'Fill in the blank' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '이에요' }));
+    expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ kind: 'fill' }), true);
+    expect(screen.getByRole('status')).toHaveTextContent('저는 학생이에요.');
+    expect(screen.getByRole('status')).toHaveTextContent('I am a student.');
+  });
+
+  it('puts words in order with tiles', () => {
+    const q = { ...orderQuestion(lesson, { ko: '저는 베트남 사람이에요.', en: 'I am Vietnamese.' })!, options: ['사람이에요', '저는', '베트남'] };
+    const onAnswer = render1(q);
+    expect(screen.getByRole('heading', { name: 'Put the words in order' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /저는/ }));
+    fireEvent.click(screen.getByRole('button', { name: /베트남/ }));
+    fireEvent.keyDown(window, { key: 'Backspace' });
+    fireEvent.click(screen.getByRole('button', { name: /베트남/ }));
+    fireEvent.click(screen.getByRole('button', { name: /사람이에요/ }));
+    expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ kind: 'order' }), true);
+    expect(screen.getByRole('status')).toHaveTextContent('Correct');
+  });
 });

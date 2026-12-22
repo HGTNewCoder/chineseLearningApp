@@ -172,9 +172,61 @@ test('sends old Chinese links to their new home', async ({ page }) => {
   await expect(page).toHaveURL(/\/zh\/practice$/);
 });
 
+test('works through a beginner lesson, then reviews its pattern', async ({ page }) => {
+  await page.goto('/ko/lessons');
+  await expect(page.getByRole('heading', { name: 'Beginner Korean · Part 1' })).toBeVisible();
+  await page.getByRole('link', { name: /I am a student/ }).click();
+  await expect(page).toHaveURL(/\/ko\/lessons\/i-am$/);
+  await expect(page.getByRole('heading', { name: 'I am a student' })).toBeVisible();
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+
+  // Dialogue, with the English that can be hidden for self-testing.
+  await expect(page.getByRole('heading', { name: 'Dialogue' })).toBeVisible();
+  await expect(page.getByText('Hello. I am Minsu.')).toBeVisible();
+  await page.getByRole('button', { name: 'Hide English' }).click();
+  await expect(page.getByText('Hello. I am Minsu.')).toBeHidden();
+  await page.getByRole('button', { name: 'Next' }).click();
+
+  await expect(page.getByRole('heading', { name: 'New words' })).toBeVisible();
+  await expect(page.getByText('office worker')).toBeVisible();
+  await page.getByRole('button', { name: 'Next' }).click();
+
+  await expect(page.getByRole('heading', { name: 'N이에요/예요' })).toBeVisible();
+  await expect(page.getByRole('row', { name: /After a vowel/ })).toContainText('의사예요');
+  await page.getByRole('button', { name: 'Start the quiz' }).click();
+
+  // Answer everything with the first option (or every tile in turn); missed questions come back once.
+  const done = page.getByRole('heading', { name: 'Lesson complete' });
+  const kinds = new Set<string>();
+  for (let i = 0; i < 40 && !(await done.isVisible()); i++) {
+    const heading = (await page.locator('h1').first().textContent()) ?? '';
+    kinds.add(heading);
+    const words = page.getByRole('group', { name: 'Words' });
+    if (await words.isVisible()) {
+      const count = await words.getByRole('button').count();
+      for (let t = 0; t < count; t++) await words.getByRole('button').nth(t).click();
+    } else {
+      await page.getByRole('group', { name: 'Answers' }).getByRole('button').first().click();
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  await expect(done).toBeVisible();
+  expect([...kinds]).toEqual(expect.arrayContaining(['What does this mean?', 'Fill in the blank', 'Put the words in order']));
+  await expect(page.getByRole('link', { name: /Next: My name is Linh/ })).toBeVisible();
+
+  await page.goto('/ko/lessons');
+  await expect(page.getByRole('link', { name: /I am a student/ })).toContainText('Done');
+
+  // The new words and the pattern are due right away.
+  await page.goto('/ko/review');
+  await expect(page.locator('h1')).toHaveText(
+    /What does this mean\?|Fill in the blank|Which sentence means this\?|Put the words in order|Pick the right form/,
+  );
+});
+
 test('keeps the Korean pages within a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  for (const path of ['/ko', '/ko/lessons', '/ko/lessons/first-consonants', '/ko/lessons/vowels', '/ko/chart']) {
+  for (const path of ['/ko', '/ko/lessons', '/ko/lessons/first-consonants', '/ko/lessons/vowels', '/ko/lessons/i-am', '/ko/chart']) {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);

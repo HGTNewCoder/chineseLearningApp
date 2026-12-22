@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
 import { GoalCard, greeting, Tiles } from '../../components/HomeParts';
 import { Icon } from '../../components/Icon';
+import { CourseList } from '../../components/korean/CourseList';
 import { learnedIn, nextUnit, UnitList } from '../../components/korean/UnitList';
 import { bestStreak } from '../../lib/dashboard';
 import { HANGUL_UNITS } from '../../lib/hangul';
+import { COURSE_LESSONS, lessonDone, nextLesson } from '../../lib/koreanCourse';
 import { forLanguage } from '../../lib/language';
+import { lessonLabel } from './CourseLesson';
 import { isDue } from '../../lib/srs';
 import { currentStreak, dayKey } from '../../lib/streak';
 import { useProgress } from '../../state/ProgressContext';
@@ -20,7 +23,11 @@ export function KoreanHomePage() {
   const unit = nextUnit(state.srs);
   const unitNumber = unit ? HANGUL_UNITS.indexOf(unit) + 1 : 0;
   const learned = unit ? learnedIn(state.srs, unit) : 0;
-  const finished = HANGUL_UNITS.filter((u) => learnedIn(state.srs, u) >= u.items.length).length;
+  const finished =
+    HANGUL_UNITS.filter((u) => learnedIn(state.srs, u) >= u.items.length).length +
+    COURSE_LESSONS.filter((l) => lessonDone(state.srs, l)).length;
+  const total = HANGUL_UNITS.length + COURSE_LESSONS.length;
+  const lesson = unit ? undefined : nextLesson(state.srs);
   const isNew = cards.length === 0;
 
   return (
@@ -63,11 +70,26 @@ export function KoreanHomePage() {
               </Link>
             </div>
           </article>
+        ) : lesson ? (
+          <article className="card continue">
+            <Tiles chars={[...lesson.words.map((w) => w.ko).filter((ko) => [...ko].length <= 2), '한', '국', '어'].slice(0, 3)} lang="ko" />
+            <div className="continue__body">
+              <p className="eyebrow">Beginner Korean · {lessonLabel(lesson)}</p>
+              <h2>{lesson.title}</h2>
+              <p className="muted small" lang="ko">
+                {lesson.pattern}
+              </p>
+              <Link to={`/ko/lessons/${lesson.slug}`} className="btn btn-primary btn-large">
+                {COURSE_LESSONS.indexOf(lesson) === 0 ? 'Start speaking Korean' : 'Start lesson'}
+                <Icon name="arrow" />
+              </Link>
+            </div>
+          </article>
         ) : (
           <article className="card continue">
             <div className="continue__body">
-              <h2>You can read Hangul</h2>
-              <p className="muted">Every unit is done. Keep the letters fresh with short reviews.</p>
+              <h2>Part 1 is done</h2>
+              <p className="muted">You have finished every lesson. Keep the words and patterns fresh with short reviews.</p>
               <Link to="/ko/review" className="btn btn-primary btn-large">
                 Review now
               </Link>
@@ -93,19 +115,19 @@ export function KoreanHomePage() {
         </Link>
         <Link to="/ko/lessons" className="card stat">
           <b>
-            {finished}/{HANGUL_UNITS.length}
+            {finished}/{total}
           </b>
-          Units finished
+          Lessons finished
         </Link>
       </div>
 
       <div className="section-head">
-        <h2>Hangul course</h2>
+        <h2>{unit ? 'Hangul course' : 'Beginner Korean'}</h2>
         <Link to="/ko/lessons" className="text-link">
-          See all units
+          See all lessons
         </Link>
       </div>
-      <UnitList cards={state.srs} />
+      {unit ? <UnitList cards={state.srs} /> : <CourseList cards={state.srs} />}
     </section>
   );
 }

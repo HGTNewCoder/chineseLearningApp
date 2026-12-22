@@ -3147,3 +3147,205 @@ button.jamo:hover {
     stroke-dashoffset: 0;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Korean: beginner course (dialogue, words, grammar, sentence quiz)   */
+/* ------------------------------------------------------------------ */
+.unit__body h4 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+.course {
+  display: grid;
+  gap: 1.75rem;
+}
+.course__head h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.1rem;
+}
+.course__head p {
+  margin: 0 0 0.75rem;
+}
+.pattern {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.btn-small {
+  padding-inline: 0.9rem;
+  font-size: 0.9rem;
+}
+.study {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+.study h2,
+.study h3,
+.study p {
+  margin: 0;
+}
+.study h3 {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+.study__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.icon-button.say {
+  color: var(--accent-text);
+}
+
+.dialogue {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.dialogue__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.dialogue__line.is-other {
+  flex-direction: row-reverse;
+}
+.dialogue__who {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.dialogue__line.is-other .dialogue__who {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.dialogue__bubble {
+  min-width: 0;
+  max-width: 34rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.dialogue__line.is-other .dialogue__bubble {
+  text-align: end;
+}
+.dialogue__bubble p[lang='ko'] {
+  font-size: 1.15rem;
+}
+.dialogue__bubble p + p {
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+}
+
+.vocab,
+.examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.vocab__row,
+.examples li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.vocab__ko {
+  flex: none;
+  min-width: 5.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.vocab__body,
+.examples li > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.examples [lang='ko'] {
+  font-size: 1.1rem;
+}
+
+.rule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.rule-table th,
+.rule-table td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+.rule-table th {
+  width: 45%;
+  font-weight: 600;
+  color: var(--muted);
+}
+.rule-table td {
+  font-size: 1.05rem;
+}
+
+.quiz__sentence {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.quiz__hint {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+.blank {
+  display: inline-block;
+  min-width: 3.5rem;
+  margin: 0 0.15rem;
+  padding: 0 0.4rem;
+  border-bottom: 3px solid var(--accent);
+  color: var(--accent-text);
+  text-align: center;
+}
+.choices--long {
+  grid-template-columns: minmax(0, 1fr);
+}
+.choices--words {
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+}
+.spell__slots--words .spell__slot {
+  width: auto;
+  min-width: 4.5rem;
+  padding: 0 0.6rem;
+  font-size: 1.15rem;
+}
+@media (max-width: 480px) {
+  .vocab__ko {
+    min-width: 4.5rem;
+    font-size: 1.15rem;
+  }
+  .rule-table th {
+    width: 40%;
+  }
+}

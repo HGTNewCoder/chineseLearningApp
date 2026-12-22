@@ -2,7 +2,19 @@
 
 Cập nhật: 2026-12-21. File này giữ lại context của các phiên làm việc trước, để chuyển sang công cụ khác (Codex, Claude Code…) vẫn làm tiếp được. Quy tắc kỹ thuật và cấu trúc code nằm ở [AGENTS.md](../AGENTS.md).
 
-## 0. Mới nhất (2026-12-22, phiên 3)
+## 0. Mới nhất (2026-12-22, phiên 4): khoá tiếng Hàn sơ cấp, Phần 1
+
+- **Đã push** 3 commit lên https://github.com/HGTNewCoder/chineseLearningApp (remote `hgt`; `origin` vẫn là repo gốc FilPTNK). Phần việc dưới đây đã commit trên `master` ở máy, **chưa push**.
+- **Nghiên cứu giáo trình:** `docs/research/korean-curriculum.md` (Mirinae Lv.1–2, Sejong, KIIP, TTMIK, TOPIK I). Người dùng đã duyệt và chọn làm Phần 1 trước.
+- **Phần 1 (A1):** 6 unit × 6 bài, bài thứ 6 mỗi unit là bài ôn. Tổng 305 từ.
+  - Dữ liệu ở `src/data/korean/unit1–6.ts`. Giải thích ngữ pháp bằng tiếng Anh, gom bài theo chủ đề (hai lựa chọn mặc định, người dùng không phản đối).
+  - Mỗi bài: mục tiêu → hội thoại (ẩn/hiện tiếng Anh) → từ mới → ngữ pháp (bảng quy tắc, ví dụ) → quiz → xong.
+  - Dạng câu hỏi mới: nghĩa của từ, điền chỗ trống, chọn dạng chia đúng, xếp câu, chọn câu đúng nghĩa, nghe câu.
+  - `src/lib/koreanGrammar.ts` tự chia động từ và tạo đáp án sai, có test cho các nhóm bất quy tắc.
+  - Xong bài thì từ mới và thẻ mẫu câu `ko:lesson:<slug>` vào hàng ôn tập.
+- **Chưa làm:** Phần 2 (A2), phác thảo ở mục 4 của file nghiên cứu.
+
+## 0.0 Phiên 3 (2026-12-22)
 
 - **Tiếng Trung:** các bài HSK (500 bài, 4.991 từ) chuyển từ Lessons sang **Vocabulary**: `/zh/vocabulary` và `/zh/vocabulary/:lessonId`.
   - Danh sách từ tìm kiếm được của phiên 2 đã bỏ.

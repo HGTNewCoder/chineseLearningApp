@@ -5,6 +5,7 @@ A web app for learning new scripts, formerly Hanzi Trainer. Pick a language on t
 ## Korean: read Hangul
 
 - **Hangul course:** thirteen short units in the order Mirinae uses, from the basic vowels and consonants to syllable blocks, batchim, linking sounds and first words. Each unit has a short intro, letter cards with romanization (Revised Romanization) and an example word, then a quiz. Letter cards draw each letter stroke by stroke, and show a new letter growing from one you know when the sound is related too: ㅏ plus one stroke is ㅑ (a → ya), ㄱ plus one stroke is ㅋ (g → k with a puff of air), ㄱ written twice is ㄲ.
+- **Beginner Korean · Part 1:** 36 lessons in 6 units (A1, toward TOPIK I), from saying hello to making weekend plans. Each lesson teaches one grammar pattern with a short dialogue, new words, a grammar card with a rule table and examples, then a quiz: word meanings, fill in the blank, pick the right verb form, put the words in order, pick the sentence that matches, and listening. The words and the pattern join the review deck.
 - **Quiz and review:** reading questions ("How is this read?"), building words from syllable tiles, and, when the device has a Korean voice, listening questions. Right and wrong answers play a short sound (turn it off in Settings). A missed question comes back at the end. Learned letters join a spaced-repetition review.
 - **Chart:** all 40 letters, with the ones you have learned marked. Sounds use the device's own text-to-speech, so nothing is downloaded.
 
