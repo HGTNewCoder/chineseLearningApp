@@ -10,6 +10,8 @@ Người dùng đã duyệt: viết liền từ HSK 3 đến HSK 7–9, xong c�
 - **Đã xong HSK 3:** 6 unit, 48 bài, 491 từ, 284 chữ. Chi tiết ở `docs/research/chinese-curriculum.md`.
 - **Dữ liệu tải theo unit:** app chỉ mang theo mục lục, mỗi unit là một file trong `public/course/` do `npm run course` tạo ra.
 - **Tiếp theo:** HSK 5, 6, 7–9. Đề cương chính thức có thêm từ mà app còn thiếu (khoảng 32, 93 và 686 từ), nên bổ sung vào `MISSING` khi viết từng cấp.
+- **Tên bộ và chữ thành phần ghi bằng pinyin** ("Bộ xīn", "Chữ nǐ"), theo yêu cầu người dùng; không dùng tên Hán Việt như "Bộ Tâm". Cách đọc nằm ở `src/lib/partNames.ts`. Trang Radicals vẫn giữ tên Hán Việt.
+- **Dạy bộ thủ bằng hình trong Lessons:** 59 bộ, đủ các bộ vẽ được hình của HSK 1, mỗi bộ đứng ngay trước từ đầu tiên có nó. Người dùng đã duyệt kiểu này: không mô tả hình, không biến hình, không giải thích nét; slide dạng khác chỉ dành cho bộ đổi hẳn hình (人 → 亻). Các bộ trừu tượng (一, 厶, 冖, 彡…) không có thẻ. Bộ mới của HSK 2 trở lên (足, 衣, 车, 立…) chưa làm.
 - **Chưa có người bản ngữ soát** nội dung.
 
 ## 0.0d Phiên 7 (2026-12-24): roadmap dọc và khoá HSK 2

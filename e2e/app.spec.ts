@@ -247,10 +247,9 @@ test('works through an HSK 1 lesson, then reviews it apart from writing', async 
   await expect(page).toHaveURL(/\/zh\/lessons\/to-be$/);
   await page.getByRole('button', { name: 'Start the lesson' }).click();
 
-  // Words come one at a time, never as a list.
-  await expect(page.getByText('Word 1 of 11')).toBeVisible();
-  for (let i = 0; i < 10; i++) await page.getByRole('button', { name: 'Next word' }).click();
-  await expect(page.getByText('Word 11 of 11')).toBeVisible();
+  // Words come one at a time, never as a list, with new radicals in between.
+  await expect(page.getByText('New radical', { exact: true })).toBeVisible();
+  while (!(await page.getByText('Word 11 of 11').isVisible())) await page.getByRole('button', { name: /^Next (word|radical)$/ }).click();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByRole('row', { name: /Nationality/ })).toContainText('你是哪国人？');
   await page.getByRole('button', { name: 'Start the quiz' }).click();
@@ -289,14 +288,41 @@ test('works through an HSK 1 lesson, then reviews it apart from writing', async 
   await expect(page.getByRole('heading', { name: 'Nothing to review right now' })).toBeVisible();
 });
 
+test('teaches a radical with a picture before the first word that has it', async ({ page }) => {
+  await page.goto('/zh/lessons/tones');
+  await expect(page.getByText('3 new words and 4 new radicals')).toBeVisible();
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+  // 好 is 女 and 子, so both come first.
+  await expect(page.getByText('Bộ nǚ (女) · phụ nữ')).toBeVisible();
+  await page.getByRole('button', { name: 'Next radical' }).click();
+  await expect(page.getByText('Bộ zǐ (子) · đứa trẻ')).toBeVisible();
+  await page.getByRole('button', { name: 'Next word' }).click();
+  await expect(page.getByText('Word 1 of 3')).toBeVisible();
+  while (!(await page.getByText('New radical', { exact: true }).isVisible())) await page.getByRole('button', { name: /^Next (word|radical)$/ }).click();
+
+  await expect(page.getByText('Bộ rén (人) · người')).toBeVisible();
+  // 人 is written on top of the picture, then becomes the left side of 你.
+  const next = page.getByRole('button', { name: 'Next scene' });
+  await next.click();
+  await expect(page.locator('.pic.is-faded')).toBeVisible();
+  await expect(page.locator('.player__pen')).toHaveCount(2);
+  await next.click();
+  await expect(page.getByRole('img', { name: '亻' }).locator('.player__stroke.is-mark')).toHaveCount(2);
+  await next.click();
+  await expect(page.locator('.radical__examples li')).toHaveCount(3);
+  await expect(next).toBeDisabled();
+  await page.getByRole('button', { name: 'Next word' }).click();
+  await expect(page.getByText(/^Word \d of 3$/)).toBeVisible();
+});
+
 test('takes a character apart like a short video', async ({ page }) => {
   await page.goto('/zh/lessons/to-be');
   await page.getByRole('button', { name: 'Start the lesson' }).click();
-  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Next word' }).click();
+  while (!(await page.getByText('Word 3 of 11').isVisible())) await page.getByRole('button', { name: /^Next (word|radical)$/ }).click();
 
   // 他 plays by itself: writing with its meaning, then each part in red.
   await expect(page.locator('.player__meaning')).toHaveText('anh ấy, ông ấy');
-  await expect(page.getByText(/Bộ Nhân đứng \(亻\): phần gợi nghĩa/)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(/Bộ rén \(亻\): phần gợi nghĩa/)).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('.player__stroke.is-lit')).toHaveCount(2);
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Next scene' }).click();

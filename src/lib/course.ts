@@ -1,3 +1,4 @@
+import type { Radical } from './radicalScenes';
 import type { HangulItem } from './hangul';
 import type { Ending } from './koreanGrammar';
 import type { Language } from './language';
@@ -64,6 +65,8 @@ export interface CourseLesson {
   practice: Exercise[];
   /** Characters of the new words that earlier lessons explained. Chinese only. */
   known?: string;
+  /** Radicals to teach with a picture, each right before the word at that index. Chinese only. */
+  radicals?: { radical: Radical; before: number }[];
 }
 
 export interface CourseUnit {

@@ -15,7 +15,9 @@ const outDir = join(root, 'public/char-data');
 const words = readdirSync(vocabDir)
   .filter((f) => /^hsk\d+\.json$/.test(f))
   .flatMap((f) => JSON.parse(readFileSync(join(vocabDir, f), 'utf8')));
-const chars = new Set(words.flatMap((w) => [...w.hanzi]));
+// Radicals taught in Lessons are drawn too, and some are never a word: the id, then the glyph, on each line of the list.
+const radicals = [...readFileSync(join(root, 'src/lib/radicalScenes.ts'), 'utf8').matchAll(/^\S+ (\p{Script=Han}|阝) \S+\|/gmu)].map((m) => m[1]);
+const chars = new Set([...words.flatMap((w) => [...w.hanzi]), ...radicals]);
 mkdirSync(outDir, { recursive: true });
 const missing = [];
 for (const char of chars) {

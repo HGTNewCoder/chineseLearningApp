@@ -31,6 +31,20 @@
   --warn-soft: #f8ead6;
   --danger: #a3261a;
   --mark: #c81e1e;
+  --pic-leaf: #5f9a4c;
+  --pic-leaf-light: #82b86a;
+  --pic-wood: #8a5a34;
+  --pic-soil: #ead9c3;
+  --pic-cloth: #3f74a8;
+  --pic-skin: #eab48c;
+  --pic-hair: #4a3428;
+  --pic-dress: #cc5d74;
+  --pic-gold: #efbf4f;
+  --pic-pink: #f0a3a8;
+  --pic-water: #6db3dc;
+  --pic-stone: #a3a7ad;
+  --pic-night: #37456b;
+  --pic-paper: #fffaf0;
   --danger-soft: #fbe4e0;
   --on-danger: #ffffff;
   --tint-1: #fbe8dc;
@@ -118,6 +132,20 @@
   --warn-soft: #362716;
   --danger: #f2a199;
   --mark: #ff7a6b;
+  --pic-leaf: #5c8f4b;
+  --pic-leaf-light: #7bab65;
+  --pic-wood: #b98558;
+  --pic-soil: #3b2d21;
+  --pic-cloth: #6fa0d0;
+  --pic-skin: #e0ab84;
+  --pic-hair: #7a5a45;
+  --pic-dress: #d9788c;
+  --pic-gold: #dcae4a;
+  --pic-pink: #dd9298;
+  --pic-water: #5fa3cc;
+  --pic-stone: #8d929a;
+  --pic-night: #44547f;
+  --pic-paper: #f1eadd;
   --danger-soft: #3a1c18;
   --on-danger: #1d0d0a;
   --tint-1: #3a2519;
@@ -192,6 +220,20 @@
   --warn-soft: #fdf0dc;
   --danger: #b42318;
   --mark: #c81e1e;
+  --pic-leaf: #5f9a4c;
+  --pic-leaf-light: #82b86a;
+  --pic-wood: #8a5a34;
+  --pic-soil: #ead9c3;
+  --pic-cloth: #3f74a8;
+  --pic-skin: #eab48c;
+  --pic-hair: #4a3428;
+  --pic-dress: #cc5d74;
+  --pic-gold: #efbf4f;
+  --pic-pink: #f0a3a8;
+  --pic-water: #6db3dc;
+  --pic-stone: #a3a7ad;
+  --pic-night: #37456b;
+  --pic-paper: #fffaf0;
   --danger-soft: #fde8e6;
   --on-danger: #ffffff;
   --tint-1: #ffe4de;
@@ -244,6 +286,20 @@
   --warn-soft: #33240f;
   --danger: #fda29b;
   --mark: #ff8a7d;
+  --pic-leaf: #5c8f4b;
+  --pic-leaf-light: #7bab65;
+  --pic-wood: #b98558;
+  --pic-soil: #3b2d21;
+  --pic-cloth: #6fa0d0;
+  --pic-skin: #e0ab84;
+  --pic-hair: #7a5a45;
+  --pic-dress: #d9788c;
+  --pic-gold: #dcae4a;
+  --pic-pink: #dd9298;
+  --pic-water: #5fa3cc;
+  --pic-stone: #8d929a;
+  --pic-night: #44547f;
+  --pic-paper: #f1eadd;
   --danger-soft: #3a1714;
   --on-danger: #2a0a07;
   --tint-1: #3a211a;
@@ -4082,6 +4138,55 @@ button.jamo:hover {
   .player__caption {
     font-size: 1rem;
   }
+}
+
+/* Each shape of a radical's picture names its own color. */
+.pic-fill {
+  fill: var(--paint);
+}
+.pic-line {
+  fill: none;
+  stroke: var(--paint);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pic-line.is-mark {
+  stroke: var(--mark);
+}
+.player__stroke.is-mark {
+  fill: var(--mark);
+}
+.pic.is-faded {
+  opacity: 0.4;
+}
+.radical__glyph {
+  font-family: var(--font-han);
+}
+.radical__examples {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 9rem));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+.radical__examples li {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.radical__examples svg {
+  width: 100%;
+  max-width: 6.5rem;
+  aspect-ratio: 1;
+}
+.radical__type {
+  font-family: var(--font-han);
+  font-size: 4.5rem;
+  line-height: 1.2;
 }
 
 .new-word {

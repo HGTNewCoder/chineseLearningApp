@@ -12,7 +12,7 @@ export type PartRole = 'meaning' | 'sound' | 'form';
 
 export interface CharPart {
   glyph: string;
-  /** "Bộ Nhân đứng", "Chữ Thanh"… */
+  /** "Bộ Nhân đứng", "Chữ Thanh"… Learners see the pinyin instead: see src/lib/partNames.ts. */
   name: string;
   role: PartRole;
   /** What the part means. Sound parts have `read` instead. */
@@ -351,7 +351,7 @@ export const CHARACTERS: Record<string, CharNote> = {
   校: c('xiào', 'trường học', 'Trường học ngày xưa dựng bằng gỗ.', [m('木', 'cây, gỗ'), p('交', 'Chữ Giao', 'jiāo', 6)]),
   院: c('yuàn', 'sân; viện', 'Khu đất có tường bao quanh.', [m('阝', 'gò đất, bức tường', 2, 'Bộ Phụ'), p('完', 'Chữ Hoàn', 'wán', 7)]),
   公: c('gōng', 'chung', 'Chia đều cái riêng, thành của chung.', [m('八'), m('厶')]),
-  司: c('sī', 'trông coi, quản lý', 'Trong chữ có bộ Khẩu: người dùng miệng ra lệnh.'),
+  司: c('sī', 'trông coi, quản lý', 'Trong chữ có bộ kǒu (口): người dùng miệng ra lệnh.'),
   住: c('zhù', 'ở, sống', 'Người dừng lại ở một nơi.', [m('亻'), p('主', 'Chữ Chủ', 'zhǔ', 5)]),
   外: c('wài', 'ngoài', 'Người xưa bói vào ban ngày. Bói vào ban đêm là ngoài lệ thường.', [m('夕'), m('卜', 'bói toán', 2, 'Bộ Bốc')]),
   前: c('qián', 'trước'),

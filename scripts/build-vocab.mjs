@@ -497,6 +497,38 @@ const OVERRIDES = {
   东方: { pinyin: 'dōng fāng', english: 'the East' },
   名人: { pinyin: 'míng rén', english: 'famous person' },
   感冒: { pinyin: 'gǎn mào', english: 'to catch a cold; a cold' },
+  安全带: { pinyin: 'ān quán dài', english: 'seat belt' },
+  不符: { pinyin: 'bù fú', english: 'not to match; inconsistent with' },
+  橙子: { pinyin: 'chéng zi', english: 'orange (fruit)' },
+  池: { pinyin: 'chí', english: 'pool; pond' },
+  充值: { pinyin: 'chōng zhí', english: 'to top up (a card or account)' },
+  点赞: { pinyin: 'diǎn zàn', english: 'to like (a post)' },
+  电商: { pinyin: 'diàn shāng', english: 'e-commerce' },
+  发音: { pinyin: 'fā yīn', english: 'pronunciation; to pronounce' },
+  非洲: { pinyin: 'Fēi zhōu', english: 'Africa' },
+  改天: { pinyin: 'gǎi tiān', english: 'another day; some other day' },
+  各行各业: { pinyin: 'gè háng gè yè', english: 'all walks of life' },
+  贵姓: { pinyin: 'guì xìng', english: 'may I ask your surname?' },
+  降水: { pinyin: 'jiàng shuǐ', english: 'precipitation; rainfall' },
+  久远: { pinyin: 'jiǔ yuǎn', english: 'long ago; remote in time' },
+  客服: { pinyin: 'kè fú', english: 'customer service' },
+  派出所: { pinyin: 'pài chū suǒ', english: 'local police station' },
+  拼音: { pinyin: 'pīn yīn', english: 'pinyin' },
+  轻重: { pinyin: 'qīng zhòng', english: 'weight; degree of seriousness' },
+  人际: { pinyin: 'rén jì', english: 'interpersonal' },
+  商家: { pinyin: 'shāng jiā', english: 'merchant; business' },
+  上传: { pinyin: 'shàng chuán', english: 'to upload' },
+  生肖: { pinyin: 'shēng xiào', english: 'Chinese zodiac animal' },
+  省份: { pinyin: 'shěng fèn', english: 'province' },
+  甜品: { pinyin: 'tián pǐn', english: 'dessert' },
+  退还: { pinyin: 'tuì huán', english: 'to return; to refund' },
+  相册: { pinyin: 'xiàng cè', english: 'photo album' },
+  雪糕: { pinyin: 'xuě gāo', english: 'ice cream bar' },
+  邮寄: { pinyin: 'yóu jì', english: 'to send by post' },
+  油条: { pinyin: 'yóu tiáo', english: 'fried dough stick' },
+  语文: { pinyin: 'yǔ wén', english: 'language (as a school subject)' },
+  运费: { pinyin: 'yùn fèi', english: 'shipping fee; freight' },
+  职场: { pinyin: 'zhí chǎng', english: 'workplace' },
   窗: { pinyin: 'chuāng', english: 'window' },
   袋子: { pinyin: 'dài zi', english: 'bag; sack' },
   动车: { pinyin: 'dòng chē', english: 'high-speed train; bullet train' },
@@ -552,7 +584,7 @@ async function fetchLevel(path) {
 
 // Phrases of the official HSK 1 list (chinesetest.cn/syllabus) that the source leaves out. They go last,
 // so the lessons before them keep their words.
-const MISSING = { 1: ['你好', '一下', '这个', '那个', '哪个', '没事'], 3: ['冰激凌', '电子书', '红绿灯', '检票'], 4: ['窗', '袋子', '动车', '换乘', '聚餐', '入住', '扫码', '身', '使馆', '售票员', '头痛', '网购', '味', '线上', '线下', '纸巾', '转发', '自习'] };
+const MISSING = { 1: ['你好', '一下', '这个', '那个', '哪个', '没事'], 3: ['冰激凌', '电子书', '红绿灯', '检票'], 4: ['窗', '袋子', '动车', '换乘', '聚餐', '入住', '扫码', '身', '使馆', '售票员', '头痛', '网购', '味', '线上', '线下', '纸巾', '转发', '自习'], 5: ['安全带', '不符', '橙子', '池', '充值', '点赞', '电商', '发音', '非洲', '改天', '各行各业', '贵姓', '降水', '久远', '客服', '派出所', '拼音', '轻重', '人际', '商家', '上传', '生肖', '省份', '甜品', '退还', '相册', '雪糕', '邮寄', '油条', '语文', '运费', '职场'] };
 
 const seen = new Set();
 const skipped = [];

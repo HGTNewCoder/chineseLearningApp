@@ -28,7 +28,7 @@ export const charNote = (char: string) => characters.get(char);
 export const wordNote = (word: string) => words.get(word);
 
 function partCaption({ glyph, name, role, meaning, read }: CharPart): string {
-  if (role === 'sound') return `${name} (${glyph}): phần gợi âm, đọc là ${read}.`;
+  if (role === 'sound') return `${name} (${glyph}): phần gợi âm${name.endsWith(` ${read}`) ? '' : `, đọc là ${read}`}.`;
   if (role === 'form') return `${name} (${glyph}): ${meaning}.`;
   return `${name} (${glyph}): phần gợi nghĩa, nghĩa là ${meaning}.`;
 }
