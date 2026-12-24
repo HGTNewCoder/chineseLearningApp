@@ -1,6 +1,6 @@
-import { CHARACTERS, type CharNote, type CharPart } from '../data/chinese/characters';
-import { WORD_NOTES } from '../data/chinese/words';
-import type { Course, CourseLesson, CourseWord, Line } from './course';
+import type { CharNote, CharPart } from '../data/chinese/characters';
+import type { WordNote } from '../data/chinese/words';
+import type { CourseLesson, CourseWord, Line } from './course';
 
 /**
  * Turns a word into the scenes of its short animation: write each character, color its parts one by one,
@@ -16,8 +16,16 @@ export type Scene =
   | { kind: 'word'; caption: string };
 
 const isHan = (char: string) => /\p{Script=Han}/u.test(char);
-export const charNote = (char: string): CharNote | undefined => CHARACTERS[char];
-export const wordNote = (word: string) => WORD_NOTES[word];
+
+/** Notes of the units loaded so far. They come with each unit, so a lesson only downloads what it shows. */
+const characters = new Map<string, CharNote>();
+const words = new Map<string, WordNote>();
+export function registerNotes(notes: { characters: Record<string, CharNote>; words: Record<string, WordNote> }) {
+  for (const [char, note] of Object.entries(notes.characters)) characters.set(char, note);
+  for (const [word, note] of Object.entries(notes.words)) words.set(word, note);
+}
+export const charNote = (char: string) => characters.get(char);
+export const wordNote = (word: string) => words.get(word);
 
 function partCaption({ glyph, name, role, meaning, read }: CharPart): string {
   if (role === 'sound') return `${name} (${glyph}): phần gợi âm, đọc là ${read}.`;
@@ -59,9 +67,8 @@ export function sceneDuration(scene: Scene, strokes = 0): number {
 export const STROKE_MS = 380;
 
 /** Characters met in the words before this one: earlier lessons, and earlier in this lesson. */
-export function knownCharacters(course: Course, lesson: CourseLesson, wordIndex: number): Set<string> {
-  const before = course.lessons.slice(0, course.lessons.indexOf(lesson)).flatMap((l) => l.words);
-  return new Set([...before, ...lesson.words.slice(0, wordIndex)].flatMap((w) => [...w.text]));
+export function knownCharacters(lesson: CourseLesson, wordIndex: number): Set<string> {
+  return new Set([...(lesson.known ?? ''), ...lesson.words.slice(0, wordIndex).flatMap((w) => [...w.text])]);
 }
 
 export interface Segment {

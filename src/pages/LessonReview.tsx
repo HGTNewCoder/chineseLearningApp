@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { REVIEW_SIZE, ReviewRound } from '../components/ReviewRound';
-import { CHINESE_COURSE } from '../lib/chineseCourse';
+import { loadCards } from '../lib/chineseCourse';
 import { buildCourseReview } from '../lib/courseQuiz';
+import type { Question } from '../lib/hangulQuiz';
 import { courseCards } from '../lib/language';
 import { useVoice } from '../lib/speech';
 import { buildQueue } from '../lib/srs';
@@ -16,9 +17,42 @@ export default function LessonReviewPage() {
 
   const [ids, setIds] = useState<string[]>(() => queue(false));
   const [round, setRound] = useState(0);
+  const [questions, setQuestions] = useState<Question[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
   // Built once per round: answering changes the cards, which must not reshuffle the quiz.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const questions = useMemo(() => buildCourseReview(CHINESE_COURSE, ids, { listen: voice }), [round]);
+  useEffect(() => {
+    let active = true;
+    setQuestions(null);
+    setFailed(false);
+    loadCards(ids).then(
+      (course) => active && setQuestions(buildCourseReview(course, ids, { listen: voice })),
+      () => active && setFailed(true),
+    );
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round]);
+
+  if (!questions) {
+    return (
+      <section className="page quiz-page">
+        {failed ? (
+          <>
+            <p role="alert">Your review couldn’t be loaded. Check your connection and try again.</p>
+            <button className="btn btn-primary" onClick={() => setRound((r) => r + 1)}>
+              Try again
+            </button>
+          </>
+        ) : (
+          <p className="muted" role="status">
+            Loading…
+          </p>
+        )}
+      </section>
+    );
+  }
 
   return (
     <ReviewRound

@@ -1,0 +1,285 @@
+// New characters of HSK 3. The format is described at parseCharacters in src/lib/chineseSource.ts.
+把 | bǎ | cầm, nắm | 扌 + 巴~Ba:bā | Dùng tay nắm lấy đồ vật.
+被 | bèi | bị, được | 衤 + 皮~Bì:pí | Vốn là tấm chăn đắp lên người, sau dùng với nghĩa "bị".
+用 | yòng | dùng
+如 | rú | như, giống | 女 + 口 | * Lời nói dịu dàng như lời người mẹ.
+又 | yòu | lại | - | Vốn là hình bàn tay phải.
+该 | gāi | nên | 讠 + 亥~Hợi:hài | Lời khuyên: nên làm thế này.
+更 | gèng | càng, hơn nữa
+需 | xū | cần | 雨 + 而=Nhi:mà | * Trời mưa mà phải đi, nên cần cái ô.
+才 | cái | vừa mới, mới | - | Vốn là hình mầm cây vừa nhú khỏi mặt đất.
+像 | xiàng | giống | 亻 + 象~Tượng:xiàng | Người này trông giống người kia.
+向 | xiàng | hướng về | - | Vốn là hình ngôi nhà có cửa sổ quay về một hướng.
+应 | yīng | nên, cần phải
+带 | dài | mang theo | - | Vốn là hình chiếc đai lưng có khăn treo bên dưới.
+种 | zhǒng | loại, giống | 禾 + 中~Trung:zhōng | Mỗi loại lúa có một giống riêng.
+发 | fā | phát ra, gửi
+定 | dìng | định, chắc chắn | 宀 + 疋[5]=Sơ:bàn chân | Bàn chân dừng dưới mái nhà: đã yên, đã định.
+活 | huó | sống | 氵 + 舌 | * Lưỡi còn ướt nước thì còn sống.
+直 | zhí | thẳng | 十 + 目 + 一 | * Mười con mắt cùng nhìn theo một đường thẳng.
+世 | shì | đời, thế gian
+界 | jiè | ranh giới | 田 + 介~Giới:jiè | Ruộng này với ruộng kia có ranh giới.
+而 | ér | mà, và | - | Vốn là hình chòm râu dưới cằm, sau mượn làm từ nối.
+且 | qiě | hơn nữa
+重 | zhòng | nặng, quan trọng
+必 | bì | nhất định
+须 | xū | cần phải | 彡 + 页 | Vốn là chòm râu trên mặt, sau mượn để nói "cần phải".
+方 | fāng | phương hướng; vuông
+其 | qí | của nó, ấy | - | Vốn là hình cái sàng, sau mượn làm đại từ.
+行 | xíng | đi; được | 彳 + 亍[3]=Xúc:bước chân kia | Bước chân này rồi bước chân kia: đi.
+赛 | sài | thi đấu | 塞[10]~Tắc:sāi + 贝 | Thi đấu để giành tiền thưởng.
+担 | dān | gánh | 扌 + 旦~Đán:dàn | Tay đỡ lấy gánh hàng.
+心 | xīn | trái tim, lòng | - | Hình trái tim.
+放 | fàng | đặt, thả | 方~Phương:fāng + 攵 | Tay cầm roi thả đàn vật ra.
+或 | huò | hoặc
+张 | zhāng | mở ra; tờ | 弓 + 长~Trường:zhǎng | Kéo cây cung căng ra.
+总 | zǒng | luôn; tổng
+解 | jiě | tháo gỡ, giải | 角[7]=Giác:cái sừng + 刀 + 牛 | Dùng dao tách sừng con bò: tháo gỡ.
+参 | cān | tham gia
+加 | jiā | thêm vào | 力 + 口 | Góp sức, góp lời: thêm vào.
+安 | ān | yên ổn | 宀 + 女 | Người phụ nữ ở trong nhà: yên ổn.
+全 | quán | toàn bộ | 入[2]=Nhập:đi vào + 王 | * Viên ngọc cất vào trong, còn nguyên vẹn.
+决 | jué | quyết định
+选 | xuǎn | chọn | 先~Tiên:xiān + 辶 | Đi một vòng rồi chọn.
+择 | zé | chọn lựa
+者 | zhě | người, kẻ
+受 | shòu | nhận, chịu | 爫 + 冖[2]=Bộ Mịch:vật che phủ + 又 | Một tay đưa, một tay nhận.
+实 | shí | thật, đầy | 宀 + 头[5]=Đầu:cái đầu | * Ngẩng đầu lên thấy mái nhà có thật.
+求 | qiú | xin, tìm
+信 | xìn | tin; thư | 亻 + 言 | Lời người nói ra phải đáng tin.
+当 | dāng | khi; làm (nghề)
+接 | jiē | nhận, đón | 扌 + 妾~Thiếp:qiè | Đưa tay ra đón lấy.
+相 | xiāng | lẫn nhau | 木 + 目 | Mắt nhìn vào cái cây: người và cây đối diện nhau.
+刚 | gāng | vừa mới | 冈~Cương:gāng + 刂 | Vốn nghĩa là cứng như dao, sau dùng với nghĩa "vừa mới".
+干 | gān | khô
+于 | yú | ở, về
+成 | chéng | trở thành, xong
+结 | jié | thắt nút, kết | 纟 + 吉~Cát:jí | Sợi tơ thắt lại thành nút.
+束 | shù | bó lại | - | Hình bó củi có dây buộc ở giữa.
+助 | zhù | giúp | 且~Thả:qiě + 力 | Bỏ sức ra giúp người khác.
+变 | biàn | thay đổi
+努 | nǔ | gắng sức | 奴~Nô:nú + 力 | Đem hết sức lực ra làm.
+力 | lì | sức lực | - | Hình cái cày, việc cần sức.
+办 | bàn | làm, lo liệu | 力 + 八#Phần hai chấm:như giọt mồ hôi | * Bỏ sức làm việc, mồ hôi rơi hai bên.
+法 | fǎ | cách, luật | 氵 + 去=Khứ:đi | * Nước cứ thế chảy đi, có cách riêng của nó.
+特 | tè | đặc biệt | 牛 + 寺~Tự:sì | Vốn là con bò đực to khoẻ, nổi bật giữa đàn.
+难 | nán | khó | 又 + 隹[8]=Bộ Chuy:con chim | * Dùng tay không bắt chim là việc khó.
+注 | zhù | rót vào; chú ý | 氵 + 主~Chủ:zhǔ | Rót nước vào một chỗ, cũng như dồn sự chú ý.
+讲 | jiǎng | nói, giảng | 讠 + 井~Tỉnh:jǐng | Dùng lời để giảng giải.
+越 | yuè | vượt qua; càng | 走 + 戉[5]~Việt:yuè | Chạy vượt qua.
+声 | shēng | tiếng, âm thanh
+城 | chéng | thành phố | 土 + 成~Thành:chéng | Đắp đất làm tường thành.
+句 | jù | câu | 勹 + 口 | Lời nói gói lại thành một câu.
+响 | xiǎng | vang, kêu | 口 + 向~Hướng:xiàng | Tiếng từ miệng vang ra.
+戏 | xì | trò chơi, kịch | 又 + 戈 | Tay múa ngọn giáo: diễn trò.
+马 | mǎ | con ngựa | - | Hình con ngựa có bờm và đuôi.
+较 | jiào | so sánh | 车 + 交~Giao:jiāo | Hai chiếc xe chạy đua để so hơn kém.
+换 | huàn | đổi | 扌 + 奂[7]~Hoán:huàn | Tay này đưa, tay kia lấy: trao đổi.
+终 | zhōng | kết thúc | 纟 + 冬~Đông:dōng | Cuộn tơ đến đoạn cuối cùng.
+脸 | liǎn | khuôn mặt | 月=Bộ Nhục:thân thể + 佥[7]~Thiêm:qiān | Một phần của thân thể: khuôn mặt.
+除 | chú | bỏ đi, trừ | 阝[2]=Bộ Phụ:gò đất, bậc thềm + 余~Dư:yú | Vốn là bậc thềm, sau dùng với nghĩa "trừ đi".
+双 | shuāng | đôi | 又 + 又 | Hai bàn tay: một đôi.
+突 | tū | bất ngờ | 穴 + 犬 | Con chó từ trong hang bất ngờ lao ra.
+段 | duàn | đoạn
+检 | jiǎn | kiểm tra | 木 + 佥[7]~Thiêm:qiān | Vốn là tấm thẻ gỗ dùng để kiểm tra.
+查 | chá | tra, kiểm tra | 木 + 旦=Đán:buổi sáng | * Mỗi sáng đi xem lại từng cái cây.
+容 | róng | chứa; dung mạo | 宀 + 谷=Cốc:thung lũng | Ngôi nhà và thung lũng đều chứa được nhiều thứ.
+易 | yì | dễ
+卡 | kǎ | thẻ; mắc kẹt | 上=Thượng:lên + 卜#Phần dưới:nửa dưới của chữ Hạ (下) | * Không lên được, không xuống được: mắc kẹt.
+根 | gēn | rễ, gốc | 木 + 艮~Cấn:gèn | Phần gốc rễ của cây.
+据 | jù | dựa vào | 扌 + 居~Cư:jū | Tay bám vào để làm chỗ dựa.
+辆 | liàng | chiếc (xe) | 车 + 两~Lưỡng:liǎng | Từ dùng để đếm xe.
+简 | jiǎn | đơn giản | ⺮ + 间~Gian:jiān | Vốn là thẻ tre để viết chữ: phải viết ngắn gọn.
+单 | dān | đơn, một
+务 | wù | việc phải làm | 夂[3]=Bộ Truy:bước chân + 力 | * Đi đến nơi, bỏ sức ra làm việc.
+挺 | tǐng | thẳng; khá là | 扌 + 廷[6]~Đình:tíng | Vốn là vươn thẳng người, sau dùng với nghĩa "khá là".
+愿 | yuàn | mong muốn | 原~Nguyên:yuán + 心 | Điều trong lòng mong muốn.
+音 | yīn | âm thanh | 立 + 日 | * Ngày nào cũng đứng lên cất tiếng hát.
+坚 | jiān | cứng, vững | - | Bên dưới là bộ Thổ (土): đất nện cứng.
+持 | chí | cầm giữ | 扌 + 寺~Tự:sì | Tay cầm giữ, không buông.
+感 | gǎn | cảm thấy | 咸~Hàm:xián + 心 | Lòng rung động: cảm thấy.
+清 | qīng | trong, rõ | 氵 + 青~Thanh:qīng | Nước trong nhìn thấy đáy.
+楚 | chǔ | rõ ràng | 林=Lâm:rừng cây + 疋[5]~Sơ:shū | Vốn là tên một loài cây bụi.
+照 | zhào | chiếu sáng; chụp | 昭~Chiêu:zhāo + 灬 | Ngọn lửa chiếu sáng.
+片 | piàn | tấm, miếng mỏng | - | Hình nửa thân cây bổ ra: tấm mỏng.
+银 | yín | bạc | 钅 + 艮~Cấn:gèn | Một thứ kim loại: bạc.
+故 | gù | cũ; nguyên do | 古~Cổ:gǔ + 攵 | Việc cũ, có nguyên do từ trước.
+迎 | yíng | đón | 卬[4]~Ngang:áng + 辶 | Bước ra đón khách.
+般 | bān | loại, kiểu | 舟=Bộ Chu:con thuyền + 殳[4]=Bộ Thù:tay cầm sào | Vốn là tay cầm sào đẩy thuyền đi, sau dùng với nghĩa "kiểu, loại".
+闻 | wén | nghe; ngửi | 门~Môn:mén + 耳 | Tai nghe được chuyện.
+收 | shōu | nhận, thu | 丩[2]~Cưu:jiū + 攵 | Tay thu đồ về.
+展 | zhǎn | mở rộng
+历 | lì | trải qua | 厂 + 力~Lực:lì | Những gì đã trải qua.
+史 | shǐ | lịch sử | - | Vốn là hình tay cầm bút ghi chép sự việc.
+哭 | kū | khóc | 口 + 口 + 犬 | * Hai cái miệng kêu to như chó tru: khóc.
+汽 | qì | hơi nước | 氵 + 气~Khí:qì | Nước bốc thành hơi.
+怕 | pà | sợ | 忄 + 白~Bạch:bái | Trong lòng thấy sợ.
+议 | yì | bàn bạc | 讠 + 义~Nghĩa:yì | Dùng lời để bàn việc.
+节 | jié | đốt, đoạn; ngày lễ | 艹 + 卩#Phần dưới:viết giống bộ Tiết | Vốn là đốt tre, sau chỉ ngày lễ chia năm thành từng đoạn.
+目 | mù | con mắt | - | Hình con mắt.
+健 | jiàn | khoẻ mạnh | 亻 + 建~Kiến:jiàn | Người khoẻ mạnh.
+康 | kāng | khoẻ, yên
+差 | chà | thiếu, kém
+婚 | hūn | cưới | 女 + 昏~Hôn:hūn | Rước cô dâu về: đám cưới.
+短 | duǎn | ngắn | 矢 + 豆~Đậu:dòu | Mũi tên là vật ngắn, dùng để đo.
+乎 | hū | gần như (trong 几乎)
+附 | fù | kèm theo, gần | 阝[2]=Bộ Phụ:gò đất + 付~Phó:fù | Gò đất nhỏ nằm sát bên gò lớn.
+脚 | jiǎo | bàn chân | 月=Bộ Nhục:thân thể + 却~Khước:què | Một phần của thân thể: bàn chân.
+山 | shān | núi | - | Hình ba ngọn núi.
+主 | zhǔ | chủ, chính | - | Vốn là hình ngọn lửa trên cây đèn, thứ ở vị trí chính.
+嘴 | zuǐ | cái miệng | 口 + 觜[13]~Tuy:zī | Cái miệng, cái mỏ.
+遇 | yù | gặp | 禺[9]~Ngu:yú + 辶 | Đi trên đường thì gặp nhau.
+海 | hǎi | biển | 氵 + 每~Mỗi:měi | Nơi nhiều nước nhất: biển.
+答 | dá | trả lời | ⺮ + 合=Hợp:khớp nhau | Thẻ tre viết lời đáp, khớp với câu hỏi.
+轻 | qīng | nhẹ | - | Bên trái là bộ Xa (车): xe nhẹ thì chạy nhanh.
+久 | jiǔ | lâu
+演 | yǎn | biểu diễn | 氵 + 寅~Dần:yín | Vốn là dòng nước chảy dài, sau chỉ việc diễn ra trước mọi người.
+风 | fēng | gió
+环 | huán | vòng | 王 + 不#Phần phải:viết giống chữ Bất | Vốn là chiếc vòng ngọc.
+境 | jìng | vùng, nơi | 土 + 竟~Cánh:jìng | Vùng đất có ranh giới.
+层 | céng | tầng | 尸 + 云=Vân:mây | * Ngôi nhà nhiều tầng cao tới mây.
+腿 | tuǐ | cẳng chân | 月=Bộ Nhục:thân thể + 退~Thoái:tuì | Một phần của thân thể: cẳng chân.
+街 | jiē | đường phố | 行[0,1,2,9,10,11]=Hành:đi lại + 圭[3,4,5,6,7,8]~Khuê:guī | Nơi người ta đi lại: đường phố.
+鞋 | xié | giày | 革=Bộ Cách:da thuộc + 圭~Khuê:guī | Giày làm bằng da.
+惯 | guàn | quen | 忄 + 贯~Quán:guàn | Lòng đã quen.
+化 | huà | biến đổi | 亻 + 匕=Phần phải:người lộn ngược | Người đứng xuôi rồi lộn ngược: biến đổi.
+末 | mò | cuối | - | Cái cây có nét ngang dài trên ngọn: phần tận cùng.
+毛 | máo | lông | - | Hình sợi lông.
+船 | chuán | thuyền | 舟=Bộ Chu:con thuyền + 几=Kỷ:mấy + 口 | * Con thuyền chở mấy miệng ăn.
+养 | yǎng | nuôi | - | Phần trên gợi chữ Dương (羊): nuôi dê, nuôi cừu.
+遍 | biàn | khắp; lượt | 扁~Biển:biǎn + 辶 | Đi khắp một lượt.
+算 | suàn | tính | ⺮ + 目 + 廾 | Hai tay xếp que tre, mắt nhìn để tính.
+极 | jí | cực, tận cùng | 木 + 及~Cập:jí | Vốn là cây xà cao nhất của ngôi nhà.
+咱 | zán | chúng ta | 口 + 自~Tự:zì | Lời gọi chung mình với người nghe.
+物 | wù | đồ vật | 牛 + 勿~Vật:wù | Con bò là của cải, sau chỉ mọi đồ vật.
+饿 | è | đói | 饣 + 我~Ngã:wǒ | Tôi cần đồ ăn: đói.
+树 | shù | cây | 木 + 对~Đối:duì | Cái cây.
+平 | píng | bằng phẳng
+借 | jiè | mượn, cho mượn | 亻 + 昔~Tích:xī | Người này nhờ người kia: mượn.
+封 | fēng | bọc kín; bức (thư) | 圭=Khuê:đất đắp lên + 寸 | Tay đắp đất lấp kín lại.
+害 | hài | hại
+季 | jì | mùa | 禾 + 子 | Vốn là cây lúa non, mỗi mùa trồng một lần.
+概 | gài | đại khái | 木 + 既~Ký:jì | Vốn là thanh gỗ gạt bằng đấu gạo, sau chỉ sự áng chừng.
+蓝 | lán | xanh lam | 艹 + 监~Giám:jiān | Loài cỏ dùng để nhuộm màu xanh lam.
+纸 | zhǐ | giấy | 纟 + 氏~Thị:shì | Giấy làm từ sợi.
+顾 | gù | trông nom, ngoảnh lại | 厄~Ách:è + 页 | Quay đầu lại nhìn, để mắt trông nom.
+急 | jí | gấp, vội | 刍~Sô:chú + 心 | Trong lòng nóng vội.
+丢 | diū | mất, vứt
+奇 | qí | lạ | 大 + 可~Khả:kě | Vật to lớn khác thường: lạ.
+怪 | guài | kỳ quái | 忄 + 圣#Phần phải:viết giống chữ Thánh | Trong lòng thấy lạ.
+礼 | lǐ | lễ | 礻 + 乚[1]#Phần phải:một nét móc | Cúng tế thần linh phải theo lễ.
+南 | nán | phía nam
+提 | tí | xách, nêu lên | 扌 + 是~Thị:shì | Tay xách đồ lên.
+满 | mǎn | đầy | 氵 + 艹 + 两=Lưỡng:hai | * Nước dâng ngập cỏ ở hai bên bờ: đầy.
+旧 | jiù | cũ | 丨[1]#Nét sổ:một nét thẳng + 日 | * Gạch đi một ngày đã qua: thành cũ.
+北 | běi | phía bắc | - | Vốn là hình hai người quay lưng vào nhau.
+理 | lǐ | lẽ; sắp xếp | 王 + 里~Lý:lǐ | Mài ngọc theo đường vân, theo đúng lẽ.
+趣 | qù | hứng thú | 走 + 取~Thủ:qǔ | Thích thì chạy tới ngay.
+员 | yuán | người (làm việc) | 口 + 贝 | * Mỗi miệng ăn lĩnh một phần tiền: nhân viên.
+绩 | jì | thành tích | 纟 + 责~Trách:zé | Vốn là se sợi, làm nhiều thì thành kết quả.
+聪 | cōng | sáng tai, thông minh | 耳 + 总~Tổng:zǒng | Tai nghe là hiểu ngay.
+言 | yán | lời nói | - | Bên dưới là cái miệng (口), lời từ đó nói ra.
+灯 | dēng | đèn | 火 + 丁~Đinh:dīng | Ngọn lửa thắp sáng: cây đèn.
+阳 | yáng | mặt trời | 阝[2]=Bộ Phụ:gò đất + 日 | Sườn đồi có mặt trời chiếu vào.
+爬 | pá | bò, leo | 爪=Bộ Trảo:móng vuốt + 巴~Ba:bā | Dùng móng bám để leo lên.
+冰 | bīng | băng, đá | 冫 + 水 | Nước đông lại thành băng.
+糖 | táng | đường, kẹo | 米 + 唐~Đường:táng | Đường, kẹo làm từ gạo.
+合 | hé | hợp lại | 人 + 一 + 口 | * Mọi người nói cùng một lời: hợp ý nhau.
+适 | shì | vừa hợp | 舌~Thiệt:shé + 辶 | Vốn là đi đến nơi, sau dùng với nghĩa "vừa hợp".
+码 | mǎ | số, mã | 石 + 马~Mã:mǎ | Dùng viên đá để đếm số.
+园 | yuán | vườn | 囗[0,1,6]=Bộ Vi:hàng rào + 元[2,3,4,5]~Nguyên:yuán | Khu đất có hàng rào quanh: vườn.
+处 | chù | nơi, chỗ
+骑 | qí | cưỡi | 马 + 奇~Kỳ:qí | Ngồi trên lưng ngựa: cưỡi.
+报 | bào | báo
+河 | hé | sông | 氵 + 可~Khả:kě | Dòng nước lớn: sông.
+搬 | bān | chuyển, dời | 扌 + 般~Ban:bān | Dùng tay chuyển đồ đi.
+练 | liàn | luyện | 纟 + 东[5]#Phần phải:gần giống chữ Đông | Vốn là luộc tơ cho trắng mềm, làm đi làm lại.
+聊 | liáo | trò chuyện | 耳 + 卯~Mão:mǎo | Ghé tai nghe nhau trò chuyện.
+育 | yù | nuôi dạy
+角 | jiǎo | góc; hào | - | Hình cái sừng nhọn.
+胖 | pàng | béo | 月=Bộ Nhục:thân thể + 半~Bán:bàn | Thân thể nhiều thịt: béo.
+页 | yè | trang | - | Vốn là hình cái đầu người, sau mượn để đếm trang sách.
+净 | jìng | sạch | 冫 + 争~Tranh:zhēng | Sạch trong như băng.
+草 | cǎo | cỏ | 艹 + 早~Tảo:zǎo | Cây cỏ.
+甜 | tián | ngọt | 舌 + 甘=Cam:vị ngọt | Lưỡi nếm thấy vị ngọt.
+静 | jìng | yên lặng | 青=Thanh:xanh trong + 争~Tranh:zhēng | Trong và lặng như mặt nước xanh.
+牙 | yá | răng | - | Hình hàm răng trên dưới cài vào nhau.
+羊 | yáng | con dê, con cừu | - | Hình đầu con dê có hai sừng.
+业 | yè | nghề, việc
+瘦 | shòu | gầy | 疒 + 叟[9]~Tẩu:sǒu | Bệnh lâu ngày thì gầy đi.
+啤 | pí | bia | 口 + 卑~Ti:bēi | Thứ uống bằng miệng, chữ ghi âm tiếng nước ngoài "beer".
+糕 | gāo | bánh | 米 + 羔~Cao:gāo | Bánh làm từ gạo.
+鲜 | xiān | tươi | 鱼=Bộ Ngư:con cá + 羊 | Cá và thịt dê đều ngon khi còn tươi.
+碗 | wǎn | cái bát | 石 + 宛~Uyển:wǎn | Cái bát làm từ đất đá nung.
+夏 | xià | mùa hè
+数 | shù | số | 娄~Lâu:lóu + 攵 | Tay chỉ từng cái mà đếm.
+刷 | shuā | chải, quét | 尸 + 巾 + 刂 | Dùng khăn lau, dùng dao cạo cho sạch.
+尝 | cháng | nếm
+冬 | dōng | mùa đông | - | Hai chấm bên dưới là băng: mùa lạnh.
+邻 | lín | láng giềng | 令~Lệnh:lìng + 阝[2]=Bộ Ấp:làng xóm | Người ở cùng làng xóm.
+居 | jū | ở | 尸 + 古~Cổ:gǔ | Nơi người ta ở.
+耳 | ěr | cái tai | - | Hình cái tai.
+朵 | duǒ | đoá; vành (tai) | 几#Phần trên:cụm hoa rủ xuống + 木 | Bông hoa rủ trên cành cây.
+饮 | yǐn | uống | 饣 + 欠 | Há miệng để uống.
+料 | liào | nguyên liệu | 米 + 斗=Đẩu:cái đấu | Dùng cái đấu đong gạo.
+叔 | shū | chú
+澡 | zǎo | tắm | 氵 + 喿[13]~Táo:zào | Dùng nước tắm rửa.
+图 | tú | tranh, bản đồ
+冒 | mào | bốc lên, trùm lên | - | Vốn là hình cái mũ trùm trên mắt (目).
+迟 | chí | muộn | 尺~Xích:chǐ + 辶 | Đi chậm nên đến muộn.
+刻 | kè | khắc | 亥~Hợi:hài + 刂 | Dùng dao khắc.
+锻 | duàn | rèn | 钅 + 段~Đoạn:duàn | Đập kim loại để rèn.
+炼 | liàn | luyện | 火 + 东[5]#Phần phải:gần giống chữ Đông | Dùng lửa luyện kim loại.
+拍 | pāi | vỗ; chụp | 扌 + 白~Bạch:bái | Dùng tay vỗ.
+沙 | shā | cát | 氵 + 少=Thiếu:ít | Nước cạn đi thì thấy cát.
+梯 | tī | cái thang | 木 + 弟~Đệ:dì | Cái thang làm bằng gỗ.
+刮 | guā | cạo; thổi | 舌~Thiệt:shé + 刂 | Dùng dao cạo.
+矮 | ǎi | thấp, lùn | 矢 + 委~Uỷ:wěi | Thấp như mũi tên ngắn.
+邮 | yóu | gửi thư | 由~Do:yóu + 阝[2]=Bộ Ấp:làng xóm | Gửi thư từ vùng này sang vùng kia.
+箱 | xiāng | cái hòm | ⺮ + 相~Tương:xiāng | Cái hòm đan bằng tre.
+黄 | huáng | màu vàng
+屋 | wū | ngôi nhà, phòng | 尸 + 至=Chí:đến nơi | Nơi người ta về đến để ở.
+阿 | ā | tiếng gọi thân mật | 阝[2]=Bộ Phụ:gò đất + 可~Khả:kě | Vốn là gò đất lớn, sau mượn âm để gọi người thân.
+姨 | yí | dì | 女 + 夷~Di:yí | Người phụ nữ là em của mẹ: dì.
+春 | chūn | mùa xuân | 三=Tam:ba + 人 + 日 | * Ba người cùng ra ngắm mặt trời: mùa xuân.
+假 | jià | kỳ nghỉ; giả | 亻 + 叚[9]~Giả:jiǎ | Người không phải thật: giả. Cũng dùng cho kỳ nghỉ.
+扫 | sǎo | quét | 扌 + 彐=Phần phải:cái chổi | Tay cầm chổi quét.
+脏 | zāng | bẩn | 月=Bộ Nhục:thân thể + 庄~Trang:zhuāng | Thân thể dính bẩn.
+饱 | bǎo | no | 饣 + 包~Bao:bāo | Ăn đủ đồ ăn: no.
+空 | kōng | trống, bầu trời | 穴 + 工~Công:gōng | Cái lỗ bên trong trống không.
+调 | tiáo | điều chỉnh | 讠 + 周~Chu:zhōu | Dùng lời để dàn xếp cho hợp.
+共 | gòng | chung
+斤 | jīn | cân (nửa ký) | - | Vốn là hình cái rìu, sau mượn làm đơn vị cân.
+李 | lǐ | cây mận; họ Lý | 木 + 子~Tử:zǐ | Cây có quả: cây mận.
+衬 | chèn | lót | 衤 + 寸~Thốn:cùn | Lớp áo lót bên trong.
+衫 | shān | áo | 衤 + 彡~Sam:shān | Một loại quần áo: cái áo.
+宾 | bīn | khách | 宀 + 兵~Binh:bīng | Người đến nhà: khách.
+裙 | qún | váy | 衤 + 君~Quân:jūn | Một loại quần áo: cái váy.
+香 | xiāng | thơm | 禾 + 日 | * Lúa phơi dưới nắng toả mùi thơm.
+蕉 | jiāo | cây chuối | 艹 + 焦~Tiêu:jiāo | Loài cây thân cỏ: cây chuối.
+烧 | shāo | đốt; sốt | 火 + 尧~Nghiêu:yáo | Lửa đốt nóng.
+伞 | sǎn | cái ô | - | Hình cái ô đang mở.
+瓶 | píng | cái bình | 并~Tịnh:bìng + 瓦=Bộ Ngoã:đồ gốm | Cái bình bằng gốm.
+复 | fù | lặp lại
+区 | qū | khu
+秋 | qiū | mùa thu | 禾 + 火 | Lúa chín vàng như lửa: mùa thu.
+护 | hù | che chở | 扌 + 户~Hộ:hù | Đưa tay ra che chở.
+初 | chū | ban đầu | 衤 + 刀 | Muốn may áo, việc đầu tiên là cắt vải.
+卫 | wèi | bảo vệ
+级 | jí | cấp, bậc | 纟 + 及~Cập:jí | Sợi tơ xếp theo thứ bậc.
+盘 | pán | cái đĩa | 舟=Bộ Chu:con thuyền + 皿 | * Cái đĩa dài như con thuyền.
+瓜 | guā | quả dưa | - | Hình quả dưa treo trên dây.
+铅 | qiān | chì | - | Bên trái là bộ Kim (钅): một thứ kim loại.
+渴 | kě | khát | 氵 + 曷~Hạt:hé | Cần nước: khát.
+筷 | kuài | đũa | ⺮ + 快~Khoái:kuài | Đôi đũa làm bằng tre.
+矿 | kuàng | mỏ, quặng | 石 + 广~Quảng:guǎng | Đá có chứa quặng.
+泉 | quán | con suối | 白 + 水 | Nước trắng trong phun ra: con suối.
+典 | diǎn | sách mẫu | - | Vốn là hình hai tay nâng quyển sách quý.
+板 | bǎn | tấm ván | 木 + 反~Phản:fǎn | Tấm ván gỗ.
+留 | liú | ở lại, giữ lại | 卯[5]~Mão:mǎo + 田 | Ở lại với ruộng đồng.
+勺 | sháo | cái muôi | - | Hình cái muôi có chút thức ăn bên trong.
+羽 | yǔ | lông chim | - | Hình hai chiếc lông chim.
+凉 | liáng | mát | 冫 + 京~Kinh:jīng | Lạnh nhẹ như gần băng: mát.
+熊 | xióng | con gấu | 能~Năng:néng + 灬#Phần dưới:như bốn bàn chân | * Con thú to khoẻ có bốn chân: con gấu.
+激 | jī | dâng trào | 氵 + 敫[13]~Kiểu:jiǎo | Nước đập vào đá, bắn tung lên.
+凌 | líng | băng; vượt lên | 冫 + 夌[8]~Lăng:líng | Lớp băng dày.

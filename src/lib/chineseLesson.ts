@@ -3,7 +3,7 @@ import hsk2 from '../data/hsk2-words.json';
 import type { CourseLesson, CourseUnit, CourseWord, Exercise, Line, Sentence } from './course';
 
 /**
- * Authoring helpers for the Chinese course (HSK 3.0, levels 1 and 2). The data lives in src/data/chinese/;
+ * Authoring helpers for HSK 1 and 2 of the Chinese course. The data lives in src/data/chinese/;
  * see docs/research/chinese-curriculum.md for the plan behind it.
  *
  * Sentences are written with a space between words ("我 是 学生。"). The helpers drop the spaces, look
@@ -24,8 +24,10 @@ const EXTRA: Record<string, string> = {
   您好: 'nín hǎo', 大明: 'Dà Míng', 小林: 'Xiǎo Lín', 王: 'Wáng', 王月: 'Wáng Yuè', 越南: 'Yuè nán', 美国: 'Měi guó', 北京: 'Běi jīng', 没: 'méi', 杯: 'bēi',
 };
 const WORDS = { ...hsk1, ...hsk2 } as unknown as Record<string, [pinyin: string, english: string]>;
-const PUNCTUATION: Record<string, string> = { '，': ',', '。': '.', '？': '?', '！': '!', '、': ',', '：': ':' };
-const NUMERAL = /^[零一二三四五六七八九十百千万两]+$/;
+/** Adds the words of a higher level, so its sentences can be given pinyin. */
+export const registerWords = (words: typeof WORDS) => void Object.assign(WORDS, words);
+export const PUNCTUATION: Record<string, string> = { '，': ',', '。': '.', '？': '?', '！': '!', '、': ',', '：': ':', '；': ';', '…': '…', '”': '”' };
+const NUMERAL = /^[零一二三四五六七八九十百千万亿两]+$/;
 
 export function pinyinOf(word: string): string {
   const known = EXTRA[word] ?? WORDS[word]?.[0];

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ChartCard, ColumnChart, DonutChart, Heatmap, ProgressBars, useContainerWidth } from '../components/Charts';
 import { GoalCard, greeting, Tiles } from '../components/HomeParts';
 import { Icon } from '../components/Icon';
-import { CHINESE_COURSE } from '../lib/chineseCourse';
+import { CHINESE_OUTLINE } from '../lib/chineseCourse';
 import { lessonLabel, nextLesson as nextCourseLesson, unitOfLesson } from '../lib/course';
 import { bestStreak, heatmapWeeks, lastDays, levelProgress, STAGES, stageCounts } from '../lib/dashboard';
 import { courseCards, writingCards } from '../lib/language';
@@ -32,7 +32,7 @@ export function HomePage() {
   const nextLesson = LESSONS.find((l) => doneCount(l) < l.wordIds.length);
   const course = courseCards(state.srs);
   const courseDue = Object.values(course).filter((c) => isDue(c, now.getTime())).length;
-  const courseNext = nextCourseLesson(CHINESE_COURSE, course);
+  const courseNext = nextCourseLesson(CHINESE_OUTLINE, course);
   const today = state.activity[dayKey(now)] ?? 0;
   const goal = state.settings.dailyGoal;
   const streak = currentStreak(state.activity, now);
@@ -118,11 +118,11 @@ export function HomePage() {
           <li>
             <Link to={`/zh/lessons/${courseNext.slug}`} className="card unit is-current">
               <span className="unit__glyph unit__glyph--long" aria-hidden="true">
-                {CHINESE_COURSE.lessons.indexOf(courseNext) + 1}
+                {CHINESE_OUTLINE.lessons.indexOf(courseNext) + 1}
               </span>
               <div className="unit__body">
                 <h3>{courseNext.title}</h3>
-                <p>{unitOfLesson(CHINESE_COURSE, courseNext).level} · {lessonLabel(CHINESE_COURSE, courseNext)}</p>
+                <p>{unitOfLesson(CHINESE_OUTLINE, courseNext).level} · {lessonLabel(CHINESE_OUTLINE, courseNext)}</p>
               </div>
               <span className="pill">Up next</span>
             </Link>

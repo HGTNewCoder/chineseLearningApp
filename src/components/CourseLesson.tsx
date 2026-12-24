@@ -56,7 +56,7 @@ export function CourseLessonFlow({ course, lesson }: { course: Course; lesson: C
   // Study steps before the quiz. With `wordByWord` the dialogue comes after it.
   const study: Step[] = !wordByWord ? ['dialogue', 'words', 'grammar'] : lesson.words.length ? ['words', 'grammar'] : ['grammar'];
   const [wordAt, setWordAt] = useState(0);
-  const known = useMemo(() => knownCharacters(course, lesson, wordAt), [course, lesson, wordAt]);
+  const known = useMemo(() => knownCharacters(lesson, wordAt), [lesson, wordAt]);
   const [saved, setSaved] = useState(false);
   const [step, setStep] = useState<Step>('intro');
   const [showEnglish, setShowEnglish] = useState(true);
@@ -72,8 +72,7 @@ export function CourseLessonFlow({ course, lesson }: { course: Course; lesson: C
     window.scrollTo(0, 0);
   }, [step, wordAt]);
 
-  const index = course.lessons.indexOf(lesson);
-  const next = course.lessons[index + 1];
+  const next = course.after ? course.after(lesson) : course.lessons[course.lessons.indexOf(lesson) + 1];
   const label = `${lessonLabel(course, lesson)} · ${lesson.title}`;
 
   const startQuiz = () => {

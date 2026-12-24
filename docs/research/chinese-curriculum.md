@@ -66,11 +66,23 @@ Các giáo trình đều dạy theo thứ tự gần giống nhau: 是 / 吗 →
 | 12. Study, health and reasons | Thi cử, lý do, đối lập, ngay khi | Bổ ngữ kết quả, 因为…所以, 虽然…但是, 一…就, 地 |
 | 13. Trips, meals and celebrations | Trải nghiệm, gọi món, chi tiết chuyến đi, sắp tới | V过, 还是…吧, 是…的, 已经…了, 快要…了, 送 |
 
-## 5. Khung cho HSK 3–6 (chưa viết)
+### HSK 3 (đã viết)
+
+6 unit, 48 bài, 491 từ (thêm 冰激凌, 电子书, 红绿灯, 检票 còn thiếu so với đề cương), 284 chữ mới. Cả 96 điểm ngữ pháp của đề cương (số 149–244) đều gắn với một bài qua dòng `^`; test báo lỗi nếu sót.
+
+| Unit | Nội dung | Ngữ pháp chính |
+| --- | --- | --- |
+| 14. People around me | Ngoại hình, nghề nghiệp, cảm xúc, kết hôn | 挺…的, 比…更, 跟…一样, 极了 / 得很, từ ly hợp |
+| 15. At home | Nhà mới, dọn dẹp, cho mượn, bị mất | câu tồn hiện, 把, 被, 除了 |
+| 16. Food, sport and health | Gọi món, khám bệnh, tập luyện, trả tiền | 又…又, 或者, 应该, 一边, 越来越, 刚 / 刚才 |
+| 17. Getting around | Hướng, xe cộ, kế hoạch, mùa | 向, 先…然后, 打算, 从…起, 一会儿…一会儿 |
+| 18. Study and work | Lớp học, điều kiện, văn phòng | 遍, 一…也不, 以为 / 其实, 如果, 只要 / 只有, 为了 |
+| 19. News, stories and opinions | Kể chuyện, tin tức, ý kiến | 以前 / 以后, 起来 / 下去, 看起来, 不但…而且, 谁都… |
+
+## 5. Khung cho HSK 4–9 (chưa viết)
 
 | Cấp | Trọng tâm ngữ pháp | Số bài dự kiến |
 | --- | --- | --- |
-| HSK 3 | 把, 被, 越来越, 一边…一边, 除了, bổ ngữ khả năng, 如果…就, 只有…才, 只要…就, 为了 | khoảng 45 |
 | HSK 4 | 连…都, 不但 / 不仅…而且, 不管…都, 即使…也, 既然…就, 难道, 不如, 由于, 因此 | khoảng 80 |
 | HSK 5 | 哪怕…也, 一旦…就, 万一, 反而, 从而, 据说, 自从…以来 | khoảng 120 |
 | HSK 6 | 凡是…都, 除非…否则, 就算…也, 以便, 至于, 要么…要么, 所 | khoảng 140 |

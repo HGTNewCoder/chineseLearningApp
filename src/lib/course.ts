@@ -62,10 +62,14 @@ export interface CourseLesson {
   words: CourseWord[];
   dialogue: Line[];
   practice: Exercise[];
+  /** Characters of the new words that earlier lessons explained. Chinese only. */
+  known?: string;
 }
 
 export interface CourseUnit {
   slug: string;
+  /** Its number in the whole course, when only some units are loaded. */
+  number?: number;
   /** The level it belongs to, e.g. "HSK 1". */
   level: string;
   title: string;
@@ -91,11 +95,13 @@ export interface Course {
   /** Every word as a quiz item. Its id is also its review card. */
   items: HangulItem[];
   wordId: (text: string) => string;
+  /** The lesson after this one, when it may be in a unit that isn't loaded. */
+  after?: (lesson: CourseLesson) => Pick<CourseLesson, 'slug' | 'title'> | undefined;
   /** Teach words one at a time by taking characters apart, and keep the dialogue for last. */
   wordByWord?: boolean;
 }
 
-export function createCourse(def: Pick<Course, 'language' | 'lang' | 'path' | 'reviewPath' | 'units' | 'wordId' | 'wordByWord'>): Course {
+export function createCourse(def: Pick<Course, 'language' | 'lang' | 'path' | 'reviewPath' | 'units' | 'wordId' | 'wordByWord' | 'after'>): Course {
   const lessons = def.units.flatMap((u) => u.lessons);
   return { ...def, lessons, items: lessons.flatMap((l) => l.words.map((w) => wordItem(def.wordId, w))) };
 }
@@ -110,14 +116,22 @@ export const wordItem = (wordId: (text: string) => string, word: CourseWord): Ha
   meaning: word.en,
 });
 
-export const unitOfLesson = (course: Course, lesson: CourseLesson) => course.units.find((u) => u.lessons.includes(lesson))!;
+/** What lists of lessons need: titles without the lessons themselves. */
+export type LessonHead = Pick<CourseLesson, 'id' | 'slug' | 'title' | 'pattern'>;
+export interface Outline<L extends LessonHead = LessonHead> {
+  path: string;
+  units: (Omit<CourseUnit, 'lessons'> & { lessons: L[] })[];
+  lessons: L[];
+}
+
+export const unitOfLesson = <L extends LessonHead>(course: Outline<L>, lesson: L) => course.units.find((u) => u.lessons.includes(lesson))!;
 
 /** Where a lesson sits in the course, for headings: "Unit 2 · Lesson 3". */
-export function lessonLabel(course: Course, lesson: CourseLesson) {
+export function lessonLabel<L extends LessonHead>(course: Outline<L>, lesson: L) {
   const unit = unitOfLesson(course, lesson);
-  return `Unit ${course.units.indexOf(unit) + 1} · Lesson ${unit.lessons.indexOf(lesson) + 1}`;
+  return `Unit ${unit.number ?? course.units.indexOf(unit) + 1} · Lesson ${unit.lessons.indexOf(lesson) + 1}`;
 }
 
 /** A lesson counts as done once its pattern has a review card. */
-export const lessonDone = (cards: Record<string, unknown>, lesson: CourseLesson) => lesson.id in cards;
-export const nextLesson = (course: Course, cards: Record<string, unknown>) => course.lessons.find((l) => !lessonDone(cards, l));
+export const lessonDone = (cards: Record<string, unknown>, lesson: Pick<LessonHead, 'id'>) => lesson.id in cards;
+export const nextLesson = <L extends LessonHead>(course: Outline<L>, cards: Record<string, unknown>) => course.lessons.find((l) => !lessonDone(cards, l));

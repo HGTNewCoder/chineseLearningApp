@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { CHARACTERS } from '../data/chinese/characters';
-import { WORD_NOTES } from '../data/chinese/words';
 import hsk1 from '../data/hsk1-words.json';
 import hsk2 from '../data/hsk2-words.json';
-import { CHINESE_COURSE, getChineseLesson } from '../lib/chineseCourse';
-import { knownCharacters, markNewWords, sceneDuration, wordScenes } from '../lib/wordScenes';
+import { CHINESE_COURSE, COURSE_CHARACTERS as CHARACTERS, COURSE_WORDS as WORD_NOTES, getChineseLesson, LEVEL_WORDS } from '../data/chinese/source';
+import { knownCharacters, markNewWords, registerNotes, sceneDuration, wordScenes } from '../lib/wordScenes';
+
+registerNotes({ characters: CHARACTERS, words: WORD_NOTES });
 
 const require = createRequire(import.meta.url);
 const strokeCount = (char: string) => (JSON.parse(readFileSync(require.resolve(`hanzi-writer-data/${char}.json`), 'utf8')) as { strokes: string[] }).strokes.length;
@@ -24,8 +24,8 @@ describe('character notes', () => {
     }
   });
 
-  it('covers every HSK 1 and 2 word and nothing else', () => {
-    const words = Object.keys({ ...hsk1, ...hsk2 });
+  it('covers every word of the course and nothing else', () => {
+    const words = Object.values(LEVEL_WORDS).flat();
     expect(Object.keys(WORD_NOTES).sort()).toEqual([...words].sort());
     expect(Object.keys(CHARACTERS).sort()).toEqual([...new Set(words.join(''))].sort());
     for (const word of words) {
@@ -84,9 +84,11 @@ describe('word scenes', () => {
 
   it('knows the characters of earlier lessons and earlier words', () => {
     const lesson = getChineseLesson('to-be')!;
-    expect(knownCharacters(CHINESE_COURSE, lesson, 0).has('你')).toBe(true);
-    expect(knownCharacters(CHINESE_COURSE, lesson, 0).has('是')).toBe(false);
-    expect(knownCharacters(CHINESE_COURSE, lesson, 1).has('是')).toBe(true);
+    expect(knownCharacters(lesson, 0).has('是')).toBe(false);
+    expect(knownCharacters(lesson, 1).has('是')).toBe(true);
+    // 学生 was taught before 学校.
+    const later = CHINESE_COURSE.lessons.find((l) => l.words.some((w) => w.text === '学校'))!;
+    expect(knownCharacters(later, 0).has('学')).toBe(true);
   });
 });
 

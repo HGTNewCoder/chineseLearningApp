@@ -1,4 +1,4 @@
-import { lessonDone, type Course } from './course';
+import { lessonDone, type Outline } from './course';
 
 /** The lesson roadmap: units as milestones on one vertical path, lessons as the stops between them. */
 export interface RoadmapStop {
@@ -23,7 +23,7 @@ export interface RoadmapUnit {
 }
 
 /** The units of one level of a course. The first lesson not done yet in that level is up next. */
-export function courseRoad(course: Course, level: string, cards: Record<string, unknown>): RoadmapUnit[] {
+export function courseRoad(course: Outline, level: string, cards: Record<string, unknown>): RoadmapUnit[] {
   const units = course.units.filter((u) => u.level === level);
   const next = units.flatMap((u) => u.lessons).find((l) => !lessonDone(cards, l));
   return units.map((unit) => ({

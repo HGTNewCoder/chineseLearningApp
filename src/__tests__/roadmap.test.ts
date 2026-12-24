@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHINESE_COURSE } from '../lib/chineseCourse';
+import { CHINESE_COURSE } from '../data/chinese/source';
 import { allStops, courseRoad, doneStops, laneX, levelToOpen } from '../lib/roadmap';
 
 const road = (level: string, done: string[] = []) => courseRoad(CHINESE_COURSE, level, Object.fromEntries(done.map((id) => [id, {}])));

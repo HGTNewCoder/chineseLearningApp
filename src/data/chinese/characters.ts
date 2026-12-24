@@ -34,7 +34,7 @@ export interface CharNote {
 type Draft = Omit<CharPart, 'strokes'> & { size: number | number[] };
 
 /** Common parts: name, meaning, stroke count. */
-const RADICALS: Record<string, [name: string, meaning: string, strokes: number]> = {
+export const RADICALS: Record<string, [name: string, meaning: string, strokes: number]> = {
   一: ['Bộ Nhất', 'một', 1],
   二: ['Bộ Nhị', 'hai', 2],
   亻: ['Bộ Nhân đứng', 'người', 2],
@@ -112,6 +112,32 @@ const RADICALS: Record<string, [name: string, meaning: string, strokes: number]>
   酉: ['Bộ Dậu', 'hũ rượu', 7],
   豕: ['Bộ Thỉ', 'con lợn', 7],
   雨: ['Bộ Vũ', 'mưa', 8],
+  十: ['Bộ Thập', 'mười, đủ cả', 2],
+  卩: ['Bộ Tiết', 'người quỳ', 2],
+  厂: ['Bộ Hán', 'vách núi, mái che', 2],
+  匚: ['Bộ Phương', 'cái hộp', 2],
+  尸: ['Bộ Thi', 'thân người; mái nhà', 3],
+  工: ['Bộ Công', 'công việc, dụng cụ', 3],
+  弓: ['Bộ Cung', 'cây cung', 3],
+  小: ['Bộ Tiểu', 'nhỏ', 3],
+  马: ['Bộ Mã', 'con ngựa', 3],
+  车: ['Bộ Xa', 'xe cộ', 4],
+  火: ['Bộ Hoả', 'lửa', 4],
+  水: ['Bộ Thuỷ', 'nước', 4],
+  犬: ['Bộ Khuyển', 'con chó', 4],
+  礻: ['Bộ Kỳ', 'thần linh, cúng tế', 4],
+  示: ['Bộ Kỳ', 'thần linh, cúng tế', 5],
+  石: ['Bộ Thạch', 'đá', 5],
+  皿: ['Bộ Mãnh', 'cái bát, cái đĩa', 5],
+  白: ['Bộ Bạch', 'màu trắng', 5],
+  米: ['Bộ Mễ', 'hạt gạo', 6],
+  羊: ['Bộ Dương', 'con dê, con cừu', 6],
+  耳: ['Bộ Nhĩ', 'cái tai', 6],
+  衣: ['Bộ Y', 'quần áo', 6],
+  竹: ['Bộ Trúc', 'tre', 6],
+  言: ['Bộ Ngôn', 'lời nói', 7],
+  身: ['Bộ Thân', 'thân thể', 7],
+  骨: ['Bộ Cốt', 'xương', 9],
 };
 
 /** A part that carries meaning. Common ones only need their glyph. */

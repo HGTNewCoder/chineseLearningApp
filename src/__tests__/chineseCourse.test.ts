@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import hsk1 from '../data/hsk1-words.json';
-import hsk2 from '../data/hsk2-words.json';
-import { CHINESE_COURSE, getChineseLesson } from '../lib/chineseCourse';
+import names from '../data/chinese/names.json';
+import outline from '../data/chinese-outline.json';
+import { CHINESE_COURSE, getChineseLesson, GRAMMAR, LEVEL_WORDS, outlineFile } from '../data/chinese/source';
 import { pinyinOf, s, tokens } from '../lib/chineseLesson';
 import { BLANK, lessonDone, nextLesson } from '../lib/course';
 import { buildCourseReview, buildLessonQuiz, orderQuestion } from '../lib/courseQuiz';
@@ -15,13 +15,25 @@ function seededRandom(seed: number) {
 
 const { lessons } = CHINESE_COURSE;
 /** Names and short forms the course uses without teaching them as words. */
-const FREE = ['您好', '大明', '小林', '王', '王月', '越南', '美国', '北京', '没', '杯'];
+const FREE = ['您好', '没', '杯', ...Object.keys(names)];
+/** The official HSK 3.0 grammar points of each level, by number. */
+const POINTS: Record<string, [first: number, last: number]> = { 'HSK 3': [149, 244] };
 
 describe('Chinese course data', () => {
-  it.each([['HSK 1', hsk1], ['HSK 2', hsk2]] as const)('teaches every %s word exactly once, in the units of that level', (level, list) => {
+  it.each(Object.entries(LEVEL_WORDS))('teaches every %s word exactly once, in the units of that level', (level, list) => {
     const taught = CHINESE_COURSE.units.filter((u) => u.level === level).flatMap((u) => u.lessons.flatMap((l) => l.words.map((w) => w.text)));
     expect(taught.filter((w, i) => taught.indexOf(w) !== i)).toEqual([]);
-    expect([...taught].sort()).toEqual(Object.keys(list).sort());
+    expect([...taught].sort()).toEqual([...list].sort());
+  });
+
+  it.each(Object.entries(POINTS))('covers every grammar point of %s', (level, [first, last]) => {
+    const all = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+    const covered = new Set(GRAMMAR[level]);
+    expect(all.filter((n) => !covered.has(n))).toEqual([]);
+  });
+
+  it('has an outline that matches the lessons (npm run course)', () => {
+    expect(outline).toEqual(outlineFile());
   });
 
   it('has unique slugs and ids that stay apart from the writing cards', () => {
@@ -37,7 +49,7 @@ describe('Chinese course data', () => {
   it('only uses words the learner has met', () => {
     const known = new Set(FREE);
     const problems: string[] = [];
-    const numeral = /^[零一二三四五六七八九十百千万两]+$/;
+    const numeral = /^[零一二三四五六七八九十百千万亿两]+$/;
     for (const lesson of lessons) {
       lesson.words.forEach((w) => known.add(w.text));
       const used = [...lesson.examples, ...lesson.dialogue].flatMap((x) => x.words!);
@@ -54,8 +66,8 @@ describe('Chinese course data', () => {
     expect(lesson.review).toBe(lesson.words.length === 0);
     for (const line of [...lesson.examples, ...lesson.dialogue]) {
       expect(line.text).not.toMatch(/ /);
-      expect(line.words!.join('')).toBe(line.text.replace(/[，。？！、：]/g, ''));
-      expect(line.roman).toMatch(/^\p{Lu}/u);
+      expect(line.words!.join('')).toBe(line.text.replace(/[，。？！、：；…“”《》—]/g, ''));
+      expect(line.roman).toMatch(/^“?\p{Lu}/u);
     }
     for (const exercise of lesson.practice) {
       if (exercise.kind === 'conjugate') throw new Error('Korean only');

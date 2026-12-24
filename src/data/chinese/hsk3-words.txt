@@ -1,0 +1,492 @@
+// Vietnamese meanings of the HSK 3 words. The format is described at parseWordNotes in src/lib/chineseSource.ts.
+把 | đặt vật bị tác động lên trước động từ; cầm
+被 | bị, được
+为 | vì, cho
+中 | giữa, trong
+用 | dùng
+如果 | nếu | Từ mở đầu điều kiện: nếu như. | nếu như + kết quả
+又 | lại; vừa… vừa…
+可 | có thể; nhưng
+该 | nên, đến lượt
+更 | càng, hơn nữa
+需要 | cần | Cần và muốn có.
+才 | mới, vừa mới
+像 | giống
+向 | về phía, hướng tới
+认为 | cho rằng | Nhận ra và coi là như vậy. | nhận ra + coi là
+起 | dậy, bắt đầu
+应该 | nên | Hai chữ đều mang nghĩa nên làm.
+带 | mang theo, dẫn theo
+种 | loại
+发现 | phát hiện | Làm cho hiện ra. | phát ra + hiện ra
+一定 | nhất định | Đã định một điều, không đổi. | một + định
+生活 | cuộc sống, sống | Sinh ra và sống. | sinh ra + sống
+一直 | luôn, thẳng một mạch | Một đường thẳng không ngắt. | một + thẳng
+发生 | xảy ra | Phát ra, sinh ra. | phát ra + sinh ra
+为了 | để, vì | Vì mục đích nào đó. | vì + trợ từ
+一样 | giống nhau | Cùng một kiểu. | một + kiểu
+只是 | chỉ là | Chỉ là như vậy thôi. | chỉ + là
+世界 | thế giới | Cõi đời và ranh giới của nó. | đời + ranh giới
+而且 | hơn nữa | Từ nối để nói thêm một ý. | mà + hơn nữa
+重要 | quan trọng | Có sức nặng, cần thiết. | nặng + cần thiết
+必须 | phải | Nhất định cần phải làm.
+地方 | nơi, chỗ | Vùng đất ở một phía. | đất + phía
+最后 | cuối cùng | Đứng sau tất cả. | nhất + sau
+老 | già, cũ
+其他 | khác, còn lại | Những cái khác ngoài cái này. | ấy + khác
+行 | được; đi
+比赛 | thi đấu, trận đấu | So tài với nhau. | so + thi đấu
+然后 | sau đó | Như vậy rồi đến việc sau. | như vậy + sau
+担心 | lo lắng | Trong lòng như đang gánh nặng. | gánh + lòng
+放 | đặt, để; thả
+先 | trước tiên
+或 | hoặc
+得到 | được, nhận được | Có được trong tay. | được + tới
+张 | tờ, tấm, chiếc (vật phẳng)
+关系 | quan hệ | Những gì nối với nhau. | liên quan + buộc nối
+总 | luôn, lúc nào cũng
+了解 | hiểu rõ | Hiểu tới cùng, gỡ hết điều chưa rõ. | rõ + gỡ ra
+参加 | tham gia | Góp mình thêm vào. | tham gia + thêm vào
+国家 | đất nước | Nước là ngôi nhà chung. | nước + nhà
+安全 | an toàn | Yên ổn và nguyên vẹn. | yên ổn + nguyên vẹn
+决定 | quyết định | Chốt lại, không đổi nữa. | quyết + định
+选择 | lựa chọn | Hai chữ đều có nghĩa là chọn.
+只有 | chỉ có | Chỉ có như vậy. | chỉ + có
+或者 | hoặc là | Dùng để nối hai lựa chọn. | hoặc + trợ từ
+女人 | đàn bà, phụ nữ | Người là nữ. | nữ + người
+机会 | cơ hội | Đúng lúc, đúng dịp. | thời cơ + dịp
+受 | nhận, chịu
+别人 | người khác | Người khác, không phải mình. | khác + người
+发 | gửi, phát
+可是 | nhưng | Từ nối cho ý ngược lại. | nhưng + là
+其实 | thật ra | Sự thật của nó. | nó + sự thật
+以后 | sau này, sau khi | Từ lúc đó về sau. | từ đó + sau
+要求 | yêu cầu | Muốn và đòi hỏi. | muốn + xin
+男人 | đàn ông | Người là nam. | nam + người
+信 | thư; tin
+当然 | đương nhiên | Phải là như thế. | nên + như vậy
+接 | đón, nghe (điện thoại)
+相信 | tin tưởng | Tin vào nhau. | lẫn nhau + tin
+刚 | vừa mới
+只要 | chỉ cần | Chỉ cần một điều. | chỉ + cần
+不同 | khác nhau | Không giống. | không + giống
+解决 | giải quyết | Tháo gỡ rồi quyết xong. | tháo gỡ + quyết
+干 | khô
+关于 | về (chủ đề nào đó) | Liên quan đến điều gì. | liên quan + ở
+完成 | hoàn thành | Làm xong trọn vẹn. | xong + thành
+结束 | kết thúc | Buộc nút, bó lại: xong việc. | thắt nút + bó lại
+帮助 | giúp đỡ | Hai chữ đều có nghĩa là giúp.
+变 | thay đổi, trở nên
+加 | thêm, cộng
+努力 | cố gắng | Gắng hết sức. | gắng + sức
+有关 | có liên quan | Có sự liên quan. | có + liên quan
+以前 | trước đây, trước khi | Từ lúc đó về trước. | từ đó + trước
+办法 | cách làm | Cách để lo xong việc. | làm + cách
+特别 | đặc biệt, rất | Khác hẳn những cái còn lại. | đặc biệt + khác
+别的 | cái khác | Cái không phải cái này. | khác + trợ từ
+难 | khó
+注意 | chú ý | Dồn ý vào một chỗ. | dồn vào + ý
+讲 | nói, giảng
+离开 | rời đi | Rời ra xa. | rời + ra
+以为 | tưởng là | Coi là như vậy, nhưng thường không đúng. | lấy + làm
+越 | càng
+方法 | phương pháp | Hướng đi và cách làm. | phương hướng + cách
+声 | tiếng, lần (kêu)
+选 | chọn
+城市 | thành phố | Có tường thành và có chợ. | thành + chợ
+句 | câu
+影响 | ảnh hưởng | Như cái bóng và tiếng vang đi theo vật. | cái bóng + tiếng vang
+游戏 | trò chơi | Dạo chơi và diễn trò. | chơi + trò
+马 | con ngựa
+比较 | khá, tương đối; so sánh | Đem ra so với nhau. | so + so sánh
+最近 | gần đây | Thời gian gần nhất. | nhất + gần
+换 | đổi, thay
+终于 | cuối cùng thì | Đến lúc kết thúc chờ đợi. | kết thúc + ở
+子 | con; hậu tố
+脸 | mặt
+除了 | ngoài… ra | Trừ cái đó ra. | trừ + trợ từ
+总是 | luôn luôn | Lúc nào cũng là như vậy. | luôn + là
+双 | đôi
+来自 | đến từ | Đến, bắt đầu từ nơi nào đó. | đến + từ
+突然 | đột nhiên | Xảy ra một cách bất ngờ. | bất ngờ + một cách
+段 | đoạn, quãng
+检查 | kiểm tra | Hai chữ đều có nghĩa là xem xét.
+米 | mét; gạo
+容易 | dễ | Cả từ có nghĩa là dễ dàng. | -
+开心 | vui vẻ | Lòng mở ra. | mở + lòng
+卡 | thẻ
+明白 | hiểu, rõ | Sáng và trắng, nhìn thấy rõ. | sáng + trắng
+办 | làm, lo liệu
+根据 | căn cứ vào | Gốc rễ để dựa vào. | gốc + dựa vào
+辆 | chiếc (xe)
+刚刚 | vừa mới | Lặp lại 刚 để nhấn: vừa mới đây thôi.
+简单 | đơn giản | Gọn và chỉ có một. | gọn + đơn
+服务 | phục vụ | Làm việc cho người khác. | phục vụ + việc
+挺 | khá là
+好像 | hình như, giống như | Trông rất giống. | rất + giống
+愿意 | sẵn lòng | Ý muốn trong lòng. | mong muốn + ý
+音乐 | âm nhạc | Âm thanh đem lại niềm vui. | âm thanh + nhạc
+坚持 | kiên trì | Giữ chắc, không buông. | vững + giữ
+感到 | cảm thấy | Cảm nhận được. | cảm thấy + tới
+清楚 | rõ ràng | Hai chữ đều có nghĩa là rõ.
+照片 | tấm ảnh | Tấm mỏng có hình đã chụp. | chụp + tấm
+银行 | ngân hàng | Cửa hàng giữ bạc, giữ tiền. | bạc + cửa hàng
+故事 | câu chuyện | Việc đã xảy ra từ xưa. | cũ + việc
+看来 | xem ra | Nhìn vào thì thấy như vậy. | nhìn + tới
+酒 | rượu
+欢迎 | hoan nghênh | Vui vẻ ra đón. | vui + đón
+一般 | bình thường, thường thì | Cùng một kiểu như mọi cái khác. | một + kiểu
+可爱 | đáng yêu | Có thể làm người ta yêu. | đáng + yêu
+新闻 | tin tức | Điều mới nghe được. | mới + nghe
+怎样 | như thế nào | Theo kiểu nào. | thế nào + kiểu
+收 | nhận, thu
+声音 | âm thanh, giọng | Hai chữ đều chỉ tiếng nghe được.
+马上 | ngay lập tức | Đã ngồi trên lưng ngựa, đi ngay. | ngựa + trên
+变成 | biến thành | Đổi rồi thành cái khác. | thay đổi + thành
+受到 | nhận được, chịu | Nhận tới mình. | nhận + tới
+发展 | phát triển | Mở ra, lớn lên. | phát ra + mở rộng
+经过 | đi qua, trải qua | Đi ngang qua. | trải qua + qua
+只能 | chỉ có thể | Không còn cách khác. | chỉ + có thể
+历史 | lịch sử | Những việc đã trải qua được ghi lại. | trải qua + ghi chép
+哭 | khóc
+汽车 | ô tô | Xe chạy bằng hơi. | hơi + xe
+怕 | sợ
+会议 | cuộc họp | Gặp nhau để bàn việc. | họp + bàn bạc
+试 | thử
+面前 | trước mặt | Phía trước khuôn mặt. | mặt + trước
+节目 | tiết mục, chương trình | Từng phần trong buổi diễn. | đoạn + mục
+健康 | khoẻ mạnh, sức khoẻ | Hai chữ đều có nghĩa là khoẻ.
+西 | phía tây
+差 | kém, thiếu
+结婚 | kết hôn | Kết lại bằng đám cưới. | kết + cưới
+身边 | bên cạnh | Ở sát bên người. | thân + bên
+短 | ngắn
+同意 | đồng ý | Cùng một ý. | cùng + ý
+几乎 | gần như | Gần đủ, chỉ thiếu một chút. | -
+查 | tra, kiểm tra
+不用 | không cần | Không cần dùng tới. | không + cần
+附近 | gần đây, vùng lân cận | Nơi nằm sát bên. | sát bên + gần
+认真 | nghiêm túc, chăm chú | Coi việc là thật. | coi là + thật
+脚 | bàn chân
+电 | điện
+房子 | ngôi nhà | 子 là hậu tố của danh từ. | nhà + hậu tố
+山 | núi
+主要 | chủ yếu | Phần chính và cần nhất. | chính + cần thiết
+市 | thành phố; chợ
+比如 | ví dụ như | Lấy cái giống thế ra so. | so + như
+后来 | sau này, về sau | Thời gian đến sau đó. | sau + đến
+常 | thường
+嘴 | miệng
+遇到 | gặp phải | Đi và gặp được. | gặp + tới
+海 | biển
+跳 | nhảy
+回答 | trả lời | Đáp lại câu hỏi. | trở lại + trả lời
+年轻 | trẻ | Tuổi còn nhẹ. | tuổi + nhẹ
+久 | lâu
+记 | nhớ, ghi
+关注 | quan tâm, theo dõi | Để tâm và chú ý tới. | liên quan + chú ý
+表演 | biểu diễn | Thể hiện ra cho người khác xem. | thể hiện + diễn
+关 | đóng, tắt
+牛 | con bò
+刚才 | vừa nãy | Vừa mới đây thôi. | vừa + mới
+风 | gió
+办公室 | văn phòng | Căn phòng để làm việc công. | làm + việc công + phòng
+照 | chụp; chiếu
+环境 | môi trường | Vùng bao quanh ta. | vòng quanh + vùng
+收到 | nhận được | Thu về tới tay. | nhận + tới
+方向 | phương hướng | Phía đang hướng tới. | phía + hướng
+关心 | quan tâm | Để lòng tới người khác. | liên quan + lòng
+节 | tiết (học); ngày lễ
+层 | tầng
+病人 | bệnh nhân | Người bị bệnh. | bệnh + người
+心里 | trong lòng | Ở bên trong lòng. | lòng + trong
+腿 | chân
+街 | đường phố
+一边 | một bên; vừa… vừa… | Một phía. | một + bên
+鞋 | giày
+习惯 | thói quen, quen | Tập mãi thành quen. | luyện tập + quen
+变化 | sự thay đổi | Hai chữ đều có nghĩa là đổi khác.
+周末 | cuối tuần | Phần cuối của tuần. | tuần + cuối
+听说 | nghe nói | Nghe người khác nói lại. | nghe + nói
+直到 | mãi đến | Đi thẳng cho tới lúc đó. | thẳng + tới
+毛 | lông; hào (tiền)
+忘记 | quên | Quên điều cần nhớ. | quên + nhớ
+船 | thuyền, tàu
+养 | nuôi
+鸡 | con gà
+遍 | lần, lượt
+打算 | dự định | Tính toán trước. | làm + tính
+室 | phòng
+极 | cực kỳ
+咱们 | chúng ta | Mình và người nghe. | chúng ta + các
+小心 | cẩn thận | Để ý cả chỗ nhỏ. | nhỏ + lòng
+怎么办 | làm sao bây giờ | Làm thế nào đây. | thế nào + trợ từ + làm
+动物 | động vật | Vật biết cử động. | cử động + vật
+不行 | không được | Không ổn. | không + được
+饿 | đói
+树 | cây
+水平 | trình độ | Mặt nước phẳng dùng để đo cao thấp. | nước + phẳng
+借 | mượn, cho mượn
+东 | phía đông
+头发 | tóc | Thứ mọc trên đầu. | đầu + tóc
+封 | bức, lá (thư)
+害怕 | sợ hãi | Sợ điều có hại. | hại + sợ
+季 | mùa
+大概 | khoảng, có lẽ | Nói áng chừng. | lớn + đại khái
+蓝 | màu xanh lam
+纸 | giấy
+照顾 | chăm sóc | Để mắt trông nom. | soi tới + trông nom
+文化 | văn hoá | Chữ nghĩa làm con người đổi khác. | văn + biến đổi
+急 | vội, gấp
+丢 | làm mất
+奇怪 | kỳ lạ | Hai chữ đều có nghĩa là lạ.
+礼物 | quà | Đồ vật tặng theo lễ. | lễ + vật
+最好 | tốt nhất | Hơn mọi cái khác. | nhất + tốt
+南 | phía nam
+出发 | xuất phát | Ra khỏi nơi đang ở. | ra + khởi hành
+提高 | nâng cao | Nhấc lên cao hơn. | nâng + cao
+满意 | hài lòng | Đầy đủ như ý. | đầy + ý
+旧 | cũ
+司机 | tài xế | Người điều khiển máy móc, xe cộ. | điều khiển + máy
+北 | phía bắc
+好多 | rất nhiều | Nhiều lắm. | rất + nhiều
+经理 | giám đốc, quản lý | Người trông coi và sắp xếp việc. | trông coi + sắp xếp
+兴趣 | hứng thú, sở thích | Thấy thích, thấy vui. | hào hứng + thú vị
+员 | người, nhân viên
+见面 | gặp mặt | Nhìn thấy mặt nhau. | thấy + mặt
+成绩 | thành tích, điểm | Kết quả làm được. | thành + kết quả
+中间 | ở giữa | Khoảng ở giữa. | giữa + khoảng
+女生 | nữ sinh, bạn nữ | Học sinh nữ. | nữ + học sinh
+聪明 | thông minh | Tai thính, mắt sáng. | tai thính + sáng
+地点 | địa điểm | Một điểm trên mặt đất. | đất + điểm
+语言 | ngôn ngữ | Hai chữ đều chỉ lời nói.
+网站 | trang web | Trạm dừng trên mạng. | mạng + trạm
+灯 | đèn
+太阳 | mặt trời | Nguồn sáng lớn nhất. | rất lớn + mặt trời
+方便 | tiện lợi | Cả từ có nghĩa là tiện. | -
+爬 | leo, trèo
+差不多 | gần như, xấp xỉ | Chênh nhau không nhiều. | chênh lệch + không + nhiều
+冰 | băng, đá
+糖 | đường, kẹo
+以下 | dưới, trở xuống | Từ mức đó xuống. | từ đó + dưới
+合适 | phù hợp | Hai chữ đều có nghĩa là vừa hợp.
+号码 | số (điện thoại, nhà) | Con số để gọi tên. | số hiệu + mã
+出生 | ra đời | Sinh ra đời. | ra + sinh
+生气 | tức giận | Khí nóng sinh ra trong người. | sinh ra + khí
+以上 | trên, trở lên | Từ mức đó lên. | từ đó + trên
+名单 | danh sách | Tờ giấy ghi tên. | tên + tờ giấy
+公园 | công viên | Khu vườn của mọi người. | công cộng + vườn
+热情 | nhiệt tình | Tình cảm nóng ấm. | nóng + tình cảm
+到处 | khắp nơi | Đến chỗ nào cũng có. | đến + chỗ
+的话 | nếu… (đặt cuối vế) | Đặt sau điều kiện: nếu nói như vậy. | trợ từ + lời nói
+骑 | cưỡi, đi (xe đạp)
+报纸 | tờ báo | Giấy in tin tức. | báo + giấy
+河 | sông
+搬 | chuyển, khuân
+练 | luyện
+聊 | trò chuyện
+同事 | đồng nghiệp | Người cùng làm một việc. | cùng + việc
+体育 | thể thao, thể dục | Nuôi dưỡng thân thể. | thân thể + nuôi dạy
+大人 | người lớn | Người đã lớn. | lớn + người
+角 | góc; hào (tiền)
+老人 | người già | Người nhiều tuổi. | già + người
+胖 | béo
+页 | trang
+不见 | không thấy; mất | Không còn nhìn thấy. | không + thấy
+干净 | sạch sẽ | Khô ráo và sạch. | khô + sạch
+放心 | yên tâm | Đặt lòng xuống, không lo. | đặt xuống + lòng
+草 | cỏ
+甜 | ngọt
+安静 | yên tĩnh | Yên ổn và lặng.
+牙 | răng
+羊 | con dê, con cừu
+作业 | bài tập | Việc phải làm. | làm + việc
+瘦 | gầy
+啤酒 | bia | Thứ rượu có tên phiên âm từ "beer". | bia + rượu
+蛋糕 | bánh ngọt | Bánh làm từ trứng. | trứng + bánh
+新鲜 | tươi | Mới và tươi.
+难过 | buồn | Khó mà trải qua. | khó + qua
+不久 | không lâu | Chưa được lâu. | không + lâu
+客人 | khách | Người đến chơi. | khách + người
+常常 | thường xuyên | Lặp lại 常 để nhấn: hết lần này tới lần khác.
+平时 | bình thường, ngày thường | Lúc không có gì đặc biệt. | bình thường + lúc
+男生 | nam sinh, bạn nam | Học sinh nam. | nam + học sinh
+碗 | cái bát
+懂得 | hiểu, biết | Hiểu được. | hiểu + được
+好久 | rất lâu | Lâu lắm. | rất + lâu
+夏天 | mùa hè | Những ngày hè. | hè + ngày
+以外 | ngoài ra | Phần nằm ngoài. | từ đó + ngoài
+数学 | toán học | Môn học về các con số. | số + môn học
+刷 | chải, quét, quẹt
+练习 | luyện tập, bài tập | Làm đi làm lại. | luyện + tập
+新年 | năm mới | Năm vừa sang. | mới + năm
+运动员 | vận động viên | Người chơi thể thao. | chuyển động + cử động + người
+姐妹 | chị em gái | Chị và em gái. | chị + em gái
+南方 | miền nam | Vùng ở phía nam. | nam + phía
+尝 | nếm
+对话 | đối thoại | Hai người nói qua nói lại. | đối nhau + lời nói
+冬天 | mùa đông | Những ngày đông. | đông + ngày
+邻居 | hàng xóm | Người ở ngay bên cạnh. | láng giềng + ở
+分开 | tách ra | Chia ra làm hai. | chia + ra
+校长 | hiệu trưởng | Người đứng đầu trường. | trường + người đứng đầu
+自行车 | xe đạp | Xe tự mình đạp đi. | tự + đi + xe
+相机 | máy ảnh | Máy để chụp hình. | hình ảnh + máy
+花园 | vườn hoa | Khu vườn trồng hoa.
+遇见 | gặp | Gặp và nhìn thấy nhau. | gặp + thấy
+夫妻 | vợ chồng | Chồng và vợ. | chồng + vợ
+耳朵 | cái tai | Vành tai như cánh hoa. | tai + vành
+饮料 | đồ uống | Thứ dùng để uống. | uống + nguyên liệu
+节日 | ngày lễ | Ngày có lễ. | lễ + ngày
+叔叔 | chú | Lặp lại chữ 叔 để gọi thân mật.
+洗澡 | tắm | Rửa sạch cả người. | rửa + tắm
+地图 | bản đồ | Bức vẽ mặt đất. | đất + bức vẽ
+晚会 | dạ hội, buổi liên hoan tối | Buổi gặp mặt vào tối. | tối + buổi họp
+感冒 | bị cảm | Nhiễm lạnh rồi bốc sốt. | cảm nhiễm + bốc lên
+大小 | kích cỡ | Lớn hay nhỏ. | lớn + nhỏ
+迟到 | đến muộn | Muộn rồi mới tới. | muộn + đến
+得分 | ghi điểm | Được thêm điểm. | được + điểm
+刻 | khắc (15 phút)
+锻炼 | rèn luyện | Rèn người như rèn kim loại. | rèn + luyện
+拍照 | chụp ảnh | Bấm máy để chụp. | bấm + chụp
+沙发 | ghế sofa | Hai chữ ghi âm từ "sofa". | -
+图书馆 | thư viện | Toà nhà chứa sách. | tranh + sách + toà nhà
+名人 | người nổi tiếng | Người có tiếng. | danh tiếng + người
+电梯 | thang máy | Cái thang chạy bằng điện. | điện + thang
+刮 | thổi (gió); cạo
+笔记本 | sổ tay; máy tính xách tay | Quyển sổ để ghi chép. | bút + ghi + quyển
+矮 | thấp, lùn
+信用卡 | thẻ tín dụng | Tấm thẻ dựa vào sự tin cậy. | tin + dùng + thẻ
+邮件 | thư, email | Món đồ được gửi đi. | gửi thư + món
+不但 | không những | Không chỉ có vậy. | không + chỉ
+冰箱 | tủ lạnh | Cái hòm chứa đá lạnh. | băng + hòm
+黄色 | màu vàng | Màu vàng. | vàng + màu
+喜爱 | yêu thích | Thích và yêu. | thích + yêu
+屋子 | căn phòng, ngôi nhà | 子 là hậu tố của danh từ. | nhà + hậu tố
+校园 | khuôn viên trường | Khu đất của trường. | trường + khu vườn
+阿姨 | cô, dì | Tiếng gọi thân mật người ngang tuổi mẹ. | tiếng gọi + dì
+爱人 | vợ hoặc chồng | Người mình yêu. | yêu + người
+西方 | phương Tây | Vùng ở phía tây. | tây + phía
+开会 | họp | Mở cuộc họp. | mở + cuộc họp
+春天 | mùa xuân | Những ngày xuân. | xuân + ngày
+球场 | sân bóng | Bãi đất để chơi bóng. | bóng + bãi
+着急 | sốt ruột | Rơi vào tình trạng vội. | mắc phải + vội
+住院 | nằm viện | Ở lại trong bệnh viện. | ở + viện
+假期 | kỳ nghỉ | Khoảng thời gian nghỉ. | nghỉ + khoảng thời gian
+游客 | du khách | Khách đi chơi. | đi chơi + khách
+扫 | quét
+脏 | bẩn
+季节 | mùa | Từng đoạn trong năm. | mùa + đoạn
+饱 | no
+空调 | điều hoà | Máy điều chỉnh không khí. | không khí + điều chỉnh
+一共 | tổng cộng | Gộp chung làm một. | một + chung
+月亮 | mặt trăng | Trăng sáng trên trời. | trăng + sáng
+公斤 | ki-lô-gam | Đơn vị cân dùng chung quốc tế. | chung + cân
+有用 | có ích | Có chỗ để dùng. | có + dùng
+园 | vườn
+北方 | miền bắc | Vùng ở phía bắc. | bắc + phía
+行李 | hành lý | Đồ mang theo khi đi xa. | -
+衬衫 | áo sơ mi | Áo mặc lót bên trong áo khoác. | lót + áo
+宾馆 | khách sạn | Toà nhà cho khách ở. | khách + toà nhà
+马路 | đường cái | Con đường cho ngựa, cho xe chạy. | ngựa + đường
+东方 | phương Đông | Vùng ở phía đông. | đông + phía
+常见 | thường gặp | Hay nhìn thấy. | thường + thấy
+楼梯 | cầu thang | Cái thang trong toà nhà. | toà nhà + thang
+身高 | chiều cao | Thân người cao bao nhiêu. | thân + cao
+起飞 | cất cánh | Bắt đầu bay lên. | lên + bay
+网球 | quần vợt | Bóng đánh qua lưới. | lưới + bóng
+裙子 | váy | 子 là hậu tố của danh từ. | váy + hậu tố
+香蕉 | chuối | Quả thơm của cây chuối. | thơm + cây chuối
+大衣 | áo khoác dài | Chiếc áo to mặc ngoài. | to + áo
+发烧 | bị sốt | Người phát nóng như lửa đốt. | phát ra + đốt
+箱子 | cái hòm, va li | 子 là hậu tố của danh từ. | hòm + hậu tố
+学期 | học kỳ | Khoảng thời gian học. | học + khoảng thời gian
+路边 | ven đường | Bên cạnh con đường. | đường + bên
+难题 | bài toán khó | Câu hỏi khó. | khó + câu hỏi
+伞 | cái ô
+放假 | nghỉ lễ | Được thả ra để nghỉ. | thả + nghỉ
+路口 | ngã tư, đầu đường | Chỗ mở của con đường. | đường + cửa
+有名 | nổi tiếng | Có tên tuổi. | có + danh tiếng
+打扫 | dọn dẹp | Quét dọn cho sạch. | làm + quét
+东北 | đông bắc | Phía giữa đông và bắc. | đông + bắc
+瓶子 | cái chai, cái lọ | 子 là hậu tố của danh từ. | bình + hậu tố
+复习 | ôn tập | Học lại lần nữa. | lặp lại + học
+小区 | khu dân cư | Một khu nhà nhỏ. | nhỏ + khu
+秋天 | mùa thu | Những ngày thu. | thu + ngày
+护照 | hộ chiếu | Giấy tờ che chở người đi xa. | che chở + giấy phép
+耳机 | tai nghe | Cái máy đeo ở tai. | tai + máy
+初中 | trường cấp hai | Bậc đầu của trung học. | ban đầu + trung học
+放学 | tan học | Lớp học thả học sinh về. | thả + học
+画家 | hoạ sĩ | Người chuyên vẽ. | vẽ + chuyên gia
+西南 | tây nam | Phía giữa tây và nam. | tây + nam
+西北 | tây bắc | Phía giữa tây và bắc. | tây + bắc
+卫生间 | nhà vệ sinh | Gian phòng để giữ vệ sinh. | bảo vệ + sự sống + gian
+出院 | xuất viện | Ra khỏi bệnh viện. | ra + viện
+半天 | nửa ngày; rất lâu | Một nửa của ngày. | nửa + ngày
+体育馆 | nhà thi đấu | Toà nhà để tập thể thao. | thân thể + nuôi dạy + toà nhà
+上衣 | áo | Quần áo mặc ở phần trên. | trên + áo
+菜单 | thực đơn | Tờ giấy ghi các món. | món ăn + tờ giấy
+年级 | khối lớp | Bậc học theo năm. | năm + bậc
+搬家 | chuyển nhà | Dời nhà đi chỗ khác. | chuyển + nhà
+笔记 | ghi chép | Dùng bút ghi lại. | bút + ghi
+外地 | nơi khác, tỉnh khác | Vùng đất bên ngoài. | ngoài + vùng đất
+休假 | nghỉ phép | Nghỉ ngơi trong kỳ nghỉ. | nghỉ + kỳ nghỉ
+前天 | hôm kia | Ngày trước hôm qua. | trước + ngày
+斤 | cân (nửa ký)
+过节 | ăn tết, đón lễ | Trải qua ngày lễ. | qua + lễ
+邮箱 | hòm thư, email | Cái hòm nhận thư. | gửi thư + hòm
+晚点 | trễ giờ | Muộn hơn giờ đã định. | muộn + giờ
+照相 | chụp hình | Chụp lại hình ảnh. | chụp + hình ảnh
+动物园 | sở thú | Khu vườn nuôi động vật. | cử động + vật + vườn
+盘子 | cái đĩa | 子 là hậu tố của danh từ. | đĩa + hậu tố
+草地 | bãi cỏ | Mặt đất có cỏ. | cỏ + đất
+西瓜 | dưa hấu | Giống dưa đến từ phía tây. | tây + dưa
+铅笔 | bút chì | Cây bút có ruột chì. | chì + bút
+认得 | nhận ra, biết | Nhận ra được. | nhận ra + được
+关机 | tắt máy | Tắt cái máy đi. | tắt + máy
+短裤 | quần đùi | Chiếc quần ngắn. | ngắn + quần
+后天 | ngày kia | Ngày sau ngày mai. | sau + ngày
+渴 | khát
+常用 | thường dùng | Hay được dùng tới. | thường + dùng
+请客 | mời khách, đãi | Mời người khác làm khách. | mời + khách
+请假 | xin nghỉ | Xin được nghỉ. | xin + nghỉ
+洗衣机 | máy giặt | Cái máy giặt quần áo. | giặt + quần áo + máy
+句子 | câu | 子 là hậu tố của danh từ. | câu + hậu tố
+班级 | lớp học | Lớp và khối. | lớp + bậc
+筷子 | đôi đũa | 子 là hậu tố của danh từ. | đũa + hậu tố
+东南 | đông nam | Phía giữa đông và nam. | đông + nam
+难看 | xấu, khó coi | Khó mà nhìn. | khó + nhìn
+外语 | ngoại ngữ | Tiếng nói của nước ngoài. | ngoài + tiếng nói
+一块儿 | cùng nhau | Ở cùng một chỗ. | một + khối + đuôi từ
+感兴趣 | thấy hứng thú | Cảm thấy thích. | cảm thấy + hào hứng + thú vị
+运动会 | đại hội thể thao | Buổi gặp mặt để thi thể thao. | chuyển động + cử động + cuộc họp
+开花 | nở hoa | Hoa mở cánh ra. | mở + hoa
+四季 | bốn mùa | Bốn mùa trong năm. | bốn + mùa
+开机 | mở máy | Bật cái máy lên. | bật + máy
+牙刷 | bàn chải đánh răng | Đồ để chải răng. | răng + chải
+课本 | sách giáo khoa | Quyển sách của môn học. | môn học + quyển
+矿泉水 | nước khoáng | Nước suối có chất khoáng. | khoáng + suối + nước
+做客 | làm khách, đến chơi | Đến nhà người khác làm khách. | làm + khách
+字典 | tự điển | Sách mẫu về các chữ. | chữ + sách mẫu
+工作日 | ngày làm việc | Ngày phải đi làm. | công việc + làm + ngày
+黑板 | bảng đen | Tấm ván màu đen. | đen + tấm ván
+留学 | du học | Ở lại nước ngoài để học. | ở lại + học
+勺子 | cái thìa | 子 là hậu tố của danh từ. | thìa + hậu tố
+外卖 | đồ ăn giao tận nơi | Món bán mang ra ngoài. | ngoài + bán
+方便面 | mì ăn liền | Món mì nấu rất tiện. | - 
+羽毛球 | cầu lông | Quả bóng gắn lông chim. | lông chim + lông + bóng
+难听 | khó nghe | Khó mà nghe. | khó + nghe
+前年 | năm kia | Năm trước năm ngoái. | trước + năm
+词典 | từ điển | Sách mẫu về các từ. | từ + sách mẫu
+凉快 | mát mẻ | Mát và dễ chịu. | mát + dễ chịu
+大熊猫 | gấu trúc lớn | Con gấu to có mặt như mèo. | to + gấu + mèo
+雨衣 | áo mưa | Áo mặc khi trời mưa. | mưa + áo
+留学生 | du học sinh | Học sinh ở lại nước ngoài để học. | ở lại + học + học sinh
+高铁 | tàu cao tốc | Đường sắt tốc độ cao. | cao + sắt
+课文 | bài khoá | Bài văn trong giờ học. | môn học + bài văn
+后年 | năm sau nữa | Năm sau năm tới. | sau + năm
+聊天儿 | tán gẫu | Trò chuyện thoải mái. | trò chuyện + trời + đuôi từ
+银行卡 | thẻ ngân hàng | Tấm thẻ của ngân hàng. | bạc + cửa hàng + thẻ
+冰激凌 | kem | Chữ đầu là đá lạnh, hai chữ sau ghi âm từ "cream". | -
+电子书 | sách điện tử | Sách đọc bằng máy điện tử. | điện + hạt nhỏ + sách
+红绿灯 | đèn giao thông | Đèn có màu đỏ và xanh. | đỏ + xanh + đèn
+检票 | soát vé | Kiểm tra vé. | kiểm tra + vé
