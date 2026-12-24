@@ -6,9 +6,10 @@ Cập nhật: 2026-12-24. File này giữ lại context của các phiên làm v
 
 Người dùng đã duyệt: viết liền từ HSK 3 đến HSK 7–9, xong cấp nào thì kiểm tra, commit và push cấp đó lên remote `hgt`.
 
+- **Đã xong HSK 4:** 9 unit, 73 bài, 990 từ (bổ sung 18 từ còn thiếu so với đề cương), 441 chữ.
 - **Đã xong HSK 3:** 6 unit, 48 bài, 491 từ, 284 chữ. Chi tiết ở `docs/research/chinese-curriculum.md`.
 - **Dữ liệu tải theo unit:** app chỉ mang theo mục lục, mỗi unit là một file trong `public/course/` do `npm run course` tạo ra.
-- **Tiếp theo:** HSK 4, 5, 6, 7–9. Đề cương chính thức có thêm từ mà app còn thiếu (khoảng 18, 32, 93 và 686 từ), nên bổ sung vào `MISSING` khi viết từng cấp.
+- **Tiếp theo:** HSK 5, 6, 7–9. Đề cương chính thức có thêm từ mà app còn thiếu (khoảng 32, 93 và 686 từ), nên bổ sung vào `MISSING` khi viết từng cấp.
 - **Chưa có người bản ngữ soát** nội dung.
 
 ## 0.0d Phiên 7 (2026-12-24): roadmap dọc và khoá HSK 2

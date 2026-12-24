@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { allStops, doneStops, laneX, levelToOpen, type RoadmapStop, type RoadmapUnit } from '../lib/roadmap';
 import { GreatWall } from './GreatWall';
@@ -109,8 +109,16 @@ interface LevelsProps {
 export function RoadmapLevels({ levels, label, lang, later, scenery }: LevelsProps) {
   const [params, setParams] = useSearchParams();
   const nextRef = useRef<HTMLAnchorElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const level = levels.find((l) => l.key === params.get('level')) ?? levelToOpen(levels);
   const started = doneStops(level.units) > 0 && doneStops(level.units) < allStops(level.units);
+
+  // On a phone the row of levels scrolls sideways: bring the open one into view without moving the page.
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (row && tab) row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.offsetWidth) / 2;
+  }, [level.key]);
 
   const jump = () => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,7 +128,7 @@ export function RoadmapLevels({ levels, label, lang, later, scenery }: LevelsPro
 
   return (
     <>
-      <div className="level-tabs" role="tablist" aria-label={label}>
+      <div ref={tabsRef} className="level-tabs" role="tablist" aria-label={label}>
         {levels.map((l) => (
           <button
             key={l.key}

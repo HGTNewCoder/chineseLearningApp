@@ -1,0 +1,1630 @@
+// The HSK 4 course. The format is described at parseLessons in src/lib/chineseSource.ts:
+// @ unit, # lesson, ~ pattern, ^ official grammar points, > explanation, + table row, * new words,
+// = example, who: dialogue line, ? fill in the blank, % translate, ! question. The right option comes first.
+
+@ campus-life | Campus life | Study well, take exams and finish university
+
+# not-only-but | Not just students | Add a second, stronger point.
+~ 不仅 / 不光 A，还 / 而且 B
+^ 265 317
+> 不仅 and 不光 mean "not only". The second half needs 还, 也 or 而且. 不光 is more casual.
+> When both halves share one subject, it comes first: 他不仅会英语，还会汉语.
++ Not only … also | 不仅聪明，还很努力
++ Casual | 不光便宜，而且好用
++ Two subjects | 不仅我去，他也去
+* 不仅 不光 入学 本科 研究生 硕士 博士 专业 学院 教授 教师 课程 师生 考生
+= 他不仅是教授，还是我们学院的名人。 | He is not only a professor but also a well-known figure in our college.
+= 我姐姐不光读了本科，而且读了硕士。 | My older sister didn’t just do a bachelor’s, she did a master’s too.
+= 这个专业的课程不仅多，还很难。 | The courses in this major are not only many but also hard.
+大明: 你姐姐还在上大学吗？ | Is your sister still at university?
+王月: 她本科已经读完了，现在是研究生。 | She’s finished her bachelor’s. Now she’s a postgraduate.
+大明: 她学什么专业？ | What’s her major?
+王月: 历史。她不仅想读硕士，还想读博士。 | History. She wants to do not only a master’s but also a PhD.
+大明: 真聪明！我入学以后也要努力。 | How clever! I’ll work hard too once I start.
+? 她 ___ 会唱歌，还会跳舞。 | She can not only sing but also dance. | 不仅 / 虽然 / 因为 / 如果
+? 这里的水果不光便宜， ___ 很新鲜。 | The fruit here is not only cheap but also fresh. | 而且 / 但是 / 所以 / 或者
+! Which degree comes last? | 博士 / 硕士 / 本科 / 入学
+% Not only the students but also the teachers came. | 不仅学生来了，老师也来了。 / 学生来了，老师没来。 / 学生和老师都没来。 / 因为学生来了，老师也来了。
+
+# study-habits | Good habits | Say that something is two things at once.
+~ 既 A，又 / 也 B
+^ 311
+> 既…又… ties two qualities or actions of one subject together: 既好吃又便宜. It is a little more formal than 又…又….
+> 养成 goes with 习惯: 养成好习惯 is "to form a good habit".
++ Two qualities | 既简单又有用
++ Two actions | 既要听，也要说
++ Form a habit | 养成习惯
+* 既 预习 自习 自学 课堂 功课 语法 词语 口语 听力 作文 阅读 流利 养成 普通话
+= 这本语法书既简单又有用。 | This grammar book is both simple and useful.
+= 学习语言，既要练听力，也要练口语。 | To learn a language you must practise both listening and speaking.
+= 他自学中文，普通话说得很流利。 | He taught himself Chinese and speaks fluent Mandarin.
+小林: 你的普通话怎么这么流利？ | How come your Mandarin is so fluent?
+大明: 我每天早上练口语，晚上做阅读。 | I practise speaking every morning and read every evening.
+小林: 上课以前你预习吗？ | Do you prepare before class?
+大明: 当然，要养成预习的习惯。这样既容易听懂，又容易记住。 | Of course, make it a habit. That way it’s both easy to follow and easy to remember.
+小林: 好，今天晚上我也去自习。 | OK, I’ll go and study tonight too.
+? 这个菜既好吃 ___ 健康。 | This dish is both tasty and healthy. | 又 / 才 / 就 / 把
+? 上课以前应该先 ___ 课文。 | You should prepare the text before class. | 预习 / 流利 / 作文 / 口语
+! 自学 means… | to teach yourself / to teach others / to go to school / to do homework
+% She speaks fluent Mandarin. | 她普通话说得很流利。 / 她普通话听力不太好。 / 她正在学普通话。 / 她不会说普通话。
+
+# or-else | Study, or else | Warn what happens otherwise.
+~ 要是 A，就 B，否则 C
+^ 325 326 327
+> 要是 is the spoken word for 如果: 要是有时间，就来吧.
+> 否则 means "otherwise, or else". It starts the second half: 快点儿，否则会迟到.
++ If … then | 要是下雨，就不去
++ Or else | 快走，否则会迟到
++ Both | 要是想去就早点儿买票，否则买不到
+* 要是 否则 高考 报考 笔试 试题 期中 期末 分数 合格 答案 答 粗心 细心 仔细
+= 要是试题太难，就先做别的题。 | If a question is too hard, do the others first.
+= 你要仔细检查，否则会写错答案。 | Check carefully, or you’ll write wrong answers.
+= 他期末考试的分数很高。 | His final exam score is very high.
+王月: 期中考试你考得怎么样？ | How did your midterm go?
+大明: 不合格。我太粗心了，答错了好几个题。 | I failed. I was careless and got several questions wrong.
+王月: 要是你再细心一点儿，分数一定会提高。 | If you’re a bit more careful, your score will surely go up.
+大明: 对，期末以前我得好好复习。 | Right. I need to review properly before the finals.
+王月: 别忘了，否则明年还要再考一次！ | Don’t forget, or you’ll have to take it again next year!
+? 穿上大衣吧， ___ 你会感冒。 | Put your coat on, or you’ll catch a cold. | 否则 / 要是 / 所以 / 但是
+? ___ 你不懂，就问老师。 | If you don’t understand, ask the teacher. | 要是 / 否则 / 虽然 / 因为
+! Someone who makes silly mistakes is… | 粗心 / 细心 / 仔细 / 合格
+% He checked the answers carefully. | 他仔细地检查了答案。 / 他粗心地写了答案。 / 他没有检查答案。 / 他忘了答案。
+
+# just-in-time | Just in time | Talk about being late, on time or almost late.
+~ 差点儿 + verb; 来得及 / 来不及
+^ 257 272
+> 差点儿 means "almost, nearly": 差点儿迟到 means you were not late in the end.
+> 来得及 is "there’s still time", 来不及 "it’s too late". 只好 is "have no choice but to". 竟然 shows surprise.
++ Nearly | 差点儿忘了
++ Still time | 还来得及
++ No choice | 只好打车
++ Surprise | 他竟然没来
+* 只好 差点儿 竟然 忽然 来得及 来不及 紧张 醒 背 迟 准时 按时 点名
+= 我今天差点儿迟到。 | I was almost late today.
+= 来不及坐地铁了，我们只好打车。 | There’s no time for the metro. We have to take a taxi.
+= 考试那么重要，他竟然忘了！ | The exam is so important, and he actually forgot it!
+小林: 你今天怎么来得这么迟？ | Why are you so late today?
+大明: 我七点半才醒，来不及吃早饭，差点儿没坐上车。 | I only woke up at half past seven, had no time for breakfast and nearly missed the bus.
+小林: 老师刚点名，你准时到了。 | The teacher just called the roll. You made it on time.
+大明: 太好了！课文你背了吗？ | Great! Have you memorised the text?
+小林: 什么？我竟然忘了！ | What? I completely forgot!
+? 路上车太多，我们 ___ 走路去。 | There was too much traffic, so we had to walk. | 只好 / 竟然 / 忽然 / 准时
+? 别着急，还 ___ 。 | Don’t worry, there’s still time. | 来得及 / 来不及 / 差点儿 / 点名
+! 他差点儿忘了. Did he forget? | No, but nearly / Yes, completely / Yes, twice / Nobody knows
+% He handed in his homework on time. | 他按时完成了作业。 / 他差点儿忘了作业。 / 他来不及写作业。 / 他竟然没写作业。
+
+# because-of | Winning a scholarship | Give a reason and its result in formal style.
+~ 由于 A，因此 B
+^ 260 331
+> 由于…，因此… is the written form of 因为…所以….
+> 由于 can also stand before a noun: 由于天气的原因 ("because of the weather").
++ Reason, result | 由于成绩好，因此获奖
++ Before a noun | 由于身体的原因
++ Result only | 因此，他决定留下来
+* 由于 因此 原因 学费 奖学金 申请 填写 表格 获得 获奖 优秀 奖 提供 条件 符合
+= 由于成绩优秀，因此她获得了奖学金。 | Because of her excellent results, she won a scholarship.
+= 由于天气的原因，飞机晚点了。 | The plane was late because of the weather.
+= 请先填写这张申请表格。 | Please fill in this application form first.
+小林: 听说你想申请奖学金？ | I hear you want to apply for a scholarship?
+王月: 对，学费很贵，我想试试。 | Yes. Tuition is expensive, so I want to try.
+小林: 要符合什么条件？ | What conditions do you have to meet?
+王月: 成绩要优秀，还要参加过比赛。 | Excellent grades, and you must have taken part in competitions.
+小林: 你去年得过奖，一定没问题。快去填写表格吧！ | You won a prize last year, so you’ll be fine. Go and fill in the form!
+? ___ 下大雪，因此学校放假一天。 | Because of the heavy snow, school is closed for a day. | 由于 / 要是 / 不仅 / 否则
+? 他的成绩 ___ 学校的要求。 | His results meet the school’s requirements. | 符合 / 获奖 / 填写 / 提供
+! Money you win for studying well is… | 奖学金 / 学费 / 表格 / 条件
+% The school provides books. | 学校提供书。 / 学校申请书。 / 学校需要书。 / 学校卖书。
+
+# either-or | After graduation | Name the only two possibilities.
+~ 不是 A，就是 B
+^ 284 320
+> 不是 A，就是 B means "either A or B": one of the two is always true.
+> verb + 一 X 是 X means "every bit counts" or "take it as it comes": 学一点儿是一点儿, 过一天是一天.
++ Either … or | 不是工作，就是学习
++ Every bit counts | 学一点儿是一点儿
++ Take it as it comes | 过一天是一天
+* 就是 毕业 毕业生 理想 将来 计划 目标 放弃 继续 支持 留 留下 梦想 实际
+= 毕业以后，他们不是工作，就是继续读书。 | After graduating they either work or go on studying.
+= 我的梦想是做医生，我不会放弃。 | My dream is to be a doctor, and I won’t give up.
+= 汉字很多，学一个是一个。 | There are lots of characters. Every one you learn counts.
+大明: 毕业以后你有什么计划？ | What are your plans after graduation?
+小林: 不是留在北京，就是回老家{lǎo jiā}。 | Either stay in Beijing or go back home.
+大明: 你的理想不是做老师吗？ | Isn’t it your ideal to be a teacher?
+小林: 对，爸爸妈妈也支持我。你呢？ | Yes, and my parents support me. And you?
+大明: 我想继续学习。有了目标，就不能放弃。 | I want to keep studying. Once you have a goal, you can’t give up.
+? 周末他不是看书， ___ 打球。 | At weekends he either reads or plays ball. | 就是 / 还是 / 而是 / 也是
+? 他想 ___ 学习中文。 | He wants to go on studying Chinese. | 继续 / 毕业 / 将来 / 实际
+! 学一点儿是一点儿 means… | Every little bit you learn helps. / You learned only one thing. / Don’t learn too much. / Learn one thing a day.
+% My family supports my dream. | 家人支持我的梦想。 / 家人放弃了梦想。 / 我支持家人的计划。 / 家人不懂我的理想。
+
+# good-teacher | A good teacher | Say what a topic is about, and give examples.
+~ 对于 + noun, …
+^ 261 266
+> 对于 means "regarding, for" and often opens the sentence: 对于这个问题，我不太清楚.
+> 例如 introduces examples. 等 after a list is "and so on": 听力、口语等. 者 makes a word for a person: 学习者 is a learner.
++ Regarding | 对于学生，知识很重要
++ For example | 例如听力、口语等
++ A person who | 学习者
+* 对于 教学 教育 知识 基础 方式 表扬 批评 鼓励 严格 耐心 负责 态度 举例 例子 例如 者
+= 对于学习者，基础最重要。 | For learners, the basics matter most.
+= 王老师很严格，但是对学生非常耐心。 | Teacher Wang is strict but very patient with students.
+= 请举例说一说你的学习方法。 | Please give examples of how you study.
+王月: 你觉得什么是好老师？ | What kind of teacher is a good one, do you think?
+小林: 对于我来说，教学态度最重要。 | For me, the attitude to teaching matters most.
+王月: 能举例说说吗？ | Can you give an example?
+小林: 例如我们李老师，她很负责，常常鼓励我们。 | Take our Teacher Li: she’s responsible and often encourages us.
+王月: 她从来{cóng lái}不批评学生吗？ | Does she never criticise students?
+小林: 也批评，但是她的方式让人很舒服。 | She does, but in a way that feels fine.
+? ___ 这个问题，我还不太了解。 | I don’t know much about this matter yet. | 对于 / 由于 / 要是 / 不仅
+? 他每天学习听力、口语 ___ 。 | Every day he studies listening, speaking and so on. | 等 / 者 / 例如 / 对于
+! The opposite of 表扬 is… | 批评 / 鼓励 / 教育 / 负责
+% She is very patient with children. | 她对孩子很耐心。 / 她对孩子很严格。 / 她批评了孩子。 / 孩子对她很负责。
+
+# review-campus | Review: campus life | Use the patterns of this unit together.
+~ 不仅…还, 既…又, 要是…否则, 由于…因此
+^ 263
+> New here: 而 joins two adjectives in writing, like "and yet" or "and": 简单而有用.
+> Choose the pair by meaning: adding (不仅…还), two at once (既…又), condition (要是…就), reason (由于…因此), only two options (不是…就是).
++ Adding | 不仅难，还很多
++ Condition | 要是累，就休息
++ Reason | 由于生病，因此没来
++ And | 简单而有用
+* 而
+= 要是你不努力，就不能毕业。 | If you don’t work hard, you can’t graduate.
+= 由于他既聪明又努力，因此获得了奖学金。 | As he is both clever and hard-working, he won a scholarship.
+= 她的作文简单而有意思。 | Her essay is simple and interesting.
+大明: 明天的笔试你准备好了吗？ | Are you ready for tomorrow’s written exam?
+王月: 差不多了。我不仅复习了语法，还做了三十个试题。 | Almost. I’ve not only reviewed the grammar but also done thirty questions.
+大明: 我背了一晚上词语，还是很紧张。 | I memorised vocabulary all evening and I’m still nervous.
+王月: 早点儿睡吧，否则明天会很累。 | Go to bed early, or you’ll be tired tomorrow.
+大明: 对，要是再迟到，就来不及了。 | Right. If I’m late again, there won’t be time.
+? 快走吧， ___ 来不及了。 | Let’s hurry, or we won’t make it. | 否则 / 因此 / 既 / 而
+? ___ 身体的原因，他没参加考试。 | For health reasons he didn’t take the exam. | 由于 / 不仅 / 对于 / 要是
+? 他不是在教室，就是在图书馆 ___ 。 | He’s either in the classroom or studying in the library. | 自习 / 放弃 / 毕业 / 点名
+% This course is both interesting and useful. | 这个课程既有意思又有用。 / 这个课程不是有意思就是有用。 / 这个课程有意思，但是没用。 / 要是有意思，这个课程就有用。
+
+@ at-work | At work | Find a job, get things done and deal with people
+
+# job-interview | The job interview | Put your points in order.
+~ 首先 A，其次 / 然后 B
+^ 313 314
+> 首先…，其次… lists reasons or points: "first …, second …". For steps in time use 首先…，然后….
++ Points | 首先要有能力，其次要努力
++ Steps | 首先介绍自己，然后回答问题
++ Third | 最后
+* 首先 其次 招聘 应聘 面试 职业 经验 经历 能力 年龄 性别 适合 材料 资料
+= 找工作，首先要看能力，其次要看经验。 | In hiring, ability comes first and experience second.
+= 我首先介绍一下自己，然后说说我的经历。 | First I’ll introduce myself, then talk about my experience.
+= 这个职业很适合你。 | This profession really suits you.
+经理: 你为什么来我们公司应聘？ | Why are you applying to our company?
+王月: 首先，我很喜欢这个职业；其次，这个工作适合我的专业。 | First, I love this profession. Second, the job fits my major.
+经理: 你有工作经验吗？ | Do you have work experience?
+王月: 有，这是我的材料，里面有我的工作经历。 | Yes. Here are my documents, with my work history.
+经理: 很好，我们看了材料以后再给你打电话。 | Good. We’ll read them and then call you.
+? 首先要认真听， ___ 要多练习。 | First listen carefully, second practise a lot. | 其次 / 首先 / 否则 / 要是
+? 我们公司正在 ___ 司机。 | Our company is hiring drivers. | 招聘 / 应聘 / 面试 / 适合
+! A company does 招聘; the person looking for a job does… | 应聘 / 招聘 / 年龄 / 职业
+% He has a lot of teaching experience. | 他有很多教学经验。 / 他没有教学经验。 / 他想学教学经验。 / 他的经历很简单。
+
+# office-day | A day at the office | Say what you do with things, in detail.
+~ 把 + object + adverb + verb
+^ 253 301 302
+> With 把, words about how or how many times go around the verb: 把文件认真看一遍, 把课文读两遍.
+> 重新 is "again from the start": 重新写. 再次 is a formal "once more".
++ How | 把文件认真看一看
++ Where to | 别把书往地上放
++ How many times | 把表格检查了两遍
++ From scratch | 重新打印
+* 办公 打印 打印机 复印 文件 负责人 部门 安排 任务 整理 重新 再次 加班 人员
+= 请把这个文件重新打印一遍。 | Please print this file again.
+= 她把办公室认真地整理了一下。 | She tidied the office carefully.
+= 我们部门的负责人把任务都安排好了。 | The head of our department has assigned all the tasks.
+小张: 经理，文件我已经复印好了。 | Manager, I’ve made the copies.
+经理: 谢谢。你再把名单检查一遍，好吗？ | Thanks. Could you check the list of names once more?
+小张: 我检查了两遍，有一个名字写错了。 | I checked it twice. One name is wrong.
+经理: 那得重新打印。 | Then it has to be printed again.
+小张: 可是打印机坏了，看来今天要加班了。 | But the printer is broken. Looks like overtime today.
+? 我把课文读了三 ___ 。 | I read this text three times. | 遍 / 个 / 张 / 位
+? 这个字写错了，请 ___ 写。 | This character is wrong. Please write it again. | 重新 / 加班 / 任务 / 整理
+! 加班 means… | to work overtime / to change classes / to join a team / to be late for work
+% He put the documents in order. | 他把文件整理好了。 / 他把文件丢了。 / 他让文件整理了。 / 他复印了文件。
+
+# in-this-respect | The meeting | Limit what you say to one area.
+~ 在…方面
+^ 278 294
+> 在…方面 means "in terms of, when it comes to": 在学习方面.
+> X 是 X，可是… admits a point before a "but": 好是好，可是太贵 ("It’s good all right, but too expensive").
++ In terms of | 在工作方面
++ True, but | 好是好，可是太贵
++ Did, but | 讨论是讨论了，可是没有结果
+* 讨论 意见 建议 提出 方面 反对 通过 重点 内容 部分 解释 说明 详细 考虑 结果
+= 在服务方面，大家提出了很多意见。 | On service, people raised many opinions.
+= 这个办法好是好，可是太贵了。 | This solution is good, but it’s too expensive.
+= 请你详细地解释一下这部分内容。 | Please explain this part in detail.
+经理: 对于这个计划，大家有什么意见？ | What do you all think of this plan?
+小张: 好是好，可是时间太短了。 | It’s good, but there’s too little time.
+小王: 我建议先完成重点部分。 | I suggest finishing the key part first.
+经理: 有人反对吗？ | Anyone against?
+小张: 在时间方面，我们还得再考虑一下。 | We need to think more about the timing.
+经理: 好，我们下午继续讨论。 | OK, we’ll go on discussing it this afternoon.
+? ___ 学习方面，他帮助了我很多。 | He has helped me a lot with my studies. | 在 / 把 / 被 / 从
+? 这双鞋好看是好看， ___ 有点儿小。 | These shoes do look nice, but they’re a bit small. | 可是 / 所以 / 而且 / 因此
+! The opposite of 同意 is… | 反对 / 通过 / 建议 / 说明
+% I have a suggestion. | 我有一个建议。 / 我反对这个建议。 / 我考虑了内容。 / 我没有意见。
+
+# even-though | Money matters | Admit a fact, then say what matters more.
+~ 尽管 A，但是 / 可是 B
+^ 321 339
+> 尽管 is "although, even though". It works like 虽然: 尽管很累，但是很开心.
+> Decimals use 点: 三点五. Percent comes first in Chinese: 百分之二十 is 20%. 两倍 is "twice as much".
++ Although | 尽管很难，但是有意思
++ Percent | 百分之二十
++ Decimal | 三点五
++ Times | 两倍
+* 尽管 工资 收入 奖金 生意 赚 竞争 经济 市场 工厂 厂 产生 倍 增加 之 减少
+= 尽管工资不高，但是她很喜欢这个工作。 | Although the pay isn’t high, she loves the job.
+= 今年的收入比去年增加了百分之二十。 | This year’s income is up 20% on last year.
+= 老王的工厂赚的钱是以前的两倍。 | Lao Wang’s factory earns twice what it used to.
+小林: 老王，最近生意怎么样？ | Lao Wang, how’s business lately?
+老王: 尽管竞争很大，但是收入比去年增加了百分之十。 | There’s a lot of competition, but income is up 10% on last year.
+小林: 真不错！厂里的人也有奖金吧？ | Very nice! Do people at the factory get a bonus too?
+老王: 当然，每个人都有。 | Of course, everyone does.
+小林: 那我也去你的工厂工作吧！ | Then let me work at your factory too!
+? ___ 外面很冷，但是他还是去跑步了。 | Although it was cold out, he still went running. | 尽管 / 由于 / 要是 / 不仅
+? 来爬山的人减少了百分 ___ 五。 | The number of hikers fell by 5%. | 之 / 的 / 点 / 分
+! How do you say 30%? | 百分之三十 / 三十百分 / 三十之百 / 百之三十分
+% His income is twice mine. | 他的收入是我的两倍。 / 我的收入是他的两倍。 / 他的收入比我少。 / 我们的收入一样。
+
+# worn-out | So stressed | Say that a feeling is extreme.
+~ adjective + 死了 / 得厉害
+^ 279 295
+> 死了 after an adjective means "terribly": 累死了, 饿死了. 得厉害 is the same idea: 疼得厉害.
+> 够…的 is "quite, pretty": 够累的.
++ Terribly | 累死了
++ Badly | 疼得厉害
++ Pretty … | 够忙的
+* 死 厉害 压力 压 烦 烦恼 困 困难 辛苦 放松 轻松 受不了 暂时 够 心情
+= 昨天加班到十二点，累死了。 | I worked until midnight yesterday. I’m dead tired.
+= 他头疼得厉害，心情也不好。 | He has a terrible headache and is in a bad mood too.
+= 你这个星期真够辛苦的，放松一下吧。 | You’ve had quite a hard week. Relax a bit.
+王月: 你看起来很累。 | You look tired.
+小张: 困死了！最近工作压力太大，我快受不了了。 | I’m so sleepy! There’s so much pressure at work, I can hardly take it.
+王月: 真够辛苦的。跟经理说说你的困难吧。 | That’s pretty tough. Tell your manager about your difficulties.
+小张: 说了，他让我暂时休息两天。 | I did. He told me to rest for two days for now.
+王月: 太好了！周末一起去爬山，放松放松。 | Great! Let’s go hiking at the weekend and relax.
+? 我一天没吃饭，饿 ___ 了。 | I haven’t eaten all day. I’m starving. | 死 / 够 / 完 / 见
+? 他的脚疼得 ___ 。 | His foot hurts badly. | 厉害 / 辛苦 / 困难 / 烦恼
+! 困 means… | sleepy / hungry / angry / relaxed
+% I’m in a good mood today. | 我今天心情很好。 / 我今天压力很大。 / 我今天烦死了。 / 我今天很辛苦。
+
+# each-other | Working together | Say what people do for one another.
+~ 互相 / 相互 + verb
+^ 254
+> 互相 and 相互 mean "each other" and stand before the verb: 互相帮助. Never put a person after it.
+> 故意 is "on purpose": 他不是故意的 ("He didn’t mean to").
++ Each other | 互相学习
++ Written | 相互了解
++ On purpose | 不是故意的
+* 互相 相互 故意 之间 共同 交流 商量 对方 误会 尊重 信心 小组 组 成功 功夫
+= 同事之间应该互相帮助。 | Colleagues should help each other.
+= 对不起，我不是故意的。 | Sorry, I didn’t do it on purpose.
+= 这是我们小组共同完成的。 | Our group finished this together.
+小王: 小张昨天没回我的邮件，他是不是故意的？ | Xiao Zhang didn’t answer my email yesterday. Was it on purpose?
+小林: 不会，这一定是误会。他昨天请假了。 | No, it must be a misunderstanding. He was off yesterday.
+小王: 啊，我还以为他不喜欢我呢。 | Oh, and I thought he didn’t like me.
+小林: 你们之间应该多交流，相互了解。 | You two should talk more and get to know each other.
+小王: 你说得对，我去跟他商量一下。 | You’re right. I’ll go and talk it over with him.
+? 朋友要 ___ 帮助。 | Friends should help each other. | 互相 / 故意 / 共同 / 之间
+? 对不起，我不是 ___ 迟到的。 | Sorry, I wasn’t late on purpose. | 故意 / 互相 / 成功 / 对方
+! 同学之间 means… | between classmates / the classmates’ room / after class / a former classmate
+% We need to respect each other. | 我们要互相尊重。 / 我们要尊重自己。 / 他们误会了我们。 / 我们要商量一下。
+
+# chosen-as | What people do | Say what someone works as or was chosen to be.
+~ 选 + person + 做 / 当 + role; 作为…
+^ 262 305
+> 选他当队长 puts a person into a role: "choose him as team captain". 收 works the same way: 收他做学生.
+> 作为 before a role means "as": 作为老师，他很负责.
++ Choose as | 选她当经理
++ Work as | 当律师
++ As a … | 作为医生
+* 当 作为 律师 记者 警察 作家 厨师 护士 导游 翻译 大夫 工人 歌手 师傅 作者
+= 大家选他当经理。 | Everyone chose him as manager.
+= 作为护士，她每天都很忙。 | As a nurse, she is busy every day.
+= 这本书的作者以前当过记者。 | The author of this book used to be a journalist.
+大明: 小时候你想当什么？ | What did you want to be as a child?
+小林: 我想当警察，后来又想当歌手。 | A police officer, then later a singer.
+大明: 我想当厨师，因为我爱吃。 | I wanted to be a chef, because I love eating.
+小林: 你的中文这么好，可以当翻译或者导游。 | Your Chinese is so good, you could be a translator or a guide.
+大明: 作为你的朋友，我第一个给你做导游！ | As your friend, I’ll guide you first!
+? 同学们选小林 ___ 导游。 | The class chose Xiaolin as their guide. | 当 / 把 / 被 / 对
+? ___ 老师，他对学生很负责。 | As a teacher, he is responsible towards his students. | 作为 / 由于 / 对于 / 尽管
+! Who works in a kitchen? | 厨师 / 律师 / 护士 / 记者
+% My older sister works as a lawyer. | 我姐姐当律师。 / 我姐姐认识律师。 / 我姐姐想找律师。 / 我姐姐不是律师。
+
+# review-work | Review: at work | Use the patterns of this unit together.
+~ 首先…其次, 在…方面, 尽管…但是, 互相, 作为
+^ 285 293
+> New here: 没有什么好 + verb + 的 is "there’s nothing to …": 没有什么好担心的.
+> X 就 X 吧 accepts something without a fuss: 贵就贵吧 ("So it’s expensive, never mind").
++ Nothing to … | 没有什么好怕的
++ Never mind | 慢就慢点儿吧
++ As | 作为经理
+= 只是一次面试，没有什么好紧张的。 | It’s only one interview. There’s nothing to be nervous about.
+= 加班就加班吧，我们一起完成。 | If it’s overtime, so be it. We’ll finish it together.
+= 尽管经验不多，但是他能力不错。 | Although he has little experience, he is quite able.
+王月: 明天我有一个面试，紧张死了。 | I have an interview tomorrow. I’m so nervous.
+大明: 没有什么好紧张的。首先介绍自己，其次说说你的经验。 | There’s nothing to be nervous about. First introduce yourself, second talk about your experience.
+王月: 尽管我准备了很久，但是还是没有信心。 | I’ve prepared for ages, but I still lack confidence.
+大明: 作为你的朋友，我觉得这个工作很适合你。 | As your friend, I think this job suits you well.
+王月: 谢谢！紧张就紧张吧，我一定要试试。 | Thanks! So I’m nervous, never mind. I’m going to try.
+? 这件事没有什么 ___ 担心的。 | There’s nothing to worry about here. | 好 / 很 / 太 / 够
+? 贵就贵 ___ ，我真的很喜欢。 | So it’s expensive, never mind. I really like it. | 吧 / 吗 / 呢 / 的
+? 在工作 ___ ，他很有经验。 | When it comes to work, he’s very experienced. | 方面 / 部分 / 之间 / 内容
+% Although the task is hard, we have confidence. | 尽管任务很难，但是我们有信心。 / 由于任务很难，我们没有信心。 / 任务不难，我们很轻松。 / 要是任务很难，我们就放弃。
+
+@ money-shopping | Shopping and money | Compare, choose, pay and complain politely
+
+# compared-with | Online or in the shop? | Compare two ways of doing something.
+~ 跟 A 相比，B …
+^ 308
+> 跟…相比 is "compared with …". The thing you talk about comes second: 跟超市相比，这里更便宜.
+> 线上 is online, 线下 is in a real shop.
++ Compared with | 跟去年相比
++ Online | 线上购物
++ In person | 线下购物
+* 相比 购物 购买 网购 线上 线下 商品 顾客 质量 价格 价钱 快递 上门 寄
+= 跟线下购物相比，网购更方便。 | Compared with shopping in person, buying online is more convenient.
+= 这家店的商品质量好，价格也合适。 | This shop’s goods are of good quality, and the prices are fair too.
+= 我给妈妈寄了一件礼物。 | I sent Mum a present.
+小林: 你的新裙子真好看，在哪儿买的？ | Your new skirt looks great. Where did you buy it?
+王月: 网购的。跟商场相比，线上便宜多了。 | Online. Compared with the mall, it’s much cheaper there.
+小林: 质量怎么样？ | What’s the quality like?
+王月: 不错，而且快递会送上门。 | Good, and the courier brings it to your door.
+小林: 可是我还是喜欢线下购物，可以先试一试。 | I still prefer shopping in person, because you can try things on.
+? 跟昨天 ___ ，今天凉快多了。 | Compared with yesterday, it’s much cooler today. | 相比 / 比较 / 一样 / 购物
+? 快递员把东西送 ___ 了。 | The courier delivered the things to the door. | 上门 / 线上 / 价钱 / 质量
+! 网购 means… | to shop online / a shopping bag / to go fishing / to surf the internet
+% The quality is good but the price is high. | 质量很好，但是价格很高。 / 质量不好，价格也高。 / 价格很低，质量也好。 / 质量和价格都一样。
+
+# just-buy-it | On sale | Tell someone to simply go ahead.
+~ …就是了; 你 + verb + 你的吧
+^ 288 290
+> 就是了 at the end means "just do it, that’s all": 喜欢就买就是了.
+> 你忙你的吧 tells someone to go on with what they are doing: "You carry on".
+> 打八折 is 20% off: you pay eight tenths.
++ Just do it | 买就是了
++ Carry on | 你忙你的吧
++ 20% off | 打八折
+* 打折 降价 低价 高价 降低 降 大量 数量 免费 收费 袋子 适应 正好 货 逛
+= 你喜欢就买就是了，现在正好打折。 | If you like it, just buy it. It’s on sale right now.
+= 你看你的吧，我去那边逛逛。 | You keep looking. I’ll wander over there.
+= 手机降价以后，买的人多了。 | After the price of the phone dropped, more people bought it.
+大明: 这家店在打折，我们进去逛逛吧。 | This shop has a sale. Let’s go in and look around.
+王月: 好。啊，这个包打五折！ | OK. Oh, this bag is half price!
+大明: 喜欢就买就是了，高价的时候你又不买。 | If you like it, just buy it. You never buy at full price.
+王月: 袋子免费吗？ | Is the carrier bag free?
+大明: 袋子收费，不过{bú guò}我带了一个。 | They charge for it, but I brought one.
+王月: 太好了！那你逛你的吧，我去给钱。 | Great! You keep browsing, I’ll go and pay.
+? 有问题就问我 ___ 。 | If you have a question, just ask me. | 就是了 / 就是说 / 正好 / 一下
+? 你忙你 ___ 吧，我自己去。 | You carry on. I’ll go by myself. | 的 / 得 / 地 / 了
+! 打七折 means you pay… | 70% / 30% / 7% / 17%
+% It’s free. | 这是免费的。 / 这是收费的。 / 这是打折的。 / 这是高价的。
+
+# pay-the-bill | Paying | Join two actions in formal style.
+~ A 并 B; A 而 B
+^ 263 318
+> 并 joins two verbs in writing: 讨论并通过. 并且 joins longer parts: "and also".
+> 与 is the written word for 跟 or 和.
++ Two verbs | 检查并付钱
++ And also | 便宜，并且好用
++ Written "and" | 价格与质量
+* 并 并且 与 付 支付 现金 扫码 结账 费用 费 零钱 零花钱 红包 存 密码 取
+= 请检查数量并付钱。 | Please check the quantity and pay.
+= 现在很多人用手机扫码支付。 | Nowadays many people pay by scanning a code with their phone.
+= 价格与质量都很重要。 | Price and quality both matter.
+大明: 你好，我要结账。可以付现金吗？ | Hello, I’d like to pay. Can I pay in cash?
+店员: 可以，不过没有零钱找您。 | You can, but I have no change to give you.
+大明: 那我扫码吧。啊，手机没电了！ | Then I’ll scan the code. Oh no, my phone’s dead!
+店员: 附近有银行，您可以去取钱。 | There’s a bank nearby. You can take out some money.
+大明: 我忘了银行卡的密码……好，我一会儿回来。 | I’ve forgotten my card’s PIN… OK, I’ll be back in a bit.
+? 公司讨论 ___ 通过了这个计划。 | The company discussed and approved the plan. | 并 / 而 / 与 / 或
+? 这里不能付 ___ ，只能扫码。 | You can’t pay cash here, only by scanning. | 现金 / 密码 / 费用 / 红包
+! At New Year, children get money in a… | 红包 / 密码 / 现金 / 费用
+% I’d like to pay the bill. | 我要结账。 / 我要取钱。 / 我要零钱。 / 我要存钱。
+
+# but-then | A bad purchase | Turn a sentence around.
+~ …，不过 / 却 / 然而 …
+^ 255 322 323
+> 不过 is a soft, spoken "but". 然而 is formal. 却 goes after the subject, before the verb: 价格高，质量却不好.
++ Soft | 好看，不过太贵
++ After the subject | 他来了，我却走了
++ Formal | 然而，问题没有解决
+* 不过 却 然而 牌子 牌 假 破 气 扔 失望 说明书 塑料 浪费
+= 这双鞋很贵，质量却不好。 | These shoes are expensive, yet the quality is poor.
+= 我想买，不过没带钱。 | I’d like to buy it, but I didn’t bring money.
+= 他等了很久，然而她没有来。 | He waited a long time. However, she didn’t come.
+王月: 你的新包怎么破了？ | Why is your new bag torn?
+小林: 别说了。我以为是名牌，其实是假的。 | Don’t ask. I thought it was a famous brand, but it’s a fake.
+王月: 多少钱买的？ | How much was it?
+小林: 三百块。看着很好，然而只用了两天就坏了。 | 300 kuai. It looked fine, yet it broke after just two days.
+王月: 太浪费了！下次小心点儿吧。 | What a waste! Be more careful next time.
+小林: 是啊，我很失望，不过也学到了经验。 | Yes, I’m disappointed, but I learned from it.
+? 他个子不高，跑得 ___ 很快。 | He isn’t tall, yet he runs fast. | 却 / 并 / 与 / 就
+? 我很想去， ___ 今天没时间。 | I’d love to go, but I have no time today. | 不过 / 并且 / 否则 / 因此
+! 假的 means… | fake / broken / cheap / on holiday
+% Don’t throw it away, it still works. | 别扔，还能用。 / 扔了吧，不能用了。 / 别买，质量不好。 / 别用，是假的。
+
+# clothes-shopping | Trying things on | Count things in sets, pairs and boxes.
+~ number + adjective + measure word
+^ 247 268
+> An adjective can go inside the count: 一大袋水果, 两小盒糖.
+> 身 counts outfits, 幅 pictures, 棵 trees, 台 machines. 一打 (read dá) is a dozen.
+> 戴 is for hats and glasses, 穿 for clothes and shoes.
++ A big box | 一大盒巧克力
++ Machines | 两台电脑
++ Pictures, trees | 一幅画，一棵树
+* 台 幅 棵 身 外套 毛衣 帽子 袜子 皮鞋 戴 脱 眼镜 盒子 装
+= 我买了一身衣服和三双袜子。 | I bought an outfit and three pairs of socks.
+= 她戴着帽子和眼镜。 | She is wearing a hat and glasses.
+= 请脱了外套试试这件毛衣。 | Please take off your coat and try on this sweater.
+店员: 您想看点儿什么？ | What would you like to see?
+小林: 我想买一双黑皮鞋。 | I’d like a pair of black leather shoes.
+店员: 这双怎么样？您可以脱了鞋试一试。 | How about these? You can take off your shoes and try them.
+小林: 很舒服。那幅画旁边的帽子也不错。 | Very comfortable. The hat next to that picture is nice too.
+店员: 您戴上看看。真合适！ | Try it on. It really suits you!
+小林: 好，我都要了，请帮我装在一个大盒子里。 | Good, I’ll take both. Please put them in one big box.
+? 房间里有两 ___ 电脑。 | There are two computers in the room. | 台 / 棵 / 幅 / 身
+? 他 ___ 着眼镜。 | He is wearing glasses. | 戴 / 穿 / 脱 / 装
+! Which one goes with 树? | 棵 / 幅 / 台 / 身
+% Please take off your shoes. | 请脱鞋。 / 请穿鞋。 / 请买鞋。 / 请戴帽子。
+
+# customer-service | Something went wrong | Say who takes care of it.
+~ 由 + person + verb; 将 + object + verb
+^ 259
+> 由 names the one in charge: 这件事由我负责 ("I’ll handle this").
+> 将 is the written form of 把: 将手机关上.
++ In charge | 由经理决定
++ Written 把 | 将表格填写好
++ Sorry | 真抱歉
+* 由 将 麻烦 规定 答应 道歉 原谅 抱歉 及时 回复 取消 不满 通 查看 修 修理 提醒
+= 这件事由我们经理负责。 | Our manager is in charge of this.
+= 请将您的号码写在这里。 | Please write your number here.
+= 对不起，给您带来麻烦了。 | Sorry to have troubled you.
+顾客: 我三天前买的手机坏了，你们一直没回复我。 | The phone I bought three days ago is broken, and you never answered me.
+店员: 真抱歉，我们没有及时查看邮件。 | I’m very sorry. We didn’t check our email in time.
+顾客: 能修吗？ | Can it be repaired?
+店员: 您的手机可以免费修，这件事由我负责。 | We can repair your phone for free. I’ll take care of it.
+顾客: 好吧，修好了请提醒我来取。 | All right. Please remind me to collect it when it’s done.
+? 晚会的节目 ___ 小林安排。 | Xiaolin is arranging the programme for the party. | 由 / 将 / 被 / 对
+? 请 ___ 手机关上。 | Please turn off your phones. | 将 / 由 / 被 / 从
+! 道歉 is what you do when… | you did something wrong / you win a prize / you buy something / you go home
+% He cancelled today’s meeting. | 他取消了今天的会议。 / 他答应了今天的会议。 / 他提醒我今天开会。 / 他今天开了两次会议。
+
+# review-shopping | Review: shopping | Use the patterns of this unit together.
+~ 跟…相比, 不过 / 却, 就是了, 由
+^ 287
+> New here: 去也得去，不去也得去 means "you have to go, whether you like it or not".
+> 有效 is "valid" or "effective": 三天内有效.
++ Like it or not | 去也得去，不去也得去
++ Compared with | 跟以前相比
++ Yet | 贵，质量却不好
+* 内 有效 顺利 列 算
+= 跟以前相比，现在买东西方便多了。 | Compared with before, shopping is much easier now.
+= 这张票三天内有效。 | This ticket is valid for three days.
+= 明天的会你去也得去，不去也得去。 | You have to go to tomorrow’s meeting whether you like it or not.
+大明: 你买东西顺利吗？ | Did the shopping go smoothly?
+小林: 还可以。外套打折，却没有我的号了。 | Not bad. The coats were on sale, yet they didn’t have my size.
+大明: 上网看看就是了，线上选择多。 | Just look online. There’s more choice there.
+小林: 我看了，不过线上的价格更高。 | I did, but the prices online are higher.
+大明: 那由我来帮你找吧，一定便宜！ | Then let me find one for you. A cheap one, for sure!
+? 这张票一个月 ___ 有效。 | This ticket is valid within one month. | 内 / 外 / 前 / 却
+? 这件毛衣很便宜，质量 ___ 很好。 | This sweater is cheap, yet its quality is good. | 却 / 由 / 将 / 并
+? 你学也得学，不学 ___ 得学。 | You have to study, like it or not. | 也 / 就 / 才 / 却
+% If you don’t like it, just return it. Don’t throw it away. | 不喜欢就送回去，别扔了。 / 不喜欢就扔了吧。 / 喜欢就买就是了。 / 你扔也得扔。
+
+@ food-home | Food and home | Cook, eat out, rent a flat and keep it tidy
+
+# tastes | Sweet, sour, spicy | Say how strong a taste is.
+~ 十分 / 更加 / 稍微 / 尤其 + adjective
+^ 250
+> 十分 is a formal "very". 更加 is "even more". 稍微 and 稍 mean "a little" and need 一点儿, 一些 or 一下 later.
+> 尤其 picks out one thing: 我爱吃水果，尤其是苹果. 多么…啊 is "how …!".
++ Very | 十分好吃
++ A little | 稍微辣一点儿
++ Especially | 尤其是北京菜
++ How …! | 多么香啊
+* 十分 更加 稍 稍微 尤其 多么 辣 酸 咸 苦 香 味道 味 鲜
+= 这个菜稍微有点儿咸。 | This dish is a little salty.
+= 我爱吃辣的，尤其是辣面条儿。 | I love spicy food, especially spicy noodles.
+= 这条鱼十分新鲜，味道多么鲜啊！ | This fish is very fresh. How delicious it is!
+小林: 你能吃辣的吗？ | Can you eat spicy food?
+大明: 稍微辣一点儿没问题。 | A little spicy is fine.
+小林: 那你试试这个，又酸又辣，十分香。 | Then try this one. It’s sour and spicy, and smells wonderful.
+大明: 真好吃！不过对我来说有点儿咸。 | Delicious! But a bit salty for me.
+小林: 喝点儿茶吧，这茶有点儿苦，喝了更加舒服。 | Have some tea. It’s slightly bitter, and you’ll feel even better.
+? 这个包 ___ 大一点儿就好了。 | If only this bag were a little bigger. | 稍微 / 十分 / 尤其 / 多么
+? 我喜欢运动， ___ 是游泳。 | I like sport, especially swimming. | 尤其 / 稍微 / 更加 / 十分
+! Medicine is often… | 苦 / 鲜 / 香 / 辣
+% How fresh the air is! | 空气多么新鲜啊！ / 空气稍微新鲜一点儿。 / 空气不新鲜。 / 空气更加不好了。
+
+# in-the-kitchen | In the kitchen | Tell someone what to do with things.
+~ 把 + object + V 一 V / V 了 V
+^ 299
+> Doubling the verb after 把 makes it short and light: 把桌子擦一擦.
+> For something already done, put 了 in the middle: 他把钱数了数.
++ Please do | 把桌子擦一擦
++ Done | 把手洗了洗
++ Until done | 把肉烤熟
+* 盐 油 刀 汤 熟 烤 厨房 西红柿 倒 弄 擦 食物 果汁 数
+= 你把西红柿洗一洗。 | Give the tomatoes a wash.
+= 他把桌子擦了擦，又把果汁倒好了。 | He wiped the table, then poured the juice.
+= 肉还没熟，再烤一会儿吧。 | The meat isn’t done yet. Roast it a bit longer.
+妈妈: 来厨房帮帮忙，把这把刀洗一洗。 | Come and help in the kitchen. Wash this knife.
+王月: 好。今天做什么菜？ | OK. What are we cooking today?
+妈妈: 西红柿鸡蛋汤，还有烤鱼。 | Tomato and egg soup, and grilled fish.
+王月: 盐在哪儿？我来放。 | Where’s the salt? I’ll put it in.
+妈妈: 等汤熟了再放。你先把果汁倒好。 | Wait until the soup is done. Pour the juice first.
+? 你把桌子擦一 ___ 。 | Wipe the table. | 擦 / 倒 / 烤 / 熟
+? 鱼烤 ___ 了，可以吃了。 | The fish is cooked. We can eat. | 熟 / 油 / 盐 / 弄
+! You need this to cut meat: | 刀 / 汤 / 油 / 果汁
+% He counted the money. | 他把钱数了数。 / 他把钱丢了。 / 他把钱给我了。 / 他把钱借走了。
+
+# too-much-food | We can’t finish it | Say whether you can manage something.
+~ verb + 得了 / 不了
+^ 296
+> 得了 (dé liǎo) after a verb means you can manage it to the end, 不了 that you can’t: 吃得了, 吃不了.
+> It also means "be able to": 明天我去不了.
++ Can manage | 吃得了
++ Can’t manage | 喝不了
++ Can’t come | 来不了
+* 排队 座位 餐厅 早餐 午餐 晚餐 中餐 快餐 美食 小吃 食堂 聚餐 份 白酒 葡萄酒 干杯
+= 菜太多了，我们两个人吃不了。 | There’s too much food. The two of us can’t finish it.
+= 这家餐厅要排队，咱们去吃快餐吧。 | There’s a queue at this restaurant. Let’s get fast food.
+= 我不能喝白酒，喝点儿葡萄酒吧。 | I can’t drink baijiu. I’ll have some wine.
+王月: 周末部门聚餐，你来得了吗？ | Our department is eating out this weekend. Can you make it?
+小张: 来得了。在哪家餐厅？ | I can. Which restaurant?
+王月: 新开的那家中餐厅，听说美食特别多。 | The new Chinese one. I hear they have lots of good food.
+小张: 那儿常常要排队，有座位吗？ | There’s often a queue there. Do we have seats?
+王月: 有，我已经打过电话了。到时候一起干杯！ | Yes, I’ve already called them. We’ll raise a glass together!
+? 这么多饺子，我一个人吃不 ___ 。 | So many dumplings! I can’t finish them alone. | 了 / 到 / 见 / 起
+? 餐厅人很多，我们得 ___ 半个小时。 | The restaurant is full. We’ll have to queue for half an hour. | 排队 / 聚餐 / 干杯 / 小吃
+! 早餐 is eaten in the… | morning / afternoon / evening / middle of the night
+% I can’t come tomorrow. | 我明天来不了。 / 我明天来得了。 / 我明天才来。 / 我明天不想来。
+
+# plenty-of-snacks | Plenty of snacks | Say there is more than enough, or about how many.
+~ 有的是; number + 来 + measure word
+^ 273 337
+> 有的是 means "there’s plenty of it": 时间有的是.
+> 来 after 十 or 百 means "about": 十来个 is "ten or so", 二十来块钱 "around twenty kuai".
++ Plenty | 机会有的是
++ About ten | 十来个
++ About a hundred | 一百来人
+* 巧克力 饼干 零食 酸奶 馒头 月饼 汽水 茶叶 葡萄 片 食品 克 千克 空
+= 别着急，时间有的是。 | Don’t worry, there’s plenty of time.
+= 她买了十来个月饼送给朋友。 | She bought about ten mooncakes for her friends.
+= 桌子上有几片面包和一百克巧克力。 | On the table are a few slices of bread and 100 grams of chocolate.
+小林: 我饿了，你家有零食吗？ | I’m hungry. Do you have any snacks at home?
+大明: 零食有的是！饼干、巧克力、酸奶，你想吃什么？ | Plenty! Biscuits, chocolate, yoghurt. What would you like?
+小林: 这个盒子怎么是空的？ | Why is this box empty?
+大明: 啊，里面有十来块饼干，我都吃了。 | Oh, there were about ten biscuits in it. I ate them all.
+小林: 没关系，我吃点儿葡萄吧。 | Never mind. I’ll have some grapes.
+? 他家里书 ___ 。 | He has plenty of books at home. | 有的是 / 来不及 / 有时候 / 就是了
+? 教室里有二十 ___ 个学生。 | There are twenty or so students in the classroom. | 来 / 多么 / 去 / 才
+! 一千克 is… | 一公斤 / 一斤 / 一百克 / 一米
+% The bottle is empty. | 瓶子是空的。 / 瓶子是满的。 / 瓶子是新的。 / 瓶子里有汽水。
+
+# flat-hunting | Finding a flat | Say that one thing is not as good as another.
+~ A 不如 B (+ adjective)
+^ 307
+> A 不如 B means "A is not as good as B". Add an adjective to be exact: 坐车不如走路快.
+> The adjective is always the good quality: 不如…好 / 快 / 方便. 高于 and 低于 are written "higher / lower than".
++ Not as good | 这个不如那个
++ Exact | 郊区不如市区方便
++ Written | 低于三千块
+* 租 房租 房东 出租 不如 地址 客厅 卫生 家具 市区 郊区 低 低于 高于 窗户 窗 周围
+= 住郊区不如住市区方便。 | Living in the suburbs isn’t as convenient as living downtown.
+= 这个房子的房租低于两千块。 | The rent for this place is under 2,000 kuai.
+= 客厅的窗户很大，家具也是新的。 | The living room window is big, and the furniture is new too.
+小林: 你租到房子了吗？ | Have you found a place to rent?
+小张: 还没有。市区的太贵，郊区的又不如市区方便。 | Not yet. Downtown is too dear, and the suburbs aren’t as convenient.
+小林: 我们小区有一个出租的，客厅很大，房租也不高。 | There’s one to let in my neighbourhood. Big living room, low rent.
+小张: 真的吗？有家具吗？ | Really? Is it furnished?
+小林: 有。我把房东的电话和地址发给你。 | Yes. I’ll send you the landlord’s number and the address.
+? 坐公交车 ___ 坐地铁快。 | The bus isn’t as fast as the metro. | 不如 / 比较 / 相比 / 不过
+? 这里的房租 ___ 市区。 | Rents here are lower than downtown. | 低于 / 高于 / 不如 / 对于
+! You pay 房租 to the… | 房东 / 地址 / 客厅 / 郊区
+% I’m renting a flat downtown. | 我在市区租房子。 / 我在郊区买房子。 / 我在市区出租房子。 / 我是市区的房东。
+
+# tidy-up | Whose turn to clean? | Insist, and report praise or criticism.
+~ 不 A 也 (要 / 得) B
+^ 304 336
+> 不…也… means "even if not … still": 不睡觉也要写完 ("I’ll finish it even without sleep").
+> 批评 and 表扬 take a person and then the reason: 妈妈批评我不收拾房间.
++ Even if not | 不喜欢也得做
++ Criticise for | 批评他迟到
++ Praise for | 表扬她帮助别人
+* 收拾 垃圾 毛巾 镜子 牙膏 纸巾 钥匙 懒 乱 整 掉 挂 抬 厕所
+= 妈妈批评我不收拾房间。 | Mum tells me off for not tidying my room.
+= 今天不休息也要把厕所打扫干净。 | Even without a break, I’ll get the toilet clean today.
+= 钥匙掉在桌子下面了。 | The key fell under the table.
+妈妈: 你的房间太乱了！ | Your room is such a mess!
+王月: 我今天很累，明天再收拾吧。 | I’m tired today. I’ll tidy up tomorrow.
+妈妈: 不行，你不想收拾也得收拾。 | No. You have to tidy up even if you don’t want to.
+王月: 好吧，我先把垃圾扔了，再擦镜子。 | OK, I’ll take out the rubbish first, then wipe the mirror.
+妈妈: 毛巾挂好，牙膏也别乱放。我可不想再批评你了！ | Hang up the towel, and don’t leave the toothpaste around. I don’t want to tell you off again!
+? 你不想去 ___ 得去。 | You have to go even if you don’t want to. | 也 / 才 / 又 / 却
+? 请把毛巾 ___ 好。 | Please hang up the towel. | 挂 / 掉 / 抬 / 乱
+! You open the door with a… | 钥匙 / 牙膏 / 纸巾 / 镜子
+% The teacher praised me for helping others. | 老师表扬我帮助别人。 / 老师批评我不帮助别人。 / 老师帮助了别人。 / 我表扬了老师。
+
+# strange-noise | A noise next door | Say what happened to something, and guess a time or number.
+~ 让 / 叫 + person + verb; 大约, 左右, 前后
+^ 303 338
+> In speech 让 and 叫 can replace 被: 自行车让他借走了. Someone must be named after them.
+> 大约 goes before a number, 左右 after it: 大约十点, 十点左右. 前后 goes after a date: 新年前后.
++ Spoken passive | 蛋糕让猫吃了
++ About | 大约三十岁
++ Around | 八点左右
+* 大约 左右 前后 敲 响 底 底下 对面 吃惊 猜 估计 赶紧 赶快 火 着火 打扰
+= 我的自行车让朋友骑走了。 | A friend took my bike.
+= 晚上十点左右，有人敲门。 | Around ten at night, someone knocked at the door.
+= 桌子底下大约有二十本书。 | There are about twenty books under the table.
+小林: 昨天晚上十二点左右，对面一直有声音。 | Around midnight last night there was noise across the hall the whole time.
+大明: 我也听见了，很吃惊。是不是着火了？ | I heard it too and got a fright. Was there a fire?
+小林: 不是。你猜怎么了？ | No. Guess what happened?
+大明: 我猜不到，赶快告诉我。 | I can’t guess. Tell me quickly.
+小林: 他的蛋糕让狗吃了，他在找那只狗呢！ | A dog ate his cake, and he was looking for that dog!
+? 我的伞 ___ 弟弟拿走了。 | My brother took my umbrella. | 让 / 把 / 给 / 对
+? 他五十岁 ___ 。 | He is around fifty. | 左右 / 大约 / 前后 / 底下
+! 新年前后 means… | around New Year / after New Year only / on New Year’s Eve / last New Year
+% Someone is knocking at the door. | 有人在敲门。 / 有人在开门。 / 有人在门口等你。 / 有人在修门。
+
+# review-food-home | Review: food and home | Use the patterns of this unit together.
+~ 稍微, V 不了, 不如, 让 / 叫
+^ 276 289
+> New here: 还…呢 teases or complains that something isn’t up to its name: 还大餐厅呢，菜这么少!
+> 就是说 or 这就是说 means "that is to say, in other words".
++ Call that a … | 还厨师呢
++ In other words | 这就是说
++ Can’t manage | 吃不了
+* 满 各种 美好 所有
+= 还厨师呢，汤都做不好！ | Call yourself a chef? You can’t even make soup!
+= 他说明天很忙，这就是说，他来不了。 | He said he’s busy tomorrow. In other words, he can’t come.
+= 桌子上放满了各种水果。 | The table is full of all kinds of fruit.
+大明: 我的蛋糕怎么没有了？ | Where did my cake go?
+王月: 叫小林吃了。她说稍微有点儿甜，不过很香。 | Xiaolin ate it. She said it was a little sweet but smelled great.
+大明: 还朋友呢，也不给我留一块！ | Some friend! She didn’t even leave me a piece!
+王月: 别生气，冰箱里零食有的是。 | Don’t be angry, there are plenty of snacks in the fridge.
+大明: 所有的零食都不如蛋糕好吃！ | None of the snacks are as good as cake!
+? ___ 名人呢，说话这么不客气！ | Call that a celebrity? So rude! | 还 / 才 / 就 / 再
+? 我的书 ___ 小王借走了。 | Xiao Wang borrowed my book. | 叫 / 把 / 将 / 由
+? 你做的菜太多了，我们吃 ___ 。 | You cooked too much. We can’t finish it. | 不了 / 不如 / 不够 / 不管
+% He’s ill. That means he can’t come. | 他生病了，这就是说，他来不了。 / 他生病了，不过他来得了。 / 他没生病，也没来。 / 他来了以后就生病了。
+
+@ health-sport | Health and sport | See a doctor, keep fit and cheer for your team
+
+# not-well | At the doctor’s | Say what might be true.
+~ 也许 / 恐怕 / 说不定
+^ 256 274
+> 也许 is a neutral "maybe". 恐怕 is "I’m afraid", for bad news. 说不定 is the spoken "who knows, maybe".
+> 痛 and 疼 both mean "to hurt"; 头痛 is also the noun "headache".
++ Maybe | 他也许会来
++ I’m afraid | 恐怕来不及了
++ Who knows | 说不定明天就好了
+* 恐怕 也许 定 咳 咳嗽 体温 头痛 鼻子 肚子 打针 痛 难受 严重 血 正常
+= 你咳嗽得很厉害，恐怕是感冒了。 | You’re coughing badly. I’m afraid you’ve got a cold.
+= 休息两天，说不定就好了。 | Rest for two days, and maybe you’ll be fine.
+= 她的体温正常，但是肚子很痛。 | Her temperature is normal, but her stomach hurts a lot.
+医生: 你哪里不舒服？ | What’s the matter?
+大明: 我头痛，鼻子也难受，还一直咳嗽。 | I have a headache, my nose feels bad and I keep coughing.
+医生: 你的体温有点儿高，恐怕是感冒了。 | Your temperature is a little high. I’m afraid it’s a cold.
+大明: 严重吗？要打针吗？ | Is it serious? Do I need an injection?
+医生: 不严重，先查一下血，也许吃点儿药就好了。 | No. Let’s do a blood test first. Perhaps some medicine will do.
+? 下这么大的雨， ___ 他来不了了。 | With rain like this, I’m afraid he can’t come. | 恐怕 / 赶紧 / 正常 / 尤其
+? 你问问小林吧，说不 ___ 她知道。 | Ask Xiaolin. Maybe she knows. | 定 / 了 / 得 / 到
+! You smell with your… | 鼻子 / 肚子 / 体温 / 血
+% I have a stomach ache. | 我肚子痛。 / 我头痛。 / 我鼻子难受。 / 我咳嗽得厉害。
+
+# keep-fit | Even if you’re busy | Say that something stays true no matter what.
+~ 即使 A，也 B
+^ 333 334
+> 即使…也… is "even if": 即使下雨，我也去. The first part may or may not be true.
+> 就是…也… says the same in speech: 就是再忙，也要吃饭.
++ Even if | 即使很累，也要锻炼
++ Spoken | 就是下雪，也得去
++ However … | 再忙也要休息
+* 即使 体重 体检 减轻 减 健身 健身房 好处 坏处 吸 烟 汗 胳膊 全身 皮肤 量 强
+= 即使工作很忙，他也每天去健身房。 | Even when work is busy, he goes to the gym every day.
+= 吸烟对身体有很多坏处。 | Smoking does the body a lot of harm.
+= 他减了五公斤，体重正常了。 | He lost five kilos and his weight is normal now.
+小张: 上个月体检，医生说我的体重太高了。 | At last month’s check-up the doctor said I weigh too much.
+大明: 那跟我一起去健身吧，好处很多。 | Then come and work out with me. It does you a lot of good.
+小张: 我怕我坚持不了。 | I’m afraid I can’t keep it up.
+大明: 即使每天只练二十分钟，也有用。 | Even just twenty minutes a day helps.
+小张: 好！可是我刚跑了五分钟就全身是汗了。 | OK! But look: five minutes of running and I’m covered in sweat.
+? ___ 明天下雨，我们也要去爬山。 | Even if it rains tomorrow, we’ll go hiking. | 即使 / 因为 / 由于 / 否则
+? 别 ___ 烟了，对身体不好。 | Stop smoking, it’s bad for you. | 吸 / 减 / 吹 / 装
+! 减体重 means to… | lose weight / gain weight / check your weight / lift weights
+% Sport does the body a lot of good. | 运动对身体有很多好处。 / 运动对身体有很多坏处。 / 身体好的人才运动。 / 我的身体不适合运动。
+
+# big-match | The big match | Say that even the extreme case is true.
+~ 连 A 都 / 也 …，更 …
+^ 249 319
+> 连…都… is "even": 连老师都不知道. The second half with 更 goes further: "let alone …".
+> 场 counts matches, films and rain; 顿 meals and scoldings; 趟 trips.
++ Even | 连孩子都懂
++ Let alone | 连走都走不了，更别说跑了
++ A match | 一场比赛
+* 连 球队 队 队员 队长 教练 赢 输 打败 加油 场 观众 精彩 球迷 顿
+= 他忙得连吃饭的时间都没有。 | He is so busy he doesn’t even have time to eat.
+= 这场比赛真精彩，我们队赢了！ | What a great match! Our team won!
+= 教练鼓励队员们，观众也都说“加油”。 | The coach encouraged the players, and the crowd cheered them on too.
+大明: 昨天那场足球比赛你看了吗？ | Did you watch yesterday’s match?
+小林: 没有，我连谁参加都不知道。 | No, I don’t even know who was playing.
+大明: 我们学校的球队打败了去年的第一名！ | Our school team beat last year’s champions!
+小林: 真的？他们以前连小学生都赢不了。 | Really? They used to lose even to primary school kids.
+大明: 新教练很厉害，球迷们高兴死了！ | The new coach is great. The fans are over the moon!
+? 他 ___ 自己的名字都不会写。 | He can’t even write his own name. | 连 / 把 / 对 / 由
+? 妈妈做了一 ___ 好吃的晚饭。 | Mum cooked a delicious dinner. | 顿 / 场 / 队 / 台
+! What do fans shout? | 加油 / 干杯 / 打扰 / 晚安
+% Our team lost the match. | 我们队输了比赛。 / 我们队赢了比赛。 / 我们队没参加比赛。 / 我们队取消了比赛。
+
+# not-but | It’s not about winning | Correct a wrong idea.
+~ 不是 A，而是 B
+^ 251 310
+> 不是 A，而是 B means "not A but B". Compare 不是 A，就是 B, "either A or B".
+> 仅 and 仅仅 mean "only", 至少 "at least", 共 "in all", 光 "only, just".
++ Not … but | 不是不想，而是不能
++ Only | 仅用了三分钟
++ At least | 至少十个人
++ In all | 共有五十人
+* 参赛 大赛 失败 赢得 超过 秒 速度 步 最终 仅 仅仅 至少 共 光 报名 达到 得意
+= 我不是不想去，而是没有时间。 | It’s not that I don’t want to go. I just have no time.
+= 他仅用了十二秒就跑完了一百米。 | He ran 100 metres in only twelve seconds.
+= 参加大赛的人共有三百多个，最终她赢得了第一名。 | Over 300 people took part, and in the end she took first place.
+小林: 你报名参加跑步大赛了吗？ | Have you signed up for the running race?
+大明: 报名了，不过我不是想赢，而是想试试自己的速度。 | Yes, but not to win. I want to test my own speed.
+小林: 有多少人参赛？ | How many people are competing?
+大明: 至少五百个。我只要能跑完就很得意了。 | At least 500. I’ll be proud if I just finish.
+小林: 说得好！最重要的不是超过别人，而是超过自己。 | Well said! What matters is not beating others but beating yourself.
+? 他不是我的老师， ___ 我的爸爸。 | He isn’t my teacher but my dad. | 而是 / 就是 / 还是 / 只是
+? 从家到学校走路 ___ 要一个小时。 | It takes at least an hour to walk from home to school. | 至少 / 最终 / 共 / 得意
+! 不是今天，而是明天 means… | tomorrow / today / today or tomorrow / neither
+% He failed, but he didn’t give up. | 他失败了，不过没有放弃。 / 他放弃了，所以失败了。 / 他没失败，也没放弃。 / 他赢了，不过很累。
+
+# an-injury | Injured | Say that nothing works, or that you’ll do it at all costs.
+~ 怎么 (都) 也 + 不 / 没…; 说什么也得…
+^ 282 292
+> 怎么也 + 不 / 没 means "no matter how you try": 门怎么也打不开.
+> 说什么也得… is "must, whatever happens": 我说什么也得去看他.
++ No matter how | 怎么也睡不着{zháo}
++ At all costs | 说什么也得去
++ Have an effect | 起到作用
+* 受伤 停止 停 暂停 推迟 躺 起到 作用 效果 重 轻 动作 正确 不断
+= 他怎么也找不到自己的手机。 | He can’t find his phone no matter how he looks.
+= 他受伤了，我说什么也得去看看他。 | He’s hurt. I must go and see him, whatever happens.
+= 这种药没起到什么作用。 | This medicine had no real effect.
+王月: 听说小张打球的时候受伤了？ | I heard Xiao Zhang got hurt playing ball?
+大明: 对，动作不正确，把腿弄疼了。 | Yes, he moved the wrong way and hurt his leg.
+王月: 重不重？ | Is it bad?
+大明: 不重，可是得躺两个星期，他怎么也不愿意。 | No, but he has to lie down for two weeks, and he won’t have it.
+王月: 我说什么也得让他休息，比赛可以推迟。 | I’ll make him rest, whatever it takes. The match can be postponed.
+? 这个字我怎么 ___ 记不住。 | I can’t remember this character no matter what. | 也 / 才 / 就 / 又
+? 因为下大雨，比赛 ___ 了十分钟。 | Because of heavy rain the match was paused for ten minutes. | 暂停 / 受伤 / 起到 / 躺
+! 推迟 means to… | put off / cancel / start early / win
+% I have to finish today, whatever happens. | 我今天说什么也得完成。 / 我今天怎么也完成不了。 / 我今天不用完成。 / 我今天已经完成了。
+
+# good-night | A good night’s sleep | Say what an action is meant to make possible.
+~ A，好 B
+^ 257 332
+> 好 before a verb in the second half means "so that … can": 早点儿睡，明天好早起.
+> 到底 in a question is "on earth, after all": 你到底去不去? It never goes with 吗.
++ So that | 告诉我，我好准备
++ On earth | 你到底怎么了
++ Still | 仍然醒着
+* 夜 夜晚 梦 做梦 晚安 深 亮 冷静 到底 究竟 仍然 仍 生命 确实
+= 早点儿睡吧，明天好早点儿起床。 | Go to bed early so you can get up early tomorrow.
+= 你到底想吃什么？ | What on earth do you want to eat?
+= 夜深了，他房间的灯仍然亮着。 | It’s late at night, and the light in his room is still on.
+妈妈: 都十二点了，你怎么仍然不睡？ | It’s midnight. Why are you still up?
+王月: 我刚才做了一个梦，醒了就睡不着{zháo}了。 | I just had a dream and woke up. Now I can’t sleep.
+妈妈: 你到底梦见什么了？ | What on earth did you dream about?
+王月: 我梦见明天的考试我一个题也不会！ | That I couldn’t answer a single question in tomorrow’s exam!
+妈妈: 冷静点儿，喝杯牛奶，好好{hǎo hǎo}睡。晚安！ | Calm down, have some milk and sleep well. Good night!
+? 把电话号码给我，我 ___ 给你打电话。 | Give me your number so I can call you. | 好 / 才 / 却 / 又
+? 你 ___ 去不去？ | Are you going or not, for heaven’s sake? | 到底 / 仍然 / 确实 / 夜晚
+! What do you say before going to sleep? | 晚安 / 干杯 / 加油 / 打扰
+% I had a strange dream last night. | 我昨天晚上做了一个奇怪的梦。 / 我昨天晚上没有做梦。 / 我昨天晚上睡得很好。 / 我昨天晚上一直没睡。
+
+# every-age | Sport for every age | Say something strongly with two negatives.
+~ 没有 … 不 …; 不得不
+^ 309
+> Two negatives make a strong yes: 没有孩子不喜欢玩 means "all children like to play".
+> 不得不 is "have to, can’t help but": 我不得不走了. 不可能不… is "must surely".
++ Everyone | 没有人不知道
++ Have to | 不得不去
++ Surely | 他不可能不来
+* 不得不 乒乓球 排球 操场 游玩 少年 青年 儿童 中年 老年 活动 平常 加入 会员 联系
+= 我们班没有人不喜欢打乒乓球。 | Everyone in our class loves table tennis.
+= 天太晚了，我们不得不回家。 | It was too late, so we had to go home.
+= 少年和老年人都可以参加这个活动。 | Young or old, everyone can join this activity.
+大明: 操场上怎么这么多人？ | Why are there so many people on the sports field?
+小林: 今天有活动，儿童、青年、中年人都来了。 | There’s an event today. Children, young people, the middle-aged, everyone’s here.
+大明: 他们在打排球吗？真想加入！ | Are they playing volleyball? I’d love to join in!
+小林: 要先当会员。这是负责人的电话，你联系他吧。 | You have to be a member first. Here’s the organiser’s number.
+大明: 好！这么好玩儿，没有人不想参加。 | OK! It looks like such fun. Who wouldn’t want to join?
+? 没有学生 ___ 喜欢放假。 | There’s no student who doesn’t like holidays. | 不 / 很 / 都 / 也
+? 最后一班车已经走了，我 ___ 走路回家。 | The last bus had gone, so I had to walk home. | 不得不 / 不如 / 不仅 / 不过
+! 没有人不知道 means… | Everyone knows. / Nobody knows. / Some people know. / I don’t know.
+% We had to wait two hours. | 我们不得不等了两个小时。 / 我们不想等两个小时。 / 我们没有等两个小时。 / 我们等不了两个小时。
+
+# review-body | Review: health and sport | Use the patterns of this unit together.
+~ 即使…也, 连…都, 不是…而是, 恐怕
+^ 291
+> New here: 让你…你就… urges someone to simply obey: 让你休息你就休息.
+> 好好 before a verb is "properly": 好好休息, 好好学习.
++ Just do as told | 叫你吃你就吃
++ Properly | 好好休息
++ Even if | 即使不疼，也要小心
+* 好好 之后 之前 完全
+= 医生让你休息，你就好好休息。 | The doctor told you to rest, so rest properly.
+= 即使赢不了，他也不会放弃。 | Even if he can’t win, he won’t give up.
+= 比赛之前他连水都没喝。 | Before the match he didn’t even drink water.
+小林: 你的腿完全好了吗？ | Is your leg completely better?
+小张: 恐怕还得等一个星期。 | I’m afraid it’ll take another week.
+小林: 让你躺着你就躺着，别去健身房了。 | You were told to lie down, so do it. Don’t go to the gym.
+小张: 我不是去健身，而是去看朋友打球。 | I’m not going to work out but to watch my friends play.
+小林: 好吧，即使只是看，也要小心！ | All right. But be careful, even if you’re only watching!
+? 妈妈叫你吃你 ___ 吃吧。 | Mum told you to eat, so eat. | 就 / 才 / 却 / 连
+? 他累得 ___ 饭都不想吃了。 | He’s so tired he doesn’t even want to eat. | 连 / 把 / 即使 / 仅
+? 她不是队员， ___ 教练。 | She isn’t a player but the coach. | 而是 / 就是 / 还是 / 不是
+% Even if it’s cold, he goes swimming. | 即使天气很冷，他也去游泳。 / 因为天气很冷，他不去游泳。 / 天气很冷，恐怕他不去游泳。 / 要是天气很冷，他就不去游泳。
+
+@ on-the-road | On the road | Plan a trip, get there and enjoy it
+
+# where-to-go | Where shall we go? | Give two sides of a reason.
+~ 一方面 A，另一方面 B
+^ 312
+> 一方面…，另一方面… gives two reasons or sides: "on the one hand …, on the other …".
+> 景点 is one sight, 景区 a whole scenic area. 风景, 景色 and 美景 all describe the view.
++ Two reasons | 一方面便宜，另一方面方便
++ Destination | 旅行的目的地
++ Purpose | 学习的目的
+* 另 旅行 旅客 景点 景区 风景 景色 美景 大自然 自然 目的 目的地 度假 假日 节假日 暑假 寒假
+= 我去旅行，一方面想看看风景，另一方面想放松一下。 | I travel partly to see the scenery and partly to relax.
+= 节假日的时候，景区里人特别多。 | On public holidays the scenic areas are packed.
+= 这个暑假你打算去哪儿度假？ | Where are you going on holiday this summer?
+王月: 寒假你想去哪儿旅行？ | Where do you want to travel this winter break?
+大明: 我想去南方。一方面不冷，另一方面风景很好看。 | The south. It’s not cold, and the scenery is beautiful.
+王月: 节假日景点里人太多了。 | There are too many people at the sights on holidays.
+大明: 那就去看看大自然吧，山里人少，景色也好。 | Then let’s see some nature. The hills are quiet and the views are great.
+王月: 太好了！目的地由你来选。 | Great! You choose the destination.
+? 我学中文，一方面是喜欢， ___ 是工作需要。 | I study Chinese partly because I like it, partly for work. | 另一方面 / 其次 / 不过 / 否则
+? 我们这次旅行的 ___ 是上海。 | The destination of our trip is Shanghai. | 目的地 / 寒假 / 旅客 / 假日
+! 暑假 is in the… | summer / winter / spring / evening
+% The scenery here is beautiful. | 这里的风景很好看。 / 这里的旅客很多。 / 这里的假日很长。 / 这里的目的很清楚。
+
+# since-we-are-here | Booking the trip | Start from a fact and draw a conclusion.
+~ 既然 A，就 B
+^ 330
+> 既然 means "since, now that". The fact is already known: 既然来了，就多玩几天.
+> 提前 is "ahead of time": 提前两天订票. 订 is to book or reserve.
++ Since | 既然喜欢，就买吧
++ Ahead of time | 提前三天
++ Handle papers | 办理签证
+* 既然 订 提前 入住 旅馆 身份证 证件 证 签证 使馆 国籍 办理 日期 月份 出行 出差 入 入口 出口
+= 既然你决定了，我就支持你。 | Since you’ve decided, I’ll support you.
+= 请提前两个星期去使馆办理签证。 | Please go to the embassy for your visa two weeks ahead.
+= 入住旅馆要带身份证或者护照。 | You need your ID card or passport to check in at a hotel.
+小林: 飞机票你订了吗？ | Have you booked the plane tickets?
+大明: 还没有，日期还没定。签证也没办理好呢。 | Not yet. The date isn’t fixed, and my visa isn’t ready either.
+小林: 既然签证没办好，就先别订票。 | Since the visa isn’t ready, don’t book tickets yet.
+大明: 旅馆呢？ | What about the hotel?
+小林: 旅馆可以提前订，入住的时候再付钱。 | You can book that ahead and pay when you check in.
+? ___ 下雨了，我们就在家看电影吧。 | Since it’s raining, let’s watch a film at home. | 既然 / 即使 / 尽管 / 不仅
+? 你应该 ___ 一个小时到机场。 | You should get to the airport an hour early. | 提前 / 入住 / 办理 / 订
+! You get a visa from the… | 使馆 / 旅馆 / 入口 / 月份
+% I’d like to book a room. | 我想订一个房间。 / 我想打扫房间。 / 我想租一套家具。 / 我想换一个房间。
+
+# at-the-airport | At the airport | Say when, from where and along with what.
+~ 当…时; 随着…; 自…
+^ 258
+> 当…时 or 当…的时候 is a written "when". 随着 means "along with, as": 随着天气变暖….
+> 自 is a formal "from, since": 自今天起 ("from today on").
++ When | 当飞机起飞时
++ As | 随着年龄的增加
++ From … on | 自明天起
+* 随着 自 登机 安检 航班 转机 降落 乘 乘坐 乘客 信号 广播 赶 赶上 大厅 自信
+= 当飞机降落时，请不要打开手机。 | When the plane is landing, please do not turn on your phone.
+= 随着节日到了，乘坐飞机的人越来越多。 | As the holiday has arrived, more and more people are flying.
+= 自北京出发的航班晚点了。 | The flight from Beijing is delayed.
+广播: 乘客们，请准备登机。 | Dear passengers, please get ready to board.
+大明: 快点儿，要登机了！安检的人太多，差点儿没赶上。 | Hurry, we’re boarding! Security was so busy, we nearly missed it.
+王月: 别急，还有二十分钟呢。我们在哪儿转机？ | Relax, there are still twenty minutes. Where do we change planes?
+大明: 在上海，等两个小时。 | In Shanghai. We wait two hours there.
+王月: 好，正好可以在大厅里吃点儿东西。 | Good, just right for a bite to eat in the hall.
+? ___ 我到机场的时候，他已经走了。 | When I got to the airport, he had already left. | 当 / 随着 / 自 / 由
+? ___ 经济的发展，坐飞机的人越来越多。 | As the economy grows, more and more people fly. | 随着 / 既然 / 即使 / 却
+! 转机 means… | to change planes / to miss a plane / to land / to repair a machine
+% We just caught the last train. | 我们正好赶上了最后一班火车。 / 我们没赶上最后一班火车。 / 我们在等最后一班火车。 / 我们坐错了火车。
+
+# never-before | The train across China | Say what has never happened, or is about to.
+~ 从来 + 不 / 没; 将 / 将要 + verb
+^ 252
+> 从来不 is "never (as a habit)", 从来没…过 "never (so far)": 我从来没坐过动车.
+> 将 and 将要 are written "will, about to". 已 is the written 已经. 本来 is "originally".
++ Habit | 从来不迟到
++ So far | 从来没去过
++ About to | 将要到站
++ Originally | 本来想坐飞机
+* 从来 已 将要 本来 动车 换乘 售票员 大巴 车速 公路 高速 道路 公里 距离 快速 以内
+= 我从来没坐过动车。 | I’ve never taken a high-speed train.
+= 我们本来想坐大巴，后来换乘了火车。 | We meant to take the coach, but then changed to the train.
+= 两个城市的距离是三百公里。 | The two cities are 300 kilometres apart.
+小林: 你去过西安吗？ | Have you been to Xi’an?
+大明: 从来没去过。从这儿到西安有多少公里？ | Never. How many kilometres is it from here?
+小林: 大约一千一百公里，坐动车很快。 | About 1,100. It’s quick by high-speed train.
+大明: 我本来打算坐大巴。 | I was going to take the coach.
+小林: 高速公路上车多，还是坐动车吧，五个小时以内就到。 | The motorway is busy. Take the train, you’ll be there within five hours.
+? 他从来 ___ 吃辣的。 | He never eats spicy food. | 不 / 很 / 都 / 才
+? 我 ___ 想去，可是生病了。 | I was going to go, but I got ill. | 本来 / 从来 / 将要 / 已
+! 换乘 means… | to change trains / to buy a ticket / to drive fast / to get off for good
+% I have never been late. | 我从来没迟到过。 / 我从来都迟到。 / 我本来要迟到。 / 我将要迟到。
+
+# whatever-happens | Stuck in traffic | Say that nothing makes a difference.
+~ 不管 / 不论 …，都 …
+^ 328
+> 不管 and 不论 mean "no matter". A question word or A 不 A must follow: 不管谁来, 不管下不下雨.
+> The second half needs 都 or 也.
++ Whoever | 不管谁问，都别说
++ Whether or not | 不管忙不忙，都要吃饭
++ Written | 不论多远，都要去
+* 不管 不论 堵车 停车 停车场 车位 加油站 十字路口 交警 交通 街道 电动车 转 桥 管
+= 不管什么时候，这条路都堵车。 | This road is jammed whatever the time.
+= 不论天气好不好，他都骑电动车上班。 | Whatever the weather, he rides his electric bike to work.
+= 到了十字路口向左转，就能看到停车场。 | Turn left at the crossroads and you’ll see the car park.
+小林: 你怎么还没到？ | Why aren’t you here yet?
+小张: 桥上堵车了，交警正在管呢。 | There’s a jam on the bridge. The traffic police are dealing with it.
+小林: 不管多晚我都等你。你开车来的？ | I’ll wait however late you are. Did you drive?
+小张: 对，也不知道有没有车位。 | Yes, and I don’t know if there’s a parking space.
+小林: 过了加油站往右转，那儿有一个停车场。 | Turn right after the petrol station. There’s a car park there.
+? 不管你去不去，我 ___ 要去。 | I’m going whether you go or not. | 都 / 才 / 却 / 连
+? 前面的十字路口向右 ___ 。 | Turn right at the crossroads ahead. | 转 / 停 / 管 / 桥
+! 不管 must be followed by… | a question or a choice / a plain statement / a number / a place name
+% There is a traffic jam again. | 又堵车了。 / 又停车了。 / 又没有车位了。 / 又没有交警了。
+
+# so-we-went | Seeing the sights | Say what followed naturally.
+~ A，于是 B
+^ 315
+> 于是 means "and so, thereupon": one event leads to the next. It tells a story; 所以 explains a reason.
+> 座 counts mountains, bridges and cities.
++ And so | 天黑了，于是我们回家了
++ A city | 一座老城
++ On the way | 顺便买点儿水果
+* 于是 参观 首都 城 各地 东部 西部 南部 北部 江 座 首 著名 顺便 亚洲 美
+= 听说那座山很美，于是我们决定去看看。 | We heard that mountain was beautiful, so we decided to go and see it.
+= 北京是中国的首都，在中国的北部。 | Beijing is China’s capital, in the north of the country.
+= 每年各地的游客都来参观这座著名的城市。 | Every year visitors from all over come to see this famous city.
+王月: 你们周末去哪儿了？ | Where did you go at the weekend?
+大明: 本来想去爬山，可是下雨了，于是我们去参观了老城。 | We meant to go hiking, but it rained, so we visited the old town.
+王月: 是江边那座很著名的城吗？ | The famous one by the river?
+大明: 对，非常美。我还顺便给你买了一个小礼物。 | Yes, it’s beautiful. I also picked up a little present for you.
+王月: 谢谢！下次我也要去。 | Thank you! Next time I’m going too.
+? 我们都饿了， ___ 找了一家饭馆。 | We were all hungry, so we found a restaurant. | 于是 / 不管 / 却 / 既然
+? 那儿有一 ___ 很高的山。 | There’s a very high mountain there. | 座 / 首 / 台 / 场
+! China is in… | the east of Asia / the west of Asia / the south of Africa / the north of Europe
+% He visited a famous museum on the way. | 他顺便参观了一个有名的地方。 / 他著名的地方很多。 / 他没有参观那个地方。 / 他专门去了首都。
+
+# never-again | Lost and found | Say what happened to a thing, and vow never to repeat it.
+~ 把 + object + verb + 了; 再也不 / 没
+^ 281 300
+> 把 plus a verb of loss and 了 reports a mishap: 我把钥匙忘了, 他把手机丢了.
+> 再也不 is "never again" (a promise), 再也没 "never … again" (a fact).
++ Mishap | 把护照丢了
++ Promise | 再也不喝酒了
++ Fact | 再也没见过他
+* 背包 路过 前方 眼前 原来 感谢 村 农村 老家 家乡 陪 拍 有趣 回信 外出 保证
+= 我把背包忘在出租车上了。 | I left my backpack in the taxi.
+= 我保证再也不迟到了。 | I promise never to be late again.
+= 离开农村以后，他再也没回过老家。 | After leaving the countryside, he never went back home.
+小林: 旅行有趣吗？ | Was the trip fun?
+大明: 有趣，不过我把背包丢了，护照也在里面！ | Yes, but I lost my backpack, with my passport in it!
+小林: 啊？后来呢？ | What? And then?
+大明: 原来我把它忘在一个小村里了。村里的一位老人陪我找到了它。 | It turned out I’d left it in a small village. An old man there helped me find it.
+小林: 真应该好好感谢他。 | You should really thank him.
+大明: 对，我给他写了信，也保证再也不这么粗心了。 | Yes, I wrote to him, and I promised myself never to be so careless again.
+? 我 ___ 雨伞忘在图书馆了。 | I left my umbrella in the library. | 把 / 被 / 让 / 由
+? 太难吃了，我再 ___ 不来这儿了。 | The food is awful. I’m never coming here again. | 也 / 都 / 又 / 才
+! 原来 at the start of a sentence means… | it turns out / in the future / of course / for example
+% I never saw him again. | 我再也没见过他。 / 我再也不想见他。 / 我又见到了他。 / 我从来没见过他。
+
+# day-by-day | The weather is changing | Say that something changes day by day.
+~ 一天比一天 + adjective
+^ 277
+> 一 + measure + 比 + 一 + measure means "more and more each time": 一天比一天冷, 一次比一次好.
+> 零下五度 is minus five. 摄氏度 is the full word for degrees Celsius.
++ Day by day | 一天比一天暖和
++ Year by year | 一年比一年高
++ Below zero | 零下十摄氏度
+* 落 气温 温度 低温 高温 降温 零下 摄氏度 气候 暖和 寒冷 凉 云 阳光 下降 加快 年底
+= 天气一天比一天暖和了。 | The weather is getting warmer day by day.
+= 今天夜里的气温会下降到零下五摄氏度。 | Tonight the temperature will drop to minus five degrees Celsius.
+= 他的中文说得一次比一次好。 | He speaks Chinese better every time.
+王月: 最近一天比一天冷，明天还要降温。 | It’s colder every day, and tomorrow it’ll drop again.
+大明: 手机上说是零下三摄氏度吧？ | My phone says minus three, right?
+王月: 对。你们国家的气候也这么寒冷吗？ | Yes. Is the climate in your country this cold too?
+大明: 不，我的家乡年底也有阳光，很暖和。 | No. Even at the end of the year we have sunshine back home. It’s warm.
+王月: 真好，我也想去！ | How nice, I want to go too!
+? 她的汉字写得一次 ___ 一次好看。 | Her characters look better every time. | 比 / 跟 / 和 / 把
+? 冬天这里的温度常常在零 ___ 。 | In winter the temperature here is often below zero. | 下 / 上 / 前 / 里
+! 降温 means it’s getting… | colder / warmer / windier / darker
+% Prices are higher every year. | 价格一年比一年高。 / 价格跟去年一样高。 / 今年的价格比去年低。 / 价格每年都在下降。
+
+# review-road | Review: on the road | Use the patterns of this unit together.
+~ 既然…就, 不管…都, 从来, 于是
+^ 269 335
+> New here: 一…一… with two related words paints a picture: 一来一回 ("there and back"), 一字一句 ("word by word").
+> In speech two halves can stand side by side with no linking word: 你忙你先走 ("If you’re busy, go ahead").
++ There and back | 一来一回要两天
++ No linking word | 你累你先睡
++ Since | 既然来了，就别走了
+* 难忘 各个 全都 日子
+= 去首都一来一回要六个小时。 | The capital is six hours there and back.
+= 你着急你先走，不用等我。 | If you’re in a hurry, go ahead. Don’t wait for me.
+= 不管去哪儿，他都要拍很多照片。 | Wherever he goes, he takes lots of photos.
+小林: 旅行的那些日子真难忘！ | Those days on the road are unforgettable!
+大明: 是啊，我从来没看过这么美的风景。 | They are. I’ve never seen such beautiful scenery.
+小林: 照片你全都存好了吗？ | Have you saved all the photos?
+大明: 存好了。既然你喜欢，我就发给你。 | Yes. Since you like them, I’ll send them to you.
+小林: 太好了！不管多忙，明年我们都要再去一次。 | Great! However busy we are, let’s go again next year.
+? 从家到机场一来一 ___ 要三个小时。 | Home to the airport and back takes three hours. | 回 / 去 / 出 / 过
+? 雨停了， ___ 我们继续走。 | The rain stopped, so we went on walking. | 于是 / 不管 / 既然 / 从来
+? 不论多难，他 ___ 不放弃。 | However hard it is, he doesn’t give up. | 都 / 就 / 却 / 才
+% Since you’re tired, let’s rest. | 既然你累了，我们就休息吧。 / 不管你累不累，我们都要走。 / 你从来不累。 / 即使你累了，也不能休息。
+
+@ people-feelings | People and feelings | Describe character, friendship, love and memories
+
+# family-is-family | All in the family | Keep two things apart.
+~ X 是 X，Y 是 Y
+^ 270 286
+> X 是 X，Y 是 Y says two things must not be mixed up: 工作是工作，生活是生活.
+> 无…无… is "without either": 无儿无女 ("without children").
++ Keep apart | 他是他，我是我
++ Neither | 无父无母
++ Both of them | 他们俩
+* 父亲 母亲 父母 父子 父女 母子 母女 兄弟 孙子 孙女 亲戚 家庭 家长 俩 无
+= 他是他，我是我，我们兄弟俩不一样。 | He’s him and I’m me. We two brothers are different.
+= 工作是工作，家庭是家庭。 | Work is work and family is family.
+= 那位老人无 儿 无 女，邻居们常常照顾他。 | That old man has no children, so the neighbours often look after him.
+王月: 你家有多少人？ | How many people are in your family?
+小林: 父母、我和弟弟。过年的时候亲戚都来，有二十多个人。 | My parents, my brother and me. At New Year all the relatives come, over twenty people.
+王月: 你们兄弟姐妹关系好吗？ | Do you and your brother get on well?
+小林: 我们俩很不一样，不过关系很好。 | We’re very different, but we’re close.
+王月: 你和弟弟都像父亲吧？ | You both take after your father, don’t you?
+小林: 弟弟像父亲，我像母亲。他是他，我是我！ | He takes after Dad, I take after Mum. He’s him and I’m me!
+? 朋友是朋友，生意 ___ 生意。 | Friends are friends and business is business. | 是 / 有 / 像 / 比
+? 他们姐妹 ___ 都是医生。 | Both of the sisters are doctors. | 俩 / 都 / 双 / 对
+! 母女 are… | a mother and daughter / a mother and son / two mothers / two sisters
+% His parents live in the countryside. | 他父母住在农村。 / 他亲戚住在城里。 / 他兄弟离开了农村。 / 他孙子住在农村。
+
+# good-but-lazy | What is he like? | Admit a good point, then add the catch.
+~ X 是 X，就是 / 不过 …
+^ 324
+> 聪明是聪明，就是有点儿懒 means "he’s clever all right, he’s just a bit lazy". 就是 adds one small flaw.
+> 性格 is lasting character, 脾气 temper: 发脾气 is "to lose one’s temper".
++ Just | 好是好，就是太贵
++ But | 难是难，不过有意思
++ Temper | 发脾气
+* 性格 脾气 骄傲 诚实 勇敢 害羞 活泼 幽默 笨 礼貌 优点 缺点 客气 热闹 粗
+= 他聪明是聪明，就是有点儿骄傲。 | He is clever, he’s just a bit arrogant.
+= 她的性格很活泼，说话也幽默。 | She has a lively character and a sense of humour.
+= 每个人都有优点和缺点。 | Everyone has strengths and weaknesses.
+王月: 新同事小王怎么样？ | What’s our new colleague Xiao Wang like?
+小林: 诚实、有礼貌，就是有点儿害羞。 | Honest and polite, just a little shy.
+王月: 他的缺点呢？ | And his weaknesses?
+小林: 工作认真是认真，不过脾气有点儿急。 | He does work hard, but he’s a bit quick-tempered.
+王月: 谁没有缺点呢？我们对他热情点儿吧。 | Who doesn’t have faults? Let’s be friendly to him.
+? 这个房子大是大， ___ 太远了。 | The house is big all right, it’s just too far away. | 就是 / 所以 / 而且 / 既
+? 她见到不认识的人很 ___ 。 | She is shy with strangers. | 害羞 / 热闹 / 骄傲 / 活泼
+! Someone who makes people laugh is… | 幽默 / 诚实 / 害羞 / 粗
+% He is honest and brave. | 他又诚实又勇敢。 / 他又害羞又客气。 / 他又骄傲又笨。 / 他不诚实，可是很幽默。
+
+# not-really | Looks aren’t everything | Say something is not very true.
+~ 不怎么 + verb / adjective
+^ 275
+> 不怎么 softens a "no": 不怎么好看 ("not very pretty"), 不怎么喜欢 ("don’t really like").
+> 男性 and 女性 are formal; 小伙子 and 姑娘 are friendly words for young people.
++ Not very | 不怎么好
++ Not really | 不怎么爱说话
++ Young man | 小伙子
+* 帅 姑娘 小伙子 男士 男性 女性 样子 细 厚 美丽 理发 棒 内心 性
+= 他长得不怎么帅，但是大家都喜欢他。 | He isn’t very handsome, but everyone likes him.
+= 那个小伙子刚理发，样子很好看。 | That young man has just had a haircut. He looks good.
+= 内心美比样子美更重要。 | Inner beauty matters more than looks.
+小林: 你看，那边的小伙子真帅！ | Look, that young man over there is so handsome!
+王月: 帅吗？我觉得不怎么帅。 | Is he? I don’t think he’s all that handsome.
+小林: 你喜欢什么样子的男性？ | What kind of men do you like?
+王月: 样子不怎么重要，内心好才是最棒的。 | Looks don’t matter much. A good heart is what counts.
+小林: 说得对！不过，他旁边的姑娘也很美丽。 | True! But the girl next to him is beautiful too.
+? 我 ___ 爱吃甜的。 | I don’t really like sweet things. | 不怎么 / 怎么 / 怎么样 / 多么
+? 天冷了，穿 ___ 一点儿。 | It’s cold. Wear something thicker. | 厚 / 细 / 帅 / 棒
+! 理发 means… | to get a haircut / to lose hair / to comb one’s hair / to understand
+% This film isn’t very interesting. | 这个电影不怎么有意思。 / 这个电影多么有意思啊。 / 这个电影怎么这么有意思？ / 这个电影很有意思。
+
+# you-make-me | Falling in love | Say what makes someone feel something.
+~ A 使 / 让 + person + feel / do
+^ 245 306
+> 使 is the written "to make, to cause": 这件事使他很难过. In speech use 让.
+> 约 is to arrange a meeting, 约会 a date. 敢 is "to dare": 不敢说 ("not dare to say").
++ Written | 使人高兴
++ Spoken | 让我难忘
++ Love story | 爱情故事
+* 使 爱情 感情 浪漫 约会 约 鲜花 永远 一生 拒绝 讨厌 羡慕 激动 敢
+= 这件事使她非常激动。 | This made her very excited.
+= 他约我周末一起看电影，我没拒绝。 | He asked me out to a film at the weekend, and I didn’t say no.
+= 他们的爱情故事让大家都很羡慕。 | Their love story makes everyone envious.
+王月: 你跟小王约会了？ | You went on a date with Xiao Wang?
+小林: 对，他送了我鲜花，还给我唱了一首歌。 | Yes, he gave me flowers and even sang me a song.
+王月: 真浪漫，使人羡慕！你答应他了吗？ | How romantic! I’m envious. Did you say yes?
+小林: 还没有。我不敢，感情的事不能急。 | Not yet. I don’t dare. You can’t rush matters of the heart.
+王月: 不讨厌他，就给他一个机会吧。 | If you don’t dislike him, give him a chance.
+? 他的话 ___ 我很激动。 | His words moved me a lot. | 使 / 约 / 把 / 被
+? 他送给女朋友很多花， ___ 浪漫！ | He gave his girlfriend lots of flowers. How romantic! | 真 / 使 / 约 / 敢
+! 永远 means… | forever / once / rarely / long ago
+% He asked me to dinner, but I declined. | 他约我吃晚饭，但是我拒绝了。 / 他约我吃晚饭，我答应了。 / 我约他吃晚饭，他拒绝了。 / 他拒绝了我的晚饭。
+
+# dont-tell-me | Real friends | Ask a question that expects a "no".
+~ 难道…吗？
+^ 297
+> 难道…吗? is "surely you don’t mean …?" It shows surprise or blame: 难道你忘了吗?
+> 难道 can go before or after the subject. The real answer is always the opposite of what is asked.
++ Surprise | 难道他不知道吗
++ Blame | 难道你不能等等吗
++ Joke | 开玩笑
+* 难道 友谊 友情 友好 网友 聚 聚会 打招呼 开玩笑 笑话 好笑 怀疑 真正 许多
+= 难道你不相信我吗？ | Don’t you believe me?
+= 真正的友情比什么都重要。 | True friendship matters more than anything.
+= 他喜欢开玩笑，常常给我们讲笑话。 | He loves to joke and often tells us funny stories.
+大明: 小王刚才看见我，也不打招呼。 | Xiao Wang saw me just now and didn’t even say hello.
+小林: 难道他生气了吗？ | Is he angry, then?
+大明: 没有，昨天聚会的时候我跟他开了一个玩笑。 | No. I made a joke about him at the party yesterday.
+小林: 你觉得好笑，难道他也觉得好笑吗？ | You found it funny, but did he?
+大明: 你说得对，我去跟他道歉。真正的友谊最重要。 | You’re right. I’ll go and apologise. True friendship matters most.
+? ___ 你不知道今天放假吗？ | Don’t you know today is a holiday? | 难道 / 既然 / 尽管 / 不管
+? 他是在开 ___ ，别生气。 | He’s joking. Don’t be angry. | 玩笑 / 笑话 / 聚会 / 友情
+! 难道他是老师吗？ The speaker thinks… | He isn’t a teacher. / He is a teacher. / He wants to teach. / He is a good teacher.
+% They greeted each other warmly. | 他们热情地打了招呼。 / 他们开了一个玩笑。 / 他们参加了聚会。 / 他们怀疑对方。
+
+# who-could-forget | So many feelings | Make a point with a question.
+~ 谁 / 哪儿 / 怎么 …？
+^ 298
+> A question word can make a strong statement: 谁不想幸福? ("Who doesn’t want to be happy?" = everyone does).
+> 哪儿有时间 means "I have no time at all". 怎么会 is "how could …".
++ Everyone | 谁不喜欢放假
++ None at all | 我哪儿有钱
++ Impossible | 我怎么会忘呢
+* 感动 感人 伤心 失去 后悔 愉快 兴奋 幸福 可惜 感觉 感 感受 无聊 表示 不够
+= 谁不想要幸福的生活呢？ | Who doesn’t want a happy life?
+= 这么感人的电影，我怎么会觉得无聊呢？ | How could I find such a moving film boring?
+= 失去以后才后悔，已经晚了。 | Regretting it only after losing it is too late.
+王月: 你怎么哭了？伤心了？ | Why are you crying? Are you sad?
+小林: 不是，这个故事太感人了。 | No, this story is just so moving.
+王月: 谁看了不感动呢？可惜最后他们分开了。 | Who wouldn’t be moved? A pity they part in the end.
+小林: 他失去她以后才知道后悔。 | He only regretted it after losing her.
+王月: 我哪儿敢再看一遍？太难过了！ | I wouldn’t dare watch it again. Too sad!
+? 我 ___ 有时间看电视？太忙了！ | When would I have time for TV? I’m too busy! | 哪儿 / 那儿 / 多么 / 这么
+? 没赶上比赛，真 ___ 。 | We missed the match. What a pity. | 可惜 / 幸福 / 愉快 / 兴奋
+! 谁不知道？ means… | Everyone knows. / Nobody knows. / Who knows? / I don’t know.
+% How could I forget you? | 我怎么会忘了你呢？ / 你怎么忘了我？ / 我把你忘了。 / 你别忘了我。
+
+# laughing-and-talking | Good old days | Paint a lively picture.
+~ 有…有…
+^ 271
+> 有说有笑 is "talking and laughing". 有…有… with two related words says both are there: 有山有水, 有吃有喝.
+> 当时 is "at that time". 祝 begins a wish: 祝你生日快乐!
++ Lively | 有说有笑
++ Both | 有山有水
++ Wish | 祝你幸福
+* 童年 回忆 日记 印象 当时 生 过程 祝 祝贺 庆祝 点头 抬头 散步 其中 院子
+= 孩子们在院子里有说有笑，非常热闹。 | The children are talking and laughing in the yard. It’s very lively.
+= 祝贺你！我们应该好好庆祝一下。 | Congratulations! We should celebrate properly.
+= 他抬头看了看我，点了点头。 | He looked up at me and nodded.
+小林: 这是你小时候的日记吗？ | Is this your childhood diary?
+大明: 对，里面都是童年的回忆。 | Yes, it’s full of childhood memories.
+小林: 哪件事给你的印象最深？ | Which one stands out the most?
+大明: 我生在农村，家旁边有山有水。晚饭以后，大家常常一起散步，有说有笑。 | I was born in the country, among hills and water. After dinner we’d all walk together, talking and laughing.
+小林: 当时的生活真美好。 | Life was lovely then.
+? 他们一边走一边聊，有说有 ___ 。 | They walked and chatted, talking and laughing. | 笑 / 话 / 听 / 哭
+? ___ 你生日快乐！ | Happy birthday to you! | 祝 / 生 / 抬 / 约
+! 点头 usually means… | yes / no / maybe / goodbye
+% The film made a deep impression on me. | 这个电影给我的印象很深。 / 我对这个电影没有印象。 / 我忘了这个电影。 / 我在日记里写了这个电影。
+
+# review-feelings | Review: people and feelings | Use the patterns of this unit together.
+~ 难道…吗, X 是 X 就是, 不怎么, 使
+^ 248
+> New here: a part of the body or a room can count what fills it: 一脸汗 ("a face full of sweat"), 一屋子人, 一桌子菜. 满 is stronger: 满脸高兴.
++ Full of | 一桌子菜
++ All over | 满脸是汗
++ People | 一屋子人
+* 全 部 偶尔 往往
+= 妈妈做了一桌子菜，亲戚们坐了一屋子。 | Mum cooked a tableful of food, and the room was full of relatives.
+= 他跑得满脸是汗。 | He ran until his face was covered in sweat.
+= 不怎么说话的人往往想得很多。 | People who don’t say much often think a lot.
+王月: 昨天的聚会怎么样？ | How was the party yesterday?
+小林: 热闹是热闹，就是人太多，来了一屋子人。 | Lively all right, just too crowded. The room was full.
+王月: 小王也去了吗？ | Did Xiao Wang go too?
+小林: 去了，不过他不怎么爱说话，只是偶尔笑一笑。 | Yes, but he doesn’t talk much. He only smiled now and then.
+王月: 难道他不高兴吗？ | Was he unhappy, then?
+小林: 不是，他的性格就是这样。看到大家高兴，他也感到幸福。 | No, that’s just his character. Seeing everyone happy makes him happy too.
+? 她高兴得 ___ 脸是笑。 | She was so happy, she was all smiles. | 满 / 整 / 多 / 各
+? 他帅是帅， ___ 不怎么聪明。 | He’s handsome all right, just not very clever. | 就是 / 难道 / 于是 / 而且
+? ___ 你真的不认识他吗？ | Do you really not know him? | 难道 / 虽然 / 只要 / 既然
+% This news made everyone happy. | 这件事使大家很高兴。 / 大家使这件事很高兴。 / 这件事不怎么使人高兴。 / 难道大家不高兴吗？
+
+@ arts-media | Arts, media and the internet | Talk about shows, books, news and technology
+
+# goes-so-far | At the theatre | Push a point to the extreme.
+~ A，甚至 B
+^ 316
+> 甚至 is "even, so much as". It adds the strongest example last: 他喜欢京剧，甚至会唱几句.
+> 演 is to act, 演员 an actor, 演出 a show, 演唱 to sing on stage.
++ Even | 忙得甚至忘了吃饭
++ To act | 演老师
++ A show | 看演出
+* 甚至 演 演员 演出 话剧 京剧 剧院 电视剧 观看 演唱 作品 艺术 出现
+= 他非常喜欢京剧，甚至自己学着唱。 | He loves Peking opera and is even learning to sing it.
+= 这个演员演过很多电视剧。 | This actor has been in many TV dramas.
+= 观众们认真地观看了这场话剧。 | The audience watched the play attentively.
+王月: 昨天剧院的演出怎么样？ | How was the show at the theatre yesterday?
+大明: 太精彩了！那位女演员一出现，大家就都激动起来了。 | Brilliant! The moment the actress appeared, everyone got excited.
+王月: 她演得好吗？ | Does she act well?
+大明: 非常好，有的观众甚至感动得哭了。 | Very well. Some people were even moved to tears.
+王月: 我也喜欢她的作品，下次叫我一起去！ | I like her work too. Take me along next time!
+? 他很忙， ___ 周末也要上班。 | He’s so busy he even works at weekends. | 甚至 / 然而 / 既然 / 否则
+? 他在这个电影里 ___ 一位医生。 | He plays a doctor in this film. | 演 / 唱 / 看 / 作品
+! 京剧 comes from… | 北京 / 上海 / 南方 / 外国
+% She has never seen a play. | 她从来没看过话剧。 / 她从来没演过话剧。 / 她甚至看过话剧。 / 她常常看话剧。
+
+# for-a-dream | Playing for a dream | Say what someone works towards.
+~ 为了 A 而 B
+^ 283
+> 为了 A 而 B is "to do B for the sake of A": 为了梦想而努力. It sounds formal and strong.
+> Instruments have their own verbs: 弹钢琴 (press), 拉琴 (bow), 吹 (blow).
++ For a goal | 为了健康而运动
++ Piano | 弹钢琴
++ Become | 成为画家
+* 钢琴 琴 弹 拉 吹 歌声 听众 成为 吸引 有着 力气 实在 普遍
+= 他为了成为钢琴家而每天练习。 | He practises every day to become a pianist.
+= 她的歌声吸引了很多听众。 | Her singing attracted many listeners.
+= 这个小城有着很长的历史。 | This little town has a long history.
+小林: 你弹钢琴弹了多少年了？ | How many years have you played the piano?
+王月: 十来年了。小时候我想成为钢琴家。 | About ten. As a child I wanted to become a pianist.
+小林: 现在呢？ | And now?
+王月: 现在不是为了比赛而弹，而是因为实在喜欢。 | Now I don’t play for competitions. I just really like it.
+小林: 你弹琴的时候，我们都被吸引了。 | When you play, we’re all drawn in.
+? 他为了家人 ___ 努力工作。 | He works hard for his family. | 而 / 却 / 并 / 与
+? 她会 ___ 钢琴。 | She can play the piano. | 弹 / 拉 / 吹 / 推
+! 听众 are people who… | listen / sing / play / write
+% I want to become a doctor. | 我想成为医生。 / 我想认识医生。 / 我想去看医生。 / 我想找一位医生。
+
+# any-book | Any book you like | Talk about each one, any one and this one.
+~ 任何 + noun + 都; 各; 此
+^ 246
+> 任何 means "any (at all)" and pairs with 都 or 也: 任何人都可以参加.
+> 各 is "each, all the different": 各国. 各位 is a polite "everyone". 此 is the written 这: 此书.
++ Any | 任何时候都行
++ Each | 各国的学生
++ Written "this" | 此地
+* 任何 各 各位 此 此次 小说 杂志 篇 文章 文字 读者 推出 图 图片
+= 任何问题都可以问我。 | You can ask me any question.
+= 各位读者，此书下个月推出。 | Dear readers, this book will come out next month.
+= 这篇文章的文字简单，图片也很多。 | The language of this article is simple, and it has many pictures.
+大明: 你在看什么？ | What are you reading?
+小林: 一本小说，是上个月刚推出的。 | A novel. It only came out last month.
+大明: 有图片吗？我看不懂太难的文字。 | Does it have pictures? I can’t read hard texts.
+小林: 没有，不过任何人都看得懂。先看看这篇介绍吧。 | No, but anyone can understand it. Read this introduction first.
+大明: 好。我以前只看杂志上的小文章。 | OK. I’ve only read short magazine articles before.
+? ___ 人都可以参加这次活动。 | Anyone can take part in this event. | 任何 / 各位 / 此次 / 部分
+? 我写了一 ___ 文章。 | I wrote an article. | 篇 / 幅 / 座 / 台
+! 各位 is used to… | address a group politely / count people / name one person / say goodbye
+% I read this novel twice. | 我把这本小说看了两遍。 / 我写了两本小说。 / 我买了两本小说。 / 我想再看一本小说。
+
+# besides | News on the internet | Add one more fact.
+~ A，此外 B
+^ 264
+> 此外 means "besides, in addition" and opens a new sentence. It is more formal than 还有.
+> 转发 is to forward a message, 发送 to send, 短信 a text message.
++ Besides | 此外，还要带护照
++ Forward | 转发消息
++ Look up | 查找信息
+* 此外 互联网 网页 网址 信息 消息 发出 发送 转发 查找 获取 短信 通知 表现 另外
+= 我们可以在互联网上查找信息。 | We can look up information on the internet.
+= 请把这个网址转发给同学们。 | Please forward this web address to your classmates.
+= 通知上说明天开会，此外，每个人都要带笔记本。 | The notice says there’s a meeting tomorrow. Besides, everyone must bring a notebook.
+小张: 你看见公司发出的通知了吗？ | Have you seen the company’s notice?
+小林: 没有，什么消息？ | No, what’s the news?
+小张: 下周一不上班。此外，周五可以早走两个小时。 | No work next Monday. Besides, on Friday we can leave two hours early.
+小林: 真的？快把短信转发给我看看！ | Really? Quick, forward me the message!
+小张: 网页上也有，我把网址发给你。 | It’s on the web page too. I’ll send you the address.
+? 这儿风景好， ___ ，吃的也很便宜。 | The scenery is nice here. Besides, the food is cheap. | 此外 / 否则 / 然而 / 于是
+? 我给他 ___ 了一条短信。 | I sent him a text message. | 发送 / 查找 / 获取 / 通知
+! 网友 is a friend you know… | online / from school / from work / from childhood
+% Please forward this message to me. | 请把这个消息转发给我。 / 请帮我查找这个消息。 / 请别告诉我这个消息。 / 我把消息发送给你了。
+
+# take-phones | Life with technology | Take one thing as an example.
+~ 拿 + noun + 来说
+^ 280
+> 拿…来说 picks an example to prove a point: 拿我来说 ("take me, for instance").
+> 按 is to press. 流行 is "popular, in fashion".
++ Take me | 拿我来说
++ Popular | 很流行的歌
++ Press | 按一下
+* 技术 科技 视频 播放 使用 流行 广告 普通 按 加上 数字 收听 从中 说法 改 改变
+= 科技改变了我们的生活，拿手机来说，人人都离不开它。 | Technology has changed our lives. Take phones: nobody can do without one.
+= 按一下这里，就可以播放视频。 | Press here to play the video.
+= 现在很多广告都做得很有意思。 | Many adverts are fun these days.
+大明: 你觉得科技对生活的影响大吗？ | Do you think technology affects our lives much?
+王月: 当然大。拿我来说，每天都要用手机看视频、听音乐。 | Of course. Take me: I watch videos and listen to music on my phone every day.
+大明: 我收听中文节目，从中学到了很多。 | I listen to Chinese programmes and learn a lot from them.
+王月: 对，不过视频里的广告太多了。 | Yes, but the videos have too many adverts.
+大明: 按这儿就能关上，技术真方便！ | Press here and they close. Handy technology!
+? 拿吃饭 ___ ，北方人爱吃面。 | Take food: northerners like noodles. | 来说 / 来了 / 看来 / 起来
+? 这首歌现在非常 ___ 。 | This song is very popular now. | 流行 / 使用 / 播放 / 收听
+! How do you start a video? | 播放 / 收听 / 广告 / 数字
+% Take Beijing, for example: the winter is very cold. | 拿北京来说，冬天很冷。 / 北京说冬天很冷。 / 跟北京相比，冬天很冷。 / 来北京以后，冬天很冷。
+
+# used-for | What is it for? | Say what something is used for or called.
+~ A 用来 + verb; A 叫作 B
+> 用来 is followed by a verb: 这个用来装水. 用于 is the written form: 用于学习.
+> 叫作 is "is called": 这种茶叫作红茶. 分为 is "is divided into": 分为三种.
++ Used to | 用来写字
++ Is called | 叫作红茶
++ Divided into | 分为两部分
+* 用来 用于 便于 叫作 分为 日常 现有 主意 桶 推 抱 省 相同 直接 做法
+= 这个大桶是用来装水的。 | This big bucket is for holding water.
+= 中国的茶分为很多种，这种叫作绿茶。 | Chinese tea comes in many kinds. This one is called green tea.
+= 大字便于老人阅读。 | Big print makes reading easier for older people.
+小林: 你抱着一个大箱子，里面是什么？ | You’re carrying a big box. What’s in it?
+大明: 旧瓶子。我想用来装日常的小东西。 | Old bottles. I want to use them for everyday bits and pieces.
+小林: 这个主意不错，又省钱又方便。 | Nice idea. It saves money and it’s handy.
+大明: 我把它们分为大小两种，相同的放在一起。 | I sort them into big and small and put the same kinds together.
+小林: 我帮你开门，你直接推进去吧。 | I’ll get the door. Just push it straight in.
+? 这个盒子是 ___ 放眼镜的。 | This box is for keeping glasses in. | 用来 / 从来 / 本来 / 原来
+? 这本书 ___ 三个部分。 | This book is divided into three parts. | 分为 / 叫作 / 便于 / 相同
+! 省钱 means to… | save money / lose money / spend money / borrow money
+% What is this used for? | 这个是用来做什么的？ / 这个是谁做的？ / 这个是从哪儿来的？ / 这个叫作什么？
+
+# wait-until | The big opening | Say that something must happen first.
+~ 等到 A，再 / 才 B
+> 等到 is "by the time, not until": 等到放假再说. 再 looks ahead, 才 looks back.
+> 举行 goes with formal events, 举办 with activities someone organises.
++ Not until, ahead | 等到明天再去
++ Not until, past | 等到十点才来
++ Hold | 举行晚会
+* 等到 举行 举办 邀请 正式 接受 进入 到来 丰富 人数 趟 早晨 期 表 时间表
+= 等到人数够了，我们再开始。 | We’ll start once there are enough people.
+= 学校每年都举办丰富的活动。 | The school runs a rich range of activities every year.
+= 他高兴地接受了我们的邀请。 | He happily accepted our invitation.
+经理: 晚会的时间表做好了吗？ | Is the schedule for the party ready?
+小张: 做好了，晚上七点正式开始。 | Yes. It formally starts at seven.
+经理: 客人都邀请了吗？ | Have all the guests been invited?
+小张: 都邀请了，等到人数定了，我再去订座位。 | Yes. I’ll book seats once the numbers are fixed.
+经理: 辛苦了，早晨还让你跑了一趟。 | Thanks for your hard work. I even had you make a trip this morning.
+? 别着急，等到他来了 ___ 说。 | Don’t worry. We’ll talk when he gets here. | 再 / 才 / 又 / 却
+? 学校下个月 ___ 运动会。 | The school is holding a sports day next month. | 举行 / 接受 / 进入 / 到来
+! 邀请 means to… | invite / accept / refuse / cancel
+% He made two trips to the bank. | 他去了两趟银行。 / 他在银行等了两天。 / 他找到了两家银行。 / 他两天没去银行。
+
+# review-arts | Review: arts and media | Use the patterns of this unit together.
+~ 甚至, 为了…而, 任何…都, 此外, 拿…来说
+> Adding: 此外 (a new point), 甚至 (the strongest point). Example: 拿…来说. Purpose: 为了…而.
+> Written words of this unit and their spoken partners: 此 = 这, 观看 = 看, 使用 = 用, 获取 = 得到.
++ New point | 此外
++ Strongest point | 甚至
++ Example | 拿我来说
+* 干活儿 顺序 老是 办事
+= 他老是忙着干活儿，甚至没时间看电视。 | He’s always busy working and doesn’t even have time for TV.
+= 任何人办事都要按顺序来。 | Anyone doing business here must take their turn.
+= 她为了演好这个作品而看了很多书。 | She read many books to perform this piece well.
+王月: 你最近老是在看视频。 | You’re always watching videos lately.
+大明: 我是为了学中文而看的。拿这个电视剧来说，每一句我都学。 | I do it to learn Chinese. Take this drama: I study every line.
+王月: 有用吗？ | Does it work?
+大明: 有用，我甚至能听懂京剧了！此外，我还认识了很多网友。 | Yes. I can even understand Peking opera! Besides, I’ve made many friends online.
+王月: 真棒！任何事情，坚持下去都会成功。 | Brilliant! Anything will succeed if you keep at it.
+? 他累得 ___ 站不起来了。 | He was so tired he couldn’t even stand up. | 甚至 / 此外 / 任何 / 此次
+? ___ 我来说，我每天都走路上班。 | Take me: I walk to work every day. | 拿 / 把 / 按 / 由
+? ___ 时候你都可以给我打电话。 | You can call me any time. | 任何 / 各位 / 有些 / 此次
+% He practises hard for the competition. | 他为了比赛而努力练习。 / 他因为练习而没去比赛。 / 他甚至没参加比赛。 / 他等到比赛才练习。
+
+@ our-world | Our world | Discuss nature, science, society and life
+
+# no-matter | Life on earth | Say that something is always true.
+~ 无论 A，都 / 也 B
+^ 329
+> 无论 is a more formal 不管. It too needs a question word or a choice: 无论大小, 无论在哪儿.
+> 熊 is a bear, 老虎 a tiger. 少见 is "rare".
++ Whoever | 无论是谁
++ Big or small | 无论大小
++ Rare | 少见的动物
+* 无论 地球 海洋 森林 树林 植物 土 空气 熊 老虎 叶子 星星 少见
+= 无论动物还是植物，都离不开水和空气。 | Animals and plants alike can’t live without water and air.
+= 森林里有熊和老虎。 | There are bears and tigers in the forest.
+= 地球上大部分地方是海洋。 | Most of the earth is ocean.
+小林: 山里的空气真新鲜！ | The mountain air is so fresh!
+大明: 你看，天上那么多星星，城市里很少见。 | Look at all the stars. You rarely see that in the city.
+小林: 听说这片森林里有很多少见的植物。 | I hear there are many rare plants in this forest.
+大明: 有没有老虎？我有点儿怕。 | Are there any tigers? I’m a bit scared.
+小林: 没有！无论什么动物，看见人都会先跑。 | No! Any animal would run when it saw people.
+? ___ 刮风还是下雨，他都去跑步。 | Come wind or rain, he goes running. | 无论 / 既然 / 即使 / 由于
+? 秋天到了，树上的 ___ 都掉了。 | Autumn is here and the leaves have all fallen. | 叶子 / 星星 / 空气 / 森林
+! Where do fish of the sea live? | 海洋 / 树林 / 星星 / 土
+% The air here is very fresh. | 这里的空气很新鲜。 / 这里的植物很少见。 / 这里没有空气。 / 这里的叶子很绿。
+
+# protect-it | Save water, save trees | React in a conversation and call for action.
+~ 啊 / 嗯，…
+^ 267
+> 嗯 is "mm, yes" and shows you agree or are thinking. 啊 shows surprise or sudden understanding.
+> 能够 is a formal 能. 不必 is "no need to".
++ Agreeing | 嗯，你说得对
++ Realising | 啊，原来是你
++ No need | 不必担心
+* 嗯 环保 污染 保护 节约 缺 缺少 剩 能够 不必 全球 远离 闻 少量 千万
+= 嗯，我们应该一起保护环境。 | Mm, we should protect the environment together.
+= 啊，原来这条河以前污染得这么严重！ | Oh, so this river used to be that polluted!
+= 世界上很多地方都缺水，请节约用水。 | Many places in the world lack water. Please save water.
+王月: 剩这么多菜，太浪费了。 | So much food left over. What a waste.
+大明: 啊，对不起，我点得太多了。 | Oh, sorry, I ordered too much.
+王月: 不必道歉，把剩的菜带回家就行。 | No need to apologise. Just take the leftovers home.
+大明: 嗯，节约也是环保。我还自己带了筷子呢。 | Mm, saving is green too. I even brought my own chopsticks.
+王月: 你真棒！每个人都能够为保护地球做点儿事。 | Well done! Everyone can do something to protect the earth.
+? ___ ，我知道了，谢谢。 | Mm, I see. Thanks. | 嗯 / 吗 / 吧 / 呢
+? 你 ___ 担心，我会照顾好自己。 | You needn’t worry. I’ll take care of myself. | 不必 / 能够 / 缺少 / 远离
+! 剩菜 is food that is… | left over / very fresh / still cooking / too salty
+% We must protect the environment. | 我们必须保护环境。 / 我们必须远离环境。 / 环境污染了我们。 / 我们不必保护环境。
+
+# research-shows | What research shows | Report facts with care.
+~ 通过 + noun，…; 研究 / 调查 + 证明
+> 通过 plus a noun is "through, by means of": 通过学习，我明白了.
+> 分 facts from guesses: 研究证明 ("research proves"), 可能 ("may"), 大概 ("probably").
++ By means of | 通过研究
++ Research proves | 研究证明
++ Same and different | 相同，区别
+* 科学 研究 调查 证明 错误 标准 准确 准 判断 整个 区别 特点 进行 情况 项
+= 研究证明，运动能够改变心情。 | Research shows that exercise can change your mood.
+= 通过调查，我们发现了一个新的问题。 | Through our survey we discovered a new problem.
+= 这两种植物的区别在哪里？ | What is the difference between these two plants?
+小林: 你的研究进行得怎么样了？ | How’s your research going?
+王月: 我们调查了五百个学生，正在整理数字。 | We surveyed 500 students and are sorting the numbers.
+小林: 发现了什么特点？ | What patterns did you find?
+王月: 睡得好的学生成绩更好。不过还不能判断这是不是原因。 | Students who sleep well do better. But we can’t yet tell if that’s the cause.
+小林: 对，科学要准确，不能错误地下判断。 | Right. Science must be accurate. You can’t jump to wrong conclusions.
+? ___ 这次调查，我们了解了很多情况。 | Through this survey we learned a lot. | 通过 / 经常 / 超过 / 难道
+? 这个答案不 ___ ，请再查一下。 | This answer isn’t accurate. Please check again. | 准确 / 特点 / 整个 / 科学
+! 区别 is about what is… | different / the same / new / important
+% Science has changed the world. | 科学改变了世界。 / 世界改变了科学。 / 科学研究世界。 / 世界需要科学。
+
+# changing-society | A changing society | Compare then and now, many and few.
+~ 从此; 今后; 相反
+> 从此 is "from then on", 今后 "from now on". 相反 is "on the contrary".
+> 大多数 is "the great majority", 少数 "a minority". 大大 before a verb is "greatly".
++ From then on | 从此，他不再吸烟
++ From now on | 今后要小心
++ Greatly | 大大提高
+* 社会 增长 世纪 今后 从此 相反 多数 少数 民族 区 国际 大大 目前
+= 这个世纪，人们的生活水平大大提高了。 | This century people’s standard of living has risen greatly.
+= 多数人同意，只有少数人反对。 | The majority agree, only a few are against.
+= 目前的情况跟我们想的相反。 | The present situation is the opposite of what we thought.
+大明: 中国有多少个民族？ | How many ethnic groups does China have?
+王月: 五十六个。你去过少数民族住的地方吗？ | Fifty-six. Have you been where the minorities live?
+大明: 去过。那个地区以前很不方便，目前经济增长很快。 | Yes. Life there used to be hard. Now its economy is growing fast.
+王月: 对，社会变化真大。 | Yes, society is changing so much.
+大明: 从此我就对这些民族的文化很感兴趣，今后还想再去。 | Ever since, I’ve been interested in their cultures. I want to go again.
+? 他不但没生气， ___ 还笑了。 | Far from being angry, he laughed. | 相反 / 从此 / 今后 / 目前
+? 经过练习，他的水平 ___ 提高了。 | With practice his level rose greatly. | 大大 / 多数 / 情况 / 社会
+! 五十六个民族 are 56… | ethnic groups / countries / cities / languages
+% From now on I’ll get up early. | 今后我要早起。 / 从此他早起了。 / 目前我起得很早。 / 以前我起得很早。
+
+# rules | Rules and duties | Say what must or must not be done.
+~ 按照 + rule; 禁止 / 允许 + verb
+> 按照 or 按 is "according to": 按照规定.
+> 禁止 is on signs: 禁止吸烟. 允许 is "to allow": 这里不允许拍照.
++ According to | 按照法律
++ Forbidden | 禁止停车
++ Allowed | 允许参观
+* 法律 法 按照 禁止 允许 责任 危险 交 指 指出 引起 管理 院长 全部
+= 按照规定，这里禁止吸烟。 | Under the rules, smoking is forbidden here.
+= 保护孩子的安全是我们的责任。 | Keeping children safe is our responsibility.
+= 老师指出了我作业里的全部错误。 | The teacher pointed out all the mistakes in my homework.
+小张: 先生，这里不允许停车。 | Sir, you can’t park here.
+大明: 对不起，我没看见。会引起什么问题吗？ | Sorry, I didn’t see. Does it cause a problem?
+小张: 这是医院的出口，停在这儿很危险。 | This is the hospital exit. It’s dangerous to park here.
+大明: 我马上开走。要交钱吗？ | I’ll move right away. Do I have to pay?
+小张: 按照规定要交五十块，不过你是第一次，下次注意吧。 | Under the rules it’s 50 kuai, but it’s your first time. Be careful next time.
+? 这里 ___ 拍照，请关上相机。 | No photos here. Please turn off your camera. | 禁止 / 允许 / 引起 / 指出
+? ___ 老师的要求，我们每天写日记。 | As the teacher asks, we write a diary every day. | 按照 / 随着 / 对于 / 由于
+! 允许 is the opposite of… | 禁止 / 责任 / 管理 / 法律
+% This is my responsibility. | 这是我的责任。 / 这不允许我做。 / 这是我的危险。 / 这是法律规定的。
+
+# whether-or-not | What do you think? | Ask and state opinions formally.
+~ 是否 / 能否 + verb
+> 是否 is the written 是不是, 能否 the written 能不能. They stand before the verb: 你是否同意?
+> 随便 is "as you like"; careful, it can also sound careless.
++ Whether | 他是否知道
++ Can you | 能否再说一次
++ As you like | 随便坐
+* 是否 能否 肯定 看法 想法 谈 提 提到 理解 复杂 关键 随便 再说 基本 基本上
+= 请大家谈谈自己的看法。 | Please, everyone, share your views.
+= 我不知道他是否理解我的想法。 | I don’t know whether he understands my idea.
+= 这个问题很复杂，关键是没有时间。 | The matter is complicated. The key point is that there’s no time.
+经理: 能否谈一谈你的想法？ | Could you tell us your thoughts?
+小王: 我基本上同意。刚才小张提到的问题，我也想过。 | I basically agree. I’ve also thought about the point Xiao Zhang raised.
+经理: 你觉得关键在哪儿？ | What do you see as the key?
+小王: 关键是顾客是否喜欢。再说，价格也有点儿高。 | Whether customers like it. Besides, the price is a bit high.
+经理: 你说得对，我们再商量一下。 | You’re right. Let’s discuss it more.
+? 请问您 ___ 有时间？ | May I ask whether you have time? | 是否 / 否则 / 肯定 / 关键
+? 我们 ___ 完成了工作，只剩一点儿了。 | We’ve basically finished the work. Only a little is left. | 基本上 / 再说 / 随便 / 提到
+! 随便坐 means… | Sit anywhere. / Don’t sit down. / Sit properly. / Sit here.
+% He will certainly come. | 他肯定会来。 / 他是否会来？ / 他能否来？ / 他也许会来。
+
+# worth-it | A life worth living | Say what is worth doing.
+~ 值得 + verb; 值
+> 值得 is "to be worth, to deserve" and takes a verb: 值得看, 值得我们学习.
+> 错过 is "to miss a chance": 错过机会.
++ Worth doing | 值得一看
++ Worth the money | 很值
++ Miss | 错过机会
+* 人生 值得 值 同样 面对 无法 积极 积累 错过 取得 活 心 爱心 重视 加强
+= 这本书值得一读。 | This book is worth reading.
+= 面对困难的时候，要有积极的态度。 | When facing difficulties, have a positive attitude.
+= 错过的时间无法再回来。 | Missed time can never come back.
+小林: 你觉得怎么样的人生是成功的？ | What makes a life a success, do you think?
+大明: 对我来说，不是赚多少钱，而是活得开心。 | For me, it’s not how much you earn but living happily.
+小林: 我同意。有爱心、能帮助别人，同样值得重视。 | I agree. A kind heart and helping others deserve just as much attention.
+大明: 对，还要积极面对每一天，别错过机会。 | Yes, and face each day positively and don’t miss your chances.
+小林: 经验也要慢慢积累，不能急。 | And experience builds up slowly. You can’t rush it.
+? 这个地方很美， ___ 一去。 | This place is beautiful. It’s worth a visit. | 值得 / 同样 / 无法 / 取得
+? 他睡过头，___ 了火车。 | He overslept and missed the train. | 错过 / 取得 / 面对 / 积累
+! 有爱心的人 is someone who is… | kind / rich / clever / famous
+% She achieved good results. | 她取得了好成绩。 / 她错过了好成绩。 / 她无法取得好成绩。 / 她不重视成绩。
+
+# all-at-once | A busy, full life | Join two things that happen together.
+~ A，同时 B; 一切
+> 同时 is "at the same time": 他是学生，同时也是作家. 接着 is "then, right after".
+> 一切 is "everything" and pairs with 都: 一切都好.
++ At the same time | 工作，同时学习
++ Right after | 接着说
++ Everything | 一切顺利
+* 同时 一切 接着 专门 打工 不便 熟悉 喊 单位 公共 道 流 之中 举 待 排 末
+= 他是学生，同时也在饭馆打工。 | He is a student and at the same time works in a restaurant.
+= 刚来的时候我什么都不熟悉，现在一切都好了。 | At first I knew nothing here. Now everything is fine.
+= 他看了看我，接着又低头写了起来。 | He looked at me, then went back to his writing.
+妈妈: 你一个人在外地，生活有什么不便吗？ | You’re alone in another city. Is anything difficult?
+大明: 刚开始有，现在一切都熟悉了。 | At first, yes. Now I know my way around.
+妈妈: 公共汽车方便吗？ | Are the buses convenient?
+大明: 方便。我在学习，同时周末还打工。 | Yes. I’m studying and working at weekends at the same time.
+妈妈: 别太累了。月末我专门做几道你爱吃的菜，等你回来！ | Don’t overdo it. At the end of the month I’ll specially cook some of your favourite dishes!
+? 她是医生， ___ 也是两个孩子的妈妈。 | She is a doctor and at the same time a mother of two. | 同时 / 接着 / 专门 / 一切
+? 请大家 ___ 手回答问题。 | Please raise your hand to answer. | 举 / 喊 / 流 / 排
+! 一切顺利 is a wish that… | everything goes well / you get rich / you arrive late / you sleep well
+% I came specially to see you. | 我专门来看你。 / 我顺便来看你。 / 我没时间看你。 / 我接着去看你。
+
+# review-world | Review: HSK 4 | Use the patterns of the whole level.
+~ 既然, 即使, 无论, 尽管, 否则, 因此
+> Conditions: 既然 (a known fact), 即使 (even if), 无论 / 不管 (no matter), 要是 (if), 否则 (or else).
+> Contrast and result: 尽管…但是, 却, 然而; 由于…因此, 于是.
++ Known fact | 既然来了
++ Even if | 即使很难
++ No matter | 无论多远
+* 巧 总结 实际上 多样
+= 尽管汉字很多，但是我们从来没放弃过。 | Although there are many characters, we have never given up.
+= 无论遇到什么困难，她都很积极。 | Whatever difficulties she meets, she stays positive.
+= 既然学到了这里，就继续学下去吧！ | Since you’ve come this far, keep going!
+大明: 真巧，在这儿见到你！你也来买书？ | What a coincidence, meeting you here! Are you buying books too?
+小林: 对，我想总结一下这个学期学的东西。 | Yes, I want to go over what we learned this term.
+大明: 尽管学了很多，但是有的词我还是用不好。 | I’ve learned a lot, but there are still words I can’t use well.
+小林: 实际上，大家都一样。即使忘了，再复习就是了。 | Actually, it’s the same for everyone. Even if you forget, just review.
+大明: 嗯，无论多难，我都要学下去！ | Mm, however hard it is, I’ll keep learning!
+? ___ 你决定了，我就支持你。 | Since you’ve decided, I’ll support you. | 既然 / 即使 / 无论 / 尽管
+? 快点儿起床， ___ 又要迟到了。 | Get up quickly, or you’ll be late again. | 否则 / 因此 / 于是 / 然而
+? ___ 明天下不下雨，我们都去。 | We’re going tomorrow whether it rains or not. | 无论 / 即使 / 要是 / 由于
+% Even if it’s difficult, I won’t give up. | 即使很难，我也不会放弃。 / 因为很难，所以我放弃了。 / 要是很难，我就放弃。 / 尽管不难，我还是放弃了。

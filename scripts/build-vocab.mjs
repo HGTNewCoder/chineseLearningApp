@@ -497,6 +497,24 @@ const OVERRIDES = {
   东方: { pinyin: 'dōng fāng', english: 'the East' },
   名人: { pinyin: 'míng rén', english: 'famous person' },
   感冒: { pinyin: 'gǎn mào', english: 'to catch a cold; a cold' },
+  窗: { pinyin: 'chuāng', english: 'window' },
+  袋子: { pinyin: 'dài zi', english: 'bag; sack' },
+  动车: { pinyin: 'dòng chē', english: 'high-speed train; bullet train' },
+  换乘: { pinyin: 'huàn chéng', english: 'to change (trains, buses)' },
+  聚餐: { pinyin: 'jù cān', english: 'to have a meal together' },
+  入住: { pinyin: 'rù zhù', english: 'to check in (at a hotel); to move in' },
+  扫码: { pinyin: 'sǎo mǎ', english: 'to scan a code' },
+  身: { pinyin: 'shēn', english: 'body; (measure word for a set of clothes)' },
+  使馆: { pinyin: 'shǐ guǎn', english: 'embassy' },
+  售票员: { pinyin: 'shòu piào yuán', english: 'ticket seller; conductor' },
+  头痛: { pinyin: 'tóu tòng', english: 'headache; to have a headache' },
+  网购: { pinyin: 'wǎng gòu', english: 'to shop online' },
+  味: { pinyin: 'wèi', english: 'taste; smell' },
+  线上: { pinyin: 'xiàn shàng', english: 'online' },
+  线下: { pinyin: 'xiàn xià', english: 'offline; in person' },
+  纸巾: { pinyin: 'zhǐ jīn', english: 'paper towel; tissue' },
+  转发: { pinyin: 'zhuǎn fā', english: 'to forward (a message); to repost' },
+  自习: { pinyin: 'zì xí', english: 'to study by oneself' },
   冰激凌: { pinyin: 'bīng jī líng', english: 'ice cream' },
   电子书: { pinyin: 'diàn zǐ shū', english: 'e-book' },
   红绿灯: { pinyin: 'hóng lǜ dēng', english: 'traffic lights' },
@@ -534,7 +552,7 @@ async function fetchLevel(path) {
 
 // Phrases of the official HSK 1 list (chinesetest.cn/syllabus) that the source leaves out. They go last,
 // so the lessons before them keep their words.
-const MISSING = { 1: ['你好', '一下', '这个', '那个', '哪个', '没事'], 3: ['冰激凌', '电子书', '红绿灯', '检票'] };
+const MISSING = { 1: ['你好', '一下', '这个', '那个', '哪个', '没事'], 3: ['冰激凌', '电子书', '红绿灯', '检票'], 4: ['窗', '袋子', '动车', '换乘', '聚餐', '入住', '扫码', '身', '使馆', '售票员', '头痛', '网购', '味', '线上', '线下', '纸巾', '转发', '自习'] };
 
 const seen = new Set();
 const skipped = [];

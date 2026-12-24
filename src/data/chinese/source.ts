@@ -18,7 +18,10 @@ import { WORD_NOTES, type WordNote } from './words';
  * The whole Chinese course as it is written: HSK 1 and 2 in TypeScript, higher levels in text files.
  * Only tests and scripts/build-course.mjs import this. The app loads what the script writes.
  */
-export const TEXT_LEVELS: { level: number; name: string }[] = [{ level: 3, name: 'HSK 3' }];
+export const TEXT_LEVELS: { level: number; name: string }[] = [
+  { level: 3, name: 'HSK 3' },
+  { level: 4, name: 'HSK 4' },
+];
 
 const read = (name: string) => readFileSync(join(process.cwd(), 'src/data/chinese', name), 'utf8');
 const known = new Set([...Object.keys({ ...hsk1, ...hsk2 }), '没', '杯']);
