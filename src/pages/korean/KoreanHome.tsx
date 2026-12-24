@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { GoalCard, greeting, Tiles } from '../../components/HomeParts';
 import { Icon } from '../../components/Icon';
-import { CourseList } from '../../components/korean/CourseList';
+import { CourseList } from '../../components/CourseList';
 import { learnedIn, nextUnit, UnitList } from '../../components/korean/UnitList';
 import { bestStreak } from '../../lib/dashboard';
 import { HANGUL_UNITS } from '../../lib/hangul';
-import { COURSE_LESSONS, lessonDone, nextLesson } from '../../lib/koreanCourse';
+import { lessonDone, lessonLabel, nextLesson } from '../../lib/course';
+import { COURSE_LESSONS, KOREAN_COURSE } from '../../lib/koreanCourse';
 import { forLanguage } from '../../lib/language';
-import { lessonLabel } from './CourseLesson';
 import { isDue } from '../../lib/srs';
 import { currentStreak, dayKey } from '../../lib/streak';
 import { useProgress } from '../../state/ProgressContext';
@@ -27,7 +27,7 @@ export function KoreanHomePage() {
     HANGUL_UNITS.filter((u) => learnedIn(state.srs, u) >= u.items.length).length +
     COURSE_LESSONS.filter((l) => lessonDone(state.srs, l)).length;
   const total = HANGUL_UNITS.length + COURSE_LESSONS.length;
-  const lesson = unit ? undefined : nextLesson(state.srs);
+  const lesson = unit ? undefined : nextLesson(KOREAN_COURSE, state.srs);
   const isNew = cards.length === 0;
 
   return (
@@ -72,9 +72,9 @@ export function KoreanHomePage() {
           </article>
         ) : lesson ? (
           <article className="card continue">
-            <Tiles chars={[...lesson.words.map((w) => w.ko).filter((ko) => [...ko].length <= 2), '한', '국', '어'].slice(0, 3)} lang="ko" />
+            <Tiles chars={[...lesson.words.map((w) => w.text).filter((ko) => [...ko].length <= 2), '한', '국', '어'].slice(0, 3)} lang="ko" />
             <div className="continue__body">
-              <p className="eyebrow">Beginner Korean · {lessonLabel(lesson)}</p>
+              <p className="eyebrow">Beginner Korean · {lessonLabel(KOREAN_COURSE, lesson)}</p>
               <h2>{lesson.title}</h2>
               <p className="muted small" lang="ko">
                 {lesson.pattern}
@@ -109,7 +109,7 @@ export function KoreanHomePage() {
           <b>{due}</b>
           Due for review
         </Link>
-        <Link to="/ko/chart" className="card stat">
+        <Link to="/ko/vocabulary" className="card stat">
           <b>{cards.length}</b>
           Letters and words learned
         </Link>
@@ -127,7 +127,7 @@ export function KoreanHomePage() {
           See all lessons
         </Link>
       </div>
-      {unit ? <UnitList cards={state.srs} /> : <CourseList cards={state.srs} />}
+      {unit ? <UnitList cards={state.srs} /> : <CourseList course={KOREAN_COURSE} cards={state.srs} />}
     </section>
   );
 }

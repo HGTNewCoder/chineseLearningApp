@@ -1,6 +1,9 @@
-// Generates the vocabulary from HSK 2.0 levels 1–6 (run once; output is committed):
+// Generates the vocabulary from the HSK 3.0 syllabus (published November 2025, in force July 2026).
+// Run once; output is committed:
 //   src/data/lessons.json     lesson index (ids, titles, word ids), bundled with the app
-//   public/vocab/hsk<N>.json  full word details per level, fetched on demand
+//   src/data/hsk1-words.json  pinyin and meaning of HSK 1 words, bundled with the Chinese course
+//   src/data/legacy-words.json  HSK 2.0 words the new syllabus dropped, so learned cards keep working
+//   public/vocab/hsk<N>.json  full word details per level, fetched on demand (7 = HSK 7–9, 0 = dropped words)
 // Source: https://github.com/drkameleon/complete-hsk-vocabulary (MIT; meanings from CC-CEDICT, CC BY-SA 4.0).
 // Usage: npm run vocab
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -11,8 +14,10 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const charDataDir = dirname(require.resolve('hanzi-writer-data/package.json'));
-const SOURCE = 'https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive/old';
-const LEVELS = [1, 2, 3, 4, 5, 6];
+const SOURCE = 'https://raw.githubusercontent.com/drkameleon/complete-hsk-vocabulary/main/wordlists/exclusive';
+const LEVELS = [1, 2, 3, 4, 5, 6, 7];
+const OLD_LEVELS = [1, 2, 3, 4, 5, 6];
+const levelName = (level) => (level === 7 ? 'HSK 7–9' : `HSK ${level}`);
 const LESSON_SIZE = 10;
 
 const UNUSABLE = /^(surname|(old )?variant of|see |used in|also pr\.|\(old\)|\((slang|Tw|dialect|literary|onom\.|coll\.|military)\))|\(archaic\)|\bsurname\b/i;
@@ -49,8 +54,6 @@ const OVERRIDES = {
   为: { pinyin: 'wèi', english: 'for; because of' },
   长: { pinyin: 'cháng', english: 'long' },
   别: { english: "don't; other" },
-  次: { english: '(measure word: times)' },
-  张: { english: '(measure word for flat things); sheet' },
   也: { english: 'also; too' },
   就: { english: 'then; just; at once' },
   些: { english: 'some; a few' },
@@ -59,18 +62,360 @@ const OVERRIDES = {
   妻子: { pinyin: 'qī zi', english: 'wife' },
   一起: { english: 'together' },
   大家: { english: 'everyone' },
+  // HSK 1
+  说: { pinyin: 'shuō', english: 'to speak; to say' },
+  还: { pinyin: 'hái', english: 'still; also' },
+  都: { pinyin: 'dōu', english: 'all; both' },
+  要: { pinyin: 'yào', english: 'to want; to need; going to' },
+  会: { pinyin: 'huì', english: 'can (a learned skill); will' },
+  能: { pinyin: 'néng', english: 'can; to be able to' },
+  可以: { english: 'can; may' },
+  对: { pinyin: 'duì', english: 'right; correct; towards' },
+  到: { english: 'to arrive; to; until' },
+  很: { english: 'very' },
+  想: { english: 'to want to; to think; to miss' },
+  给: { pinyin: 'gěi', english: 'to give; to; for' },
+  点: { english: "o'clock; a little; to order (food)" },
+  多: { english: 'many; much; how (old, big…)' },
+  两: { english: 'two (of something)' },
+  天: { english: 'day; sky' },
+  只: { pinyin: 'zhī', english: '(measure word for animals)' },
+  后: { pinyin: 'hòu', english: 'behind; after' },
+  前: { english: 'front; before; ago' },
+  爱: { english: 'to love; to like doing' },
+  觉得: { english: 'to think; to feel' },
+  月: { english: 'month; moon' },
+  见: { pinyin: 'jiàn', english: 'to see; to meet' },
+  车: { pinyin: 'chē', english: 'car; vehicle' },
+  非常: { english: 'very; extremely' },
+  开: { english: 'to open; to turn on; to drive' },
+  叫: { english: 'to be called; to call; to shout' },
+  钱: { english: 'money' },
+  东西: { pinyin: 'dōng xi', english: 'thing; stuff' },
+  岁: { english: 'years old' },
+  件: { english: '(measure word for clothes and matters)' },
+  这里: { pinyin: 'zhè lǐ', english: 'here' },
+  那里: { pinyin: 'nà lǐ', english: 'there' },
+  哪里: { pinyin: 'nǎ lǐ', english: 'where' },
+  女: { pinyin: 'nǚ', english: 'female; woman' },
+  男: { english: 'male; man' },
+  分: { pinyin: 'fēn', english: 'minute; point; 1/100 yuan' },
+  日: { english: 'day; date; sun' },
+  玩: { english: 'to play; to have fun' },
+  正在: { english: '(doing something) right now' },
+  们: { english: '(plural ending for people)' },
+  睡: { english: 'to sleep' },
+  块: { english: 'yuan (spoken); piece' },
+  外: { english: 'outside; foreign' },
+  多少: { pinyin: 'duō shao', english: 'how many; how much' },
+  哪: { pinyin: 'nǎ', english: 'which' },
+  先生: { pinyin: 'xiān sheng', english: 'Mr.; sir; husband' },
+  卖: { english: 'to sell' },
+  口: { english: 'mouth; (measure word for family members)' },
+  歌: { pinyin: 'gē', english: 'song' },
+  半: { english: 'half' },
+  店: { english: 'shop; store' },
+  元: { english: 'yuan (Chinese currency)' },
+  边: { pinyin: 'biān', english: 'side' },
+  唱: { english: 'to sing' },
+  大学: { pinyin: 'dà xué', english: 'university; college' },
+  病: { english: 'illness; to be ill' },
+  字: { english: 'character; word' },
+  热: { english: 'hot' },
+  第: { english: '(makes ordinals: first, second…)' },
+  打电话: { english: 'to make a phone call' },
+  有的: { english: 'some (of them)' },
+  喂: { pinyin: 'wéi', english: 'hello? (on the phone)' },
+  怎么样: { english: 'how is it?; how about…?' },
+  上班: { english: 'to go to work; to be at work' },
+  课: { english: 'class; lesson' },
+  国: { pinyin: 'guó', english: 'country' },
+  同学: { english: 'classmate' },
+  雨: { pinyin: 'yǔ', english: 'rain' },
+  星期: { english: 'week' },
+  星期天: { pinyin: 'xīng qī tiān', english: 'Sunday' },
+  星期日: { pinyin: 'xīng qī rì', english: 'Sunday' },
+  女士: { english: 'Ms.; lady' },
+  贵: { english: 'expensive' },
+  便宜: { pinyin: 'pián yi', english: 'cheap; inexpensive' },
+  那边: { pinyin: 'nà biān', english: 'over there' },
+  外边: { pinyin: 'wài biān', english: 'outside' },
+  零: { english: 'zero' },
+  小朋友: { english: 'child; little friend' },
+  读书: { english: 'to read; to study' },
+  一点儿: { english: 'a little; a bit' },
+  有点儿: { english: 'a little (too); somewhat' },
+  面条儿: { english: 'noodles' },
+  好玩儿: { english: 'fun; amusing' },
+  汉字: { english: 'Chinese character' },
+  汉语: { english: 'Chinese (language)' },
+  中文: { english: 'Chinese (language)' },
+  不客气: { english: "you're welcome" },
+  对不起: { english: "I'm sorry" },
+  没关系: { pinyin: 'méi guān xi', english: "it doesn't matter; that's OK" },
+  牛奶: { english: 'milk' },
+  没有: { english: 'to not have; there is not; have not' },
+  // HSK 2
+  啊: { pinyin: 'a', english: '(particle: softens or stresses a sentence)' },
+  让: { english: 'to let; to ask (someone to do something)' },
+  但: { english: 'but' },
+  过: { pinyin: 'guò', english: 'to cross; to pass; (past experience marker)' },
+  等: { english: 'to wait; and so on' },
+  次: { pinyin: 'cì', english: '(measure word: times)' },
+  时: { pinyin: 'shí', english: 'time; when' },
+  地: { pinyin: 'de', english: '(particle: turns an adjective into an adverb)' },
+  跟: { english: 'with; to follow' },
+  打: { pinyin: 'dǎ', english: 'to hit; to play (ball games); to call' },
+  比: { english: 'than; to compare' },
+  还是: { english: 'or (in questions); still' },
+  位: { english: '(polite measure word for people)' },
+  名: { english: 'name; (measure word for people)' },
+  出来: { pinyin: 'chū lái', english: 'to come out' },
+  条: { english: '(measure word for long, thin things)' },
+  拿: { english: 'to take; to hold' },
+  正: { pinyin: 'zhèng', english: 'just (now); straight' },
+  头: { pinyin: 'tóu', english: 'head' },
+  周: { pinyin: 'zhōu', english: 'week' },
+  送: { english: 'to give (a gift); to deliver; to see off' },
+  不错: { english: 'not bad; pretty good' },
+  帮: { pinyin: 'bāng', english: 'to help' },
+  站: { english: 'station; to stand' },
+  花: { english: 'flower; to spend' },
+  球: { english: 'ball' },
+  间: { pinyin: 'jiān', english: '(measure word for rooms); between' },
+  跑: { pinyin: 'pǎo', english: 'to run' },
+  面: { pinyin: 'miàn', english: 'noodles; face; side' },
+  下来: { pinyin: 'xià lái', english: 'to come down' },
+  回来: { pinyin: 'huí lái', english: 'to come back' },
+  回去: { pinyin: 'huí qù', english: 'to go back' },
+  起来: { pinyin: 'qǐ lái', english: 'to get up; (after a verb) up' },
+  过来: { pinyin: 'guò lái', english: 'to come over' },
+  包: { english: 'bag; to wrap' },
+  往: { english: 'towards' },
+  离: { english: '(distance) from' },
+  床: { pinyin: 'chuáng', english: 'bed' },
+  教: { pinyin: 'jiāo', english: 'to teach' },
+  忘: { english: 'to forget' },
+  画: { english: 'to draw; to paint; picture' },
+  累: { pinyin: 'lèi', english: 'tired' },
+  班: { english: 'class; work shift' },
+  左: { pinyin: 'zuǒ', english: 'left' },
+  右: { pinyin: 'yòu', english: 'right (side)' },
+  下面: { english: 'below; under; next' },
+  词: { pinyin: 'cí', english: 'word' },
+  酒店: { english: 'hotel' },
+  高中: { pinyin: 'gāo zhōng', english: 'senior high school' },
+  考: { pinyin: 'kǎo', english: 'to take (a test)' },
+  游: { pinyin: 'yóu', english: 'to swim; to travel' },
+  红色: { english: 'red' },
+  题: { english: 'question; problem' },
+  不好意思: { english: 'excuse me; sorry; embarrassed' },
+  跳舞: { english: 'to dance' },
+  阴: { english: 'cloudy; overcast' },
+  晴: { english: 'sunny; clear' },
+  开学: { english: 'to start school (a new term)' },
+  打车: { english: 'to take a taxi' },
+  绿茶: { english: 'green tea' },
+  公交车: { english: 'bus' },
+  快要: { english: 'about to; soon' },
+  飞: { english: 'to fly' },
+  动: { english: 'to move' },
+  // HSK 3
+  把: { pinyin: 'bǎ', english: '(puts the object before the verb); to hold' },
+  被: { pinyin: 'bèi', english: 'by (passive marker)' },
+  遍: { pinyin: 'biàn', english: '(measure word: times through)' },
+  北: { pinyin: 'běi', english: 'north' },
+  冰: { pinyin: 'bīng', english: 'ice' },
+  才: { pinyin: 'cái', english: 'only (then); just' },
+  层: { pinyin: 'céng', english: 'floor; layer' },
+  差: { pinyin: 'chà', english: 'to be short of; poor; bad' },
+  带: { pinyin: 'dài', english: 'to bring; to take along; belt' },
+  地方: { pinyin: 'dì fang', english: 'place' },
+  电: { pinyin: 'diàn', english: 'electricity' },
+  东: { pinyin: 'dōng', english: 'east' },
+  发: { pinyin: 'fā', english: 'to send; to give out' },
+  封: { pinyin: 'fēng', english: '(measure word for letters); to seal' },
+  刚: { pinyin: 'gāng', english: 'just (a moment ago)' },
+  刮: { pinyin: 'guā', english: 'to blow (of wind); to scrape' },
+  关: { pinyin: 'guān', english: 'to close; to turn off' },
+  或: { pinyin: 'huò', english: 'or' },
+  季: { pinyin: 'jì', english: 'season' },
+  角: { pinyin: 'jiǎo', english: 'angle; corner; 1/10 yuan' },
+  脚: { pinyin: 'jiǎo', english: 'foot' },
+  接: { pinyin: 'jiē', english: 'to receive; to answer (the phone); to pick up' },
+  节: { pinyin: 'jié', english: '(measure word for classes); festival; section' },
+  斤: { pinyin: 'jīn', english: 'jin (500 grams)' },
+  句: { pinyin: 'jù', english: '(measure word for sentences); sentence' },
+  卡: { pinyin: 'kǎ', english: 'card' },
+  可: { pinyin: 'kě', english: 'can; may; but' },
+  刻: { pinyin: 'kè', english: 'quarter of an hour; to carve' },
+  蓝: { pinyin: 'lán', english: 'blue' },
+  老: { pinyin: 'lǎo', english: 'old' },
+  辆: { pinyin: 'liàng', english: '(measure word for vehicles)' },
+  聊: { pinyin: 'liáo', english: 'to chat' },
+  难: { pinyin: 'nán', english: 'difficult' },
+  胖: { pinyin: 'pàng', english: 'fat; plump' },
+  骑: { pinyin: 'qí', english: 'to ride (a horse or bike)' },
+  扫: { pinyin: 'sǎo', english: 'to sweep' },
+  室: { pinyin: 'shì', english: 'room' },
+  瘦: { pinyin: 'shòu', english: 'thin; slim' },
+  树: { pinyin: 'shù', english: 'tree' },
+  双: { pinyin: 'shuāng', english: '(measure word for pairs); double' },
+  挺: { pinyin: 'tǐng', english: 'quite; rather' },
+  行: { pinyin: 'xíng', english: 'OK; to go; to travel' },
+  信: { pinyin: 'xìn', english: 'letter; to believe' },
+  页: { pinyin: 'yè', english: 'page' },
+  员: { pinyin: 'yuán', english: '(person doing a job); member' },
+  园: { pinyin: 'yuán', english: 'garden; park' },
+  越: { pinyin: 'yuè', english: 'more and more; the more' },
+  张: { pinyin: 'zhāng', english: '(measure word for flat things)' },
+  照: { pinyin: 'zhào', english: 'to take (a photo); to shine; according to' },
+  中: { pinyin: 'zhōng', english: 'middle; in' },
+  种: { pinyin: 'zhǒng', english: 'kind; type; (measure word for kinds)' },
+  子: { pinyin: 'zǐ', english: 'child; son' },
+  总: { pinyin: 'zǒng', english: 'always; total' },
+  先: { pinyin: 'xiān', english: 'first; before' },
+  // HSK 4
+  按: { pinyin: 'àn', english: 'to press; according to' },
+  棒: { pinyin: 'bàng', english: 'great; stick' },
+  背: { pinyin: 'bèi', english: 'back; to learn by heart' },
+  表: { pinyin: 'biǎo', english: 'watch; form; table' },
+  部: { pinyin: 'bù', english: 'part; (measure word for films and machines)' },
+  当: { pinyin: 'dāng', english: 'to work as; when' },
+  倒: { pinyin: 'dào', english: 'to pour; to turn upside down' },
+  底: { pinyin: 'dǐ', english: 'bottom; end' },
+  顿: { pinyin: 'dùn', english: '(measure word for meals)' },
+  弹: { pinyin: 'tán', english: 'to play (piano, guitar)' },
+  份: { pinyin: 'fèn', english: '(measure word for portions, papers, jobs)' },
+  幅: { pinyin: 'fú', english: '(measure word for pictures)' },
+  付: { pinyin: 'fù', english: 'to pay' },
+  咳: { pinyin: 'ké', english: 'to cough' },
+  共: { pinyin: 'gòng', english: 'altogether; together' },
+  厚: { pinyin: 'hòu', english: 'thick' },
+  活: { pinyin: 'huó', english: 'to live; alive' },
+  既: { pinyin: 'jì', english: 'both (… and …); since' },
+  将: { pinyin: 'jiāng', english: 'will; (formal 把)' },
+  空: { pinyin: 'kōng', english: 'empty; air' },
+  克: { pinyin: 'kè', english: 'gram' },
+  困: { pinyin: 'kùn', english: 'sleepy; stuck' },
+  俩: { pinyin: 'liǎ', english: 'two (people); both' },
+  连: { pinyin: 'lián', english: 'even; to connect' },
+  量: { pinyin: 'liàng', english: 'amount; quantity' },
+  落: { pinyin: 'luò', english: 'to fall; to drop' },
+  嗯: { pinyin: 'èn', english: 'mm; uh-huh' },
+  内: { pinyin: 'nèi', english: 'inside; within' },
+  牌: { pinyin: 'pái', english: 'brand; sign; playing card' },
+  篇: { pinyin: 'piān', english: '(measure word for articles)' },
+  琴: { pinyin: 'qín', english: '(string or keyboard) instrument' },
+  巧: { pinyin: 'qiǎo', english: 'skilful; what a coincidence' },
+  强: { pinyin: 'qiáng', english: 'strong' },
+  生意: { pinyin: 'shēng yi', english: 'business' },
+  首: { pinyin: 'shǒu', english: '(measure word for songs and poems); first' },
+  数: { pinyin: 'shǔ', english: 'to count' },
+  帅: { pinyin: 'shuài', english: 'handsome' },
+  台: { pinyin: 'tái', english: '(measure word for machines); platform' },
+  趟: { pinyin: 'tàng', english: '(measure word for trips)' },
+  提: { pinyin: 'tí', english: 'to carry; to mention' },
+  咸: { pinyin: 'xián', english: 'salty' },
+  响: { pinyin: 'xiǎng', english: 'to ring; loud' },
+  项: { pinyin: 'xiàng', english: '(measure word for items, tasks)' },
+  熊: { pinyin: 'xióng', english: 'bear' },
+  修: { pinyin: 'xiū', english: 'to repair' },
+  演: { pinyin: 'yǎn', english: 'to act; to perform' },
+  由: { pinyin: 'yóu', english: 'by; from' },
+  约: { pinyin: 'yuē', english: 'to make an appointment; about' },
+  与: { pinyin: 'yǔ', english: 'and; with' },
+  云: { pinyin: 'yún', english: 'cloud' },
+  整: { pinyin: 'zhěng', english: 'whole; exactly' },
+  重: { pinyin: 'zhòng', english: 'heavy; important' },
+  转: { pinyin: 'zhuǎn', english: 'to turn; to transfer' },
+  装: { pinyin: 'zhuāng', english: 'to pretend; to install; to pack' },
+  座: { pinyin: 'zuò', english: '(measure word for buildings, mountains); seat' },
+  棵: { pinyin: 'kē', english: '(measure word for trees and plants)' },
+  之: { pinyin: 'zhī', english: '(literary 的)' },
+  者: { pinyin: 'zhě', english: '(person who does something)' },
+  香: { pinyin: 'xiāng', english: 'fragrant; tasty' },
+  假: { pinyin: 'jiǎ', english: 'fake; false' },
+  祝: { pinyin: 'zhù', english: 'to wish (someone well)' },
+  // HSK 5
+  薄: { pinyin: 'báo', english: 'thin' },
+  便: { pinyin: 'biàn', english: 'then (formal 就); convenient' },
+  朝: { pinyin: 'cháo', english: 'towards; dynasty' },
+  称: { pinyin: 'chēng', english: 'to call; to weigh' },
+  臭: { pinyin: 'chòu', english: 'smelly' },
+  处: { pinyin: 'chù', english: 'place; department' },
+  大爷: { pinyin: 'dà ye', english: 'uncle (polite, for older men)' },
+  调: { pinyin: 'tiáo', english: 'to adjust; to mix' },
+  切: { pinyin: 'qiē', english: 'to cut; to slice' },
+  挑: { pinyin: 'tiāo', english: 'to choose; to pick' },
+  系: { pinyin: 'xì', english: 'department; to tie' },
+  扇: { pinyin: 'shàn', english: 'fan; (measure word for doors, windows)' },
+  挣: { pinyin: 'zhèng', english: 'to earn' },
+  涨: { pinyin: 'zhǎng', english: 'to rise (prices, water)' },
+  划: { pinyin: 'huá', english: 'to row; to scratch; to swipe' },
+  结: { pinyin: 'jié', english: 'to tie; knot' },
+  哦: { pinyin: 'ò', english: 'oh (I see)' },
+  匹: { pinyin: 'pǐ', english: '(measure word for horses, cloth)' },
+  // HSK 6
+  播种: { pinyin: 'bō zhǒng', english: 'to sow seeds' },
+  番: { pinyin: 'fān', english: '(measure word: a round, a kind)' },
+  好学: { pinyin: 'hào xué', english: 'eager to learn' },
+  看好: { pinyin: 'kàn hǎo', english: 'to expect to do well' },
+  卷: { pinyin: 'juǎn', english: 'to roll up; roll' },
+  淋: { pinyin: 'lín', english: 'to get wet; to pour on' },
+  率: { pinyin: 'lǜ', english: 'rate; ratio' },
+  铺: { pinyin: 'pū', english: 'to spread; to pave' },
+  吓: { pinyin: 'xià', english: 'to scare; to frighten' },
+  粘: { pinyin: 'zhān', english: 'to stick; to glue' },
+  撒: { pinyin: 'sǎ', english: 'to scatter; to spill' },
+  塞: { pinyin: 'sāi', english: 'to stuff; to squeeze in' },
+  散: { pinyin: 'sàn', english: 'to break up; to scatter' },
+  曲: { pinyin: 'qǔ', english: 'song; tune' },
+  侧: { pinyin: 'cè', english: 'side' },
+  // HSK 7–9
+  剥: { pinyin: 'bāo', english: 'to peel; to shell' },
+  炮: { pinyin: 'pào', english: 'cannon; firecracker' },
+  佛: { pinyin: 'fó', english: 'Buddha' },
+  虾: { pinyin: 'xiā', english: 'shrimp; prawn' },
+  拽: { pinyin: 'zhuài', english: 'to pull; to drag' },
+  逮: { pinyin: 'dǎi', english: 'to catch' },
+  哄: { pinyin: 'hǒng', english: 'to coax; to soothe (a child)' },
+  幢: { pinyin: 'zhuàng', english: '(measure word for buildings)' },
+  扛: { pinyin: 'káng', english: 'to carry on the shoulder' },
+  熨: { pinyin: 'yùn', english: 'to iron' },
+  驮: { pinyin: 'tuó', english: 'to carry on the back' },
+  扒: { pinyin: 'bā', english: 'to cling to; to dig up' },
+  揣: { pinyin: 'chuāi', english: "to tuck into one's clothes" },
+  豁: { pinyin: 'huō', english: 'to break open; to go all out' },
 };
 
 // Choose the reading with the most usable senses (the main one in practice),
 // then keep its first few senses so the prompt stays short.
 function pickForm(forms) {
   let best = null;
-  for (const form of forms) {
+  // A capitalized reading next to a plain one is a surname or a place.
+  const plain = forms.filter((f) => /^\p{Ll}/u.test(f.transcriptions.pinyin));
+  for (const form of plain.length ? plain : forms) {
     const senses = form.meanings.flatMap((m) => m.split('; ')).filter((m) => !UNUSABLE.test(m));
     if (!best || senses.length > best.senses.length) best = { form, senses };
   }
   const senses = best.senses.length ? best.senses : best.form.meanings;
   return { pinyin: best.form.transcriptions.pinyin, english: senses.slice(0, 3).join('; ') };
+}
+
+/** 点儿 is one syllable: "yī diǎn r" → "yī diǎnr". */
+const joinErhua = (hanzi, pinyin) => (hanzi.endsWith('儿') ? pinyin.replace(/ r$/, 'r') : pinyin);
+const drawable = (hanzi) => /^\p{Script=Han}+$/u.test(hanzi) && [...hanzi].every((c) => existsSync(join(charDataDir, `${c}.json`)));
+
+function toWord(entry, hanzi, level) {
+  const word = { id: hanzi, hanzi, ...pickForm(entry.forms), ...OVERRIDES[hanzi], hsk: level };
+  return { ...word, pinyin: joinErhua(hanzi, word.pinyin) };
+}
+
+async function fetchLevel(path) {
+  const res = await fetch(`${SOURCE}/${path}.json`);
+  if (!res.ok) throw new Error(`Failed to fetch ${path}: ${res.status}`);
+  return (await res.json()).sort((a, b) => (a.frequency ?? 1e9) - (b.frequency ?? 1e9));
 }
 
 const seen = new Set();
@@ -79,36 +424,50 @@ const lessons = [];
 mkdirSync(join(root, 'public/vocab'), { recursive: true });
 
 for (const level of LEVELS) {
-  const res = await fetch(`${SOURCE}/${level}.json`);
-  if (!res.ok) throw new Error(`Failed to fetch HSK ${level}: ${res.status}`);
-  const entries = (await res.json()).sort((a, b) => (a.frequency ?? 1e9) - (b.frequency ?? 1e9));
-
+  const entries = await fetchLevel(`newest/${level}`);
   const words = [];
   for (const entry of entries) {
     const hanzi = entry.simplified.trim();
-    if (seen.has(hanzi) || !/^\p{Script=Han}+$/u.test(hanzi)) continue;
-    if (![...hanzi].every((c) => existsSync(join(charDataDir, `${c}.json`)))) {
+    if (seen.has(hanzi)) continue;
+    if (!drawable(hanzi)) {
       skipped.push(hanzi);
       continue;
     }
     seen.add(hanzi);
-    words.push({ id: hanzi, hanzi, ...pickForm(entry.forms), ...OVERRIDES[hanzi], hsk: level });
+    words.push(toWord(entry, hanzi, level));
   }
 
   for (let i = 0; i < words.length; i += LESSON_SIZE) {
     const number = i / LESSON_SIZE + 1;
     lessons.push({
       id: `hsk${level}-${number}`,
-      title: `HSK ${level} · Lesson ${number}`,
+      title: `${levelName(level)} · Lesson ${number}`,
       hsk: level,
       number,
       wordIds: words.slice(i, i + LESSON_SIZE).map((w) => w.id),
     });
   }
   writeFileSync(join(root, `public/vocab/hsk${level}.json`), JSON.stringify(words) + '\n');
-  console.log(`HSK ${level}: ${words.length} words`);
+  if (level === 1) {
+    const compact = Object.fromEntries(words.map((w) => [w.hanzi, [w.pinyin, w.english]]));
+    writeFileSync(join(root, 'src/data/hsk1-words.json'), JSON.stringify(compact) + '\n');
+  }
+  console.log(`${levelName(level)}: ${words.length} words`);
 }
+
+// Words learners may already have in their review deck or decks, although the new syllabus left them out.
+const dropped = [];
+for (const level of OLD_LEVELS) {
+  for (const entry of await fetchLevel(`old/${level}`)) {
+    const hanzi = entry.simplified.trim();
+    if (seen.has(hanzi) || dropped.some((w) => w.id === hanzi) || !drawable(hanzi)) continue;
+    dropped.push(toWord(entry, hanzi, 0));
+  }
+}
+writeFileSync(join(root, 'public/vocab/hsk0.json'), JSON.stringify(dropped) + '\n');
+writeFileSync(join(root, 'src/data/legacy-words.json'), JSON.stringify(dropped.map((w) => w.id)) + '\n');
+console.log(`Kept from HSK 2.0: ${dropped.length} words`);
 
 writeFileSync(join(root, 'src/data/lessons.json'), JSON.stringify(lessons) + '\n');
 console.log(`Wrote ${lessons.length} lessons (${seen.size} words)`);
-if (skipped.length) console.log(`Skipped (no stroke data): ${skipped.join(' ')}`);
+if (skipped.length) console.log(`Skipped (no stroke data or not only characters): ${skipped.join(' ')}`);

@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
-import { COURSE_LESSONS, COURSE_UNITS, lessonDone, nextLesson } from '../../lib/koreanCourse';
-import { Icon } from '../Icon';
+import { lessonDone, nextLesson, type Course } from '../lib/course';
+import { Icon } from './Icon';
 
 type Cards = Record<string, unknown>;
 
-/** The beginner course, unit by unit. Lessons are never locked; they show done or up next. */
-export function CourseList({ cards }: { cards: Cards }) {
-  const current = nextLesson(cards);
+/** A course, unit by unit. Lessons are never locked; they show done or up next. */
+export function CourseList({ course, cards }: { course: Course; cards: Cards }) {
+  const current = nextLesson(course, cards);
   return (
     <div className="course">
-      {COURSE_UNITS.map((unit, u) => {
+      {course.units.map((unit, u) => {
         const done = unit.lessons.filter((l) => lessonDone(cards, l)).length;
         return (
           <section key={unit.slug} className="course__unit" aria-labelledby={`course-${unit.slug}`}>
@@ -27,13 +27,13 @@ export function CourseList({ cards }: { cards: Cards }) {
                 const state = finished ? ' is-done' : lesson === current ? ' is-current' : '';
                 return (
                   <li key={lesson.id}>
-                    <Link to={`/ko/lessons/${lesson.slug}`} className={`card unit${state}`}>
+                    <Link to={`${course.path}/${lesson.slug}`} className={`card unit${state}`}>
                       <span className="unit__glyph unit__glyph--long" aria-hidden="true">
-                        {COURSE_LESSONS.indexOf(lesson) + 1}
+                        {course.lessons.indexOf(lesson) + 1}
                       </span>
                       <div className="unit__body">
                         <h4>{lesson.title}</h4>
-                        <p lang="ko">{lesson.pattern}</p>
+                        <p lang={course.lang}>{lesson.pattern}</p>
                       </div>
                       {finished ? (
                         <span className="unit__state">

@@ -42,7 +42,8 @@ export function LessonPage() {
 
 function LessonFlow({ lesson }: { lesson: Lesson }) {
   const { state, completeLessonWord } = useProgress();
-  const completed = state.lessons[lesson.id]?.completedWordIds ?? [];
+  // Counted from review cards, so words learned in an earlier version of the list stay done.
+  const completed = lesson.wordIds.filter((id) => id in state.srs);
 
   const [wordIndex, setWordIndex] = useState(() => {
     const firstOpen = lesson.wordIds.findIndex((id) => !completed.includes(id));

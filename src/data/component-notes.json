@@ -39,6 +39,16 @@
   "乙",
   "yǐ"
  ],
+ "仆": [
+  "pú",
+  "to fall forward; prostrate, prone; servant",
+  "⿰",
+  0,
+  "亻",
+  "person",
+  "卜",
+  "bo"
+ ],
  "仇": [
   "chóu",
   "enemy; hatred, enmity",
@@ -179,16 +189,6 @@
   "半",
   "bàn"
  ],
- "伶": [
-  "líng",
-  "clever; lonely, solitary",
-  "⿰",
-  0,
-  "亻",
-  "person",
-  "令",
-  "lìng"
- ],
  "伺": [
   "cì",
   "to serve, to wait upon, to attend; to examine",
@@ -198,6 +198,16 @@
   "person",
   "司",
   "sī"
+ ],
+ "佑": [
+  "yòu",
+  "to help; to protect; to bless",
+  "⿰",
+  0,
+  "亻",
+  "person",
+  "右",
+  "yòu"
  ],
  "佛": [
   "fú",
@@ -228,6 +238,16 @@
   "person",
   "列",
   "liè"
+ ],
+ "侍": [
+  "shì",
+  "to serve, to attend upon; servant, attendant; samurai",
+  "⿰",
+  0,
+  "亻",
+  "person",
+  "寺",
+  "sì"
  ],
  "依": [
   "yī",
@@ -298,16 +318,6 @@
   "person",
   "夋",
   "qūn"
- ],
- "俐": [
-  "lì",
-  "smooth; active; clever, sharp",
-  "⿰",
-  0,
-  "亻",
-  "person",
-  "利",
-  "lì"
  ],
  "俗": [
   "sú",
@@ -408,6 +418,16 @@
   "person",
   "矦",
   "hóu"
+ ],
+ "倚": [
+  "yǐ",
+  "to rely on, to depend on",
+  "⿰",
+  0,
+  "亻",
+  "person",
+  "奇",
+  "qí"
  ],
  "借": [
   "jiè",
@@ -528,6 +548,26 @@
   "person",
   "象",
   "xiàng"
+ ],
+ "僚": [
+  "liáo",
+  "companion, colleague; officials; bureaucracy; a pretty face",
+  "⿰",
+  0,
+  "亻",
+  "person",
+  "尞",
+  "liào"
+ ],
+ "僧": [
+  "sēng",
+  "Buddhist priest, monk",
+  "⿰",
+  0,
+  "亻",
+  "person",
+  "曾",
+  "céng"
  ],
  "僵": [
   "jiāng",
@@ -669,6 +709,16 @@
   "疑",
   "yí"
  ],
+ "凳": [
+  "dèng",
+  "bench; stool",
+  "⿱",
+  1,
+  "几",
+  "table",
+  "登",
+  "dēng"
+ ],
  "切": [
   "qiè",
   "to cut, to mince, to slice, to carve; close to; eager",
@@ -718,6 +768,16 @@
   "knife",
   "半",
   "bàn"
+ ],
+ "刨": [
+  "páo",
+  "carpenter's plane; plane, level",
+  "⿰",
+  1,
+  "刂",
+  "knife",
+  "包",
+  "bāo"
  ],
  "刮": [
   "guā",
@@ -789,6 +849,16 @@
   "齐",
   "qí"
  ],
+ "剃": [
+  "tì",
+  "to shave",
+  "⿰",
+  1,
+  "刂",
+  "knife",
+  "弟",
+  "dì"
+ ],
  "削": [
   "xuē",
   "to pare, to scrape, to trim",
@@ -798,6 +868,16 @@
   "knife",
   "肖",
   "xiào"
+ ],
+ "剑": [
+  "jiàn",
+  "sword, dagger, saber",
+  "⿰",
+  1,
+  "刂",
+  "knife",
+  "佥",
+  "qiān"
  ],
  "剔": [
   "tī",
@@ -979,6 +1059,26 @@
   "免",
   "miǎn"
  ],
+ "勋": [
+  "xūn",
+  "deeds, feats; merit; rank",
+  "⿰",
+  1,
+  "力",
+  "strength",
+  "员",
+  "yuán"
+ ],
+ "勒": [
+  "lēi",
+  "to strangle; to tighten",
+  "⿰",
+  1,
+  "力",
+  "strength",
+  "革",
+  "gé"
+ ],
  "勘": [
   "kān",
   "to investigate; to survey, to explore; to compare; to collate",
@@ -988,6 +1088,16 @@
   "strength",
   "甚",
   "shén"
+ ],
+ "募": [
+  "mù",
+  "to levy, to raise; to recruit; to summon",
+  "⿱",
+  1,
+  "力",
+  "strength",
+  "莫",
+  "mò"
  ],
  "勤": [
   "qín",
@@ -1038,6 +1148,16 @@
   "ten",
   "尃",
   "fū"
+ ],
+ "卦": [
+  "guà",
+  "divination, fortune-telling",
+  "⿰",
+  1,
+  "卜",
+  "divination",
+  "圭",
+  "guī"
  ],
  "却": [
   "què",
@@ -1319,6 +1439,16 @@
   "今",
   "jīn"
  ],
+ "吭": [
+  "kēng",
+  "throat",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "亢",
+  "kàng"
+ ],
  "吵": [
   "chǎo",
   "to argue, to dispute; to annoy, to disturb",
@@ -1379,6 +1509,16 @@
   "牙",
   "yá"
  ],
+ "呐": [
+  "nà",
+  "to raise one's voice; to yell, to shout; to stammer",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "内",
+  "nèi"
+ ],
  "呕": [
   "ǒu",
   "to vomit; to annoy, to enrage",
@@ -1388,6 +1528,26 @@
   "mouth",
   "区",
   "qū"
+ ],
+ "呛": [
+  "qiāng",
+  "choking, as by smoke; something that irritates the nose or throat",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "仓",
+  "cāng"
+ ],
+ "呜": [
+  "wū",
+  "the sound of someone crying or sobbing",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "乌",
+  "wū"
  ],
  "呢": [
   "né / ne",
@@ -1449,16 +1609,6 @@
   "且",
   "qiě"
  ],
- "咋": [
-  "zǎ",
-  "question-forming particle: why? what? how?; to bite; loud",
-  "⿰",
-  0,
-  "口",
-  "mouth",
-  "乍",
-  "zhà"
- ],
  "和": [
   "hé",
   "harmony, peace; calm, peaceful",
@@ -1498,6 +1648,16 @@
   "mouth",
   "龙",
   "lóng"
+ ],
+ "咧": [
+  "liě",
+  "to grimace, to grin",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "列",
+  "liè"
  ],
  "咨": [
   "zī",
@@ -1619,15 +1779,15 @@
   "亚",
   "yà"
  ],
- "哟": [
-  "yō",
-  "ah, final particle",
+ "哗": [
+  "huā",
+  "uproar, tumult, hubbub",
   "⿰",
   0,
   "口",
   "mouth",
-  "约",
-  "yuē"
+  "华",
+  "huá"
  ],
  "哦": [
   "ó",
@@ -1729,6 +1889,26 @@
   "劳",
   "láo"
  ],
+ "唤": [
+  "huàn",
+  "to call",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "奂",
+  "huàn"
+ ],
+ "唬": [
+  "hǔ",
+  "to intimidate; to scare",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "虎",
+  "hǔ"
+ ],
  "唱": [
   "chàng",
   "to sing, to chant, to call; ditty, song",
@@ -1788,16 +1968,6 @@
   "mouth",
   "卑",
   "bēi"
- ],
- "啥": [
-  "shà",
-  "what?",
-  "⿰",
-  0,
-  "口",
-  "mouth",
-  "舍",
-  "shě"
  ],
  "啦": [
   "la",
@@ -1889,6 +2059,16 @@
   "曷",
   "hé"
  ],
+ "喧": [
+  "xuān",
+  "lively, noisy; to clamor, to talk loudly",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "宣",
+  "xuān"
+ ],
  "喷": [
   "pēn",
   "to blow, to puff, to spray, to spurt",
@@ -1919,6 +2099,16 @@
   "桑",
   "sāng"
  ],
+ "嗜": [
+  "shì",
+  "addicted to, fond of, with a weakness for",
+  "⿰",
+  0,
+  "口",
+  "mouth",
+  "耆",
+  "qí"
+ ],
  "嗦": [
   "suo",
   "to suck",
@@ -1928,16 +2118,6 @@
   "mouth",
   "索",
   "suǒ"
- ],
- "嗨": [
-  "hāi",
-  "an exclamation",
-  "⿰",
-  0,
-  "口",
-  "mouth",
-  "海",
-  "hǎi"
  ],
  "嗯": [
   "en",
@@ -2219,6 +2399,16 @@
   "文",
   "wén"
  ],
+ "坠": [
+  "zhuì",
+  "to drop, to fall down, to sink; heavy; weight",
+  "⿱",
+  1,
+  "土",
+  "earth",
+  "队",
+  "duì"
+ ],
  "坡": [
   "pō",
   "slope, hillside, embankment",
@@ -2238,6 +2428,16 @@
   "earth",
   "旦",
   "dàn"
+ ],
+ "坪": [
+  "píng",
+  "plain; level ground",
+  "⿰",
+  0,
+  "土",
+  "earth",
+  "平",
+  "píng"
  ],
  "垃": [
   "lā",
@@ -2269,6 +2469,26 @@
   "刑",
   "xíng"
  ],
+ "垒": [
+  "lěi",
+  "rampart; base (in baseball)",
+  "⿱",
+  1,
+  "土",
+  "earth",
+  "厽",
+  "lěi"
+ ],
+ "垦": [
+  "kěn",
+  "to cultivate, to farm; to reclaim",
+  "⿱",
+  1,
+  "土",
+  "earth",
+  "艮",
+  "gěn"
+ ],
  "垫": [
   "diàn",
   "cushion, mat, pad; to advance money, to pay for another",
@@ -2278,6 +2498,16 @@
   "earth",
   "执",
   "zhí"
+ ],
+ "垮": [
+  "kuǎ",
+  "to be defeated, to collapse, to fail",
+  "⿰",
+  0,
+  "土",
+  "earth",
+  "夸",
+  "kuā"
  ],
  "埋": [
   "mái",
@@ -2549,6 +2779,16 @@
   "乃",
   "nǎi"
  ],
+ "奸": [
+  "jiān",
+  "crafty, dishonest, selfish; evil, villainous; adultery",
+  "⿰",
+  0,
+  "女",
+  "woman",
+  "干",
+  "gàn"
+ ],
  "妄": [
   "wàng",
   "absurd, foolish, ignorant; rash, reckless, wild",
@@ -2588,6 +2828,16 @@
   "woman",
   "户",
   "hù"
+ ],
+ "妖": [
+  "yāo",
+  "strange, weird, supernatural; bewitching, enchanting, seductive",
+  "⿰",
+  0,
+  "女",
+  "woman",
+  "夭",
+  "yāo"
  ],
  "妙": [
   "miào",
@@ -2719,6 +2969,16 @@
   "波",
   "bō"
  ],
+ "婉": [
+  "wǎn",
+  "amiable, graceful, tactful; restrained",
+  "⿰",
+  0,
+  "女",
+  "woman",
+  "宛",
+  "wǎn"
+ ],
  "婚": [
   "hūn",
   "to get married; marriage, wedding",
@@ -2739,6 +2999,16 @@
   "林",
   "lín"
  ],
+ "婿": [
+  "xù",
+  "son-in-law; husband",
+  "⿰",
+  0,
+  "女",
+  "woman",
+  "胥",
+  "xū"
+ ],
  "媒": [
   "méi",
   "go-between, matchmaker; medium",
@@ -2748,6 +3018,16 @@
   "woman",
   "某",
   "mǒu"
+ ],
+ "媚": [
+  "mèi",
+  "attractive, charming; to charm, to flatter",
+  "⿰",
+  0,
+  "女",
+  "woman",
+  "眉",
+  "méi"
  ],
  "媳": [
   "xí",
@@ -2798,6 +3078,16 @@
   "woman",
   "敕",
   "chì"
+ ],
+ "嬉": [
+  "xī",
+  "to enjoy; to play, to amuse oneself",
+  "⿰",
+  0,
+  "女",
+  "woman",
+  "喜",
+  "xǐ"
  ],
  "存": [
   "cún",
@@ -3029,6 +3319,16 @@
   "祭",
   "jì"
  ],
+ "寥": [
+  "liáo",
+  "few, scarce; empty, deserted",
+  "⿱",
+  0,
+  "宀",
+  "roof",
+  "翏",
+  "liù"
+ ],
  "寻": [
   "xún",
   "to seek; to search for, to look for; ancient",
@@ -3139,6 +3439,16 @@
   "禹",
   "yǔ"
  ],
+ "屠": [
+  "tú",
+  "to butcher, to slaughter; massacre",
+  "⿸",
+  0,
+  "尸",
+  "corpse",
+  "者",
+  "zhě"
+ ],
  "屡": [
   "lǚ",
   "frequently, often, again and again",
@@ -3148,6 +3458,16 @@
   "body",
   "娄",
   "lóu"
+ ],
+ "屹": [
+  "yì",
+  "to rise, to stand tall",
+  "⿰",
+  0,
+  "山",
+  "mountain",
+  "乞",
+  "qǐ"
  ],
  "屿": [
   "yǔ",
@@ -3168,6 +3488,26 @@
   "mountain",
   "冈",
   "gāng"
+ ],
+ "岭": [
+  "lǐng",
+  "mountain ridge, mountain peak",
+  "⿰",
+  0,
+  "山",
+  "mountain",
+  "令",
+  "lìng"
+ ],
+ "峙": [
+  "zhì",
+  "to pile, to stack; to stand tall",
+  "⿰",
+  0,
+  "山",
+  "mountain",
+  "寺",
+  "sì"
  ],
  "峭": [
   "qiào",
@@ -3208,6 +3548,16 @@
   "mountain",
   "宗",
   "zōng"
+ ],
+ "崛": [
+  "jué",
+  "towering; eminent; a sudden rise",
+  "⿰",
+  0,
+  "山",
+  "mountain",
+  "屈",
+  "qū"
  ],
  "崩": [
   "bēng",
@@ -3399,6 +3749,26 @@
   "聿",
   "yù"
  ],
+ "弈": [
+  "yì",
+  "Chinese chess",
+  "⿱",
+  1,
+  "廾",
+  "hands",
+  "亦",
+  "yì"
+ ],
+ "弛": [
+  "chí",
+  "to loosen, to relax; to unstring a bow",
+  "⿰",
+  0,
+  "弓",
+  "bow",
+  "也",
+  "yě"
+ ],
  "张": [
   "zhāng",
   "to display; to expand, to open; to stretch; a sheet of paper",
@@ -3448,6 +3818,16 @@
   "hair",
   "采",
   "cǎi"
+ ],
+ "彬": [
+  "bīn",
+  "ornamental; cultivated, refined, well-bred",
+  "⿰",
+  1,
+  "彡",
+  "hair",
+  "林",
+  "lín"
  ],
  "彰": [
   "zhāng",
@@ -3508,6 +3888,16 @@
   "step",
   "艮",
   "gěn"
+ ],
+ "徐": [
+  "xú",
+  "slowly, quietly, calmly; dignified, composed",
+  "⿰",
+  0,
+  "彳",
+  "step",
+  "余",
+  "yú"
  ],
  "徘": [
   "pái",
@@ -3679,6 +4069,16 @@
   "台",
   "tái"
  ],
+ "怡": [
+  "yí",
+  "gladness, joy, pleasure; harmony",
+  "⿰",
+  0,
+  "忄",
+  "heart",
+  "台",
+  "tái"
+ ],
  "急": [
   "jí",
   "anxious, worried; hasty, quick; pressing, urgent",
@@ -3768,6 +4168,16 @@
   "heart",
   "灰",
   "huī"
+ ],
+ "恤": [
+  "xù",
+  "to help, to relieve, to take pity on",
+  "⿰",
+  0,
+  "忄",
+  "heart",
+  "血",
+  "xuè"
  ],
  "恨": [
   "hèn",
@@ -4169,6 +4579,16 @@
   "真",
   "zhēn"
  ],
+ "慑": [
+  "shè",
+  "afraid, scared; to frighten, to intimidate",
+  "⿰",
+  0,
+  "忄",
+  "heart",
+  "聂",
+  "niè"
+ ],
  "慕": [
   "mù",
   "to admire, to desire, to long for",
@@ -4259,6 +4679,16 @@
   "董",
   "dǒng"
  ],
+ "懈": [
+  "xiè",
+  "idle, relaxed; negligent, remiss",
+  "⿰",
+  0,
+  "忄",
+  "heart",
+  "解",
+  "jiě"
+ ],
  "懒": [
   "lǎn",
   "lazy, languid, listless",
@@ -4278,6 +4708,16 @@
   "spear",
   "占",
   "zhàn"
+ ],
+ "戳": [
+  "chuō",
+  "to pierce, to prick, to stab; stamp, seal",
+  "⿰",
+  1,
+  "戈",
+  "spear",
+  "翟",
+  "dí"
  ],
  "房": [
   "fáng",
@@ -4399,6 +4839,16 @@
   "尤",
   "yóu"
  ],
+ "扳": [
+  "bān",
+  "to drag, to pull; to twist",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "反",
+  "fǎn"
+ ],
  "扶": [
   "fú",
   "to support, to protect, to help",
@@ -4499,6 +4949,26 @@
   "无",
   "wú"
  ],
+ "抠": [
+  "kōu",
+  "to lift, to raise; tight-fisted",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "区",
+  "qū"
+ ],
+ "抡": [
+  "lūn",
+  "to swing, to flourish, to brandish",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "仑",
+  "lún"
+ ],
  "抢": [
   "qiǎng",
   "urgent, rushed; to rob, to plunder",
@@ -4508,6 +4978,16 @@
   "hand",
   "仓",
   "cāng"
+ ],
+ "抨": [
+  "pēng",
+  "to impeach; to criticize",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "平",
+  "píng"
  ],
  "抬": [
   "tái",
@@ -4618,6 +5098,16 @@
   "hand",
   "白",
   "bái"
+ ],
+ "拎": [
+  "līn",
+  "to lift, to haul, to take",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "令",
+  "lìng"
  ],
  "拒": [
   "jù",
@@ -4739,6 +5229,16 @@
   "舌",
   "shé"
  ],
+ "拱": [
+  "gǒng",
+  "to salute, to bow; arched; arch",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "共",
+  "gòng"
+ ],
  "拳": [
   "quán",
   "fist; various forms of boxing",
@@ -4748,6 +5248,16 @@
   "hand",
   "龹",
   "quǎn"
+ ],
+ "拴": [
+  "shuān",
+  "to fasten, to bind",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "全",
+  "quán"
  ],
  "拼": [
   "pīn",
@@ -4899,6 +5409,16 @@
   "免",
   "miǎn"
  ],
+ "捅": [
+  "tǒng",
+  "to jab, to poke",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "甬",
+  "yǒng"
+ ],
  "捆": [
   "kǔn",
   "to bind, to tie, to truss up; a bundle",
@@ -5028,6 +5548,16 @@
   "hand",
   "居",
   "jū"
+ ],
+ "捶": [
+  "chuí",
+  "to beat, to lash, to strike with a cane",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "垂",
+  "chuí"
  ],
  "捷": [
   "jié",
@@ -5189,6 +5719,16 @@
   "郑",
   "zhèng"
  ],
+ "掺": [
+  "càn",
+  "to mix, to blend, to adulterate",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "参",
+  "cān"
+ ],
  "揍": [
   "zòu",
   "to hit, to beat; to smash, to break",
@@ -5239,6 +5779,26 @@
   "屋",
   "wū"
  ],
+ "揣": [
+  "chuāi",
+  "to stow in one's clothes; to estimate, to guess, to figure",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "耑",
+  "duān"
+ ],
+ "揪": [
+  "jiū",
+  "to pinch, to grasp",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "秋",
+  "qiū"
+ ],
  "揭": [
   "jiē",
   "to lift off a cover; to reveal, to divulge; surname",
@@ -5248,6 +5808,16 @@
   "hand",
   "曷",
   "hé"
+ ],
+ "揽": [
+  "lǎn",
+  "to grasp; to monopolize; to seize",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "览",
+  "lǎn"
  ],
  "搁": [
   "gē",
@@ -5429,6 +5999,16 @@
   "莫",
   "mò"
  ],
+ "撇": [
+  "piē",
+  "to abandon, to discard",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "敝",
+  "bì"
+ ],
  "撑": [
   "chēng",
   "to support, to prop up, to brace; overflowing",
@@ -5458,6 +6038,36 @@
   "hand",
   "童",
   "tóng"
+ ],
+ "撬": [
+  "qiào",
+  "to lift, to raise, to pry off a lid",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "毳",
+  "cuì"
+ ],
+ "撰": [
+  "zhuàn",
+  "to compose, to write",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "巽",
+  "xùn"
+ ],
+ "撼": [
+  "hàn",
+  "to incite, to move, to shake",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "感",
+  "gǎn"
  ],
  "擅": [
   "shàn",
@@ -5518,6 +6128,16 @@
   "hand",
   "赞",
   "zàn"
+ ],
+ "攘": [
+  "rǎng",
+  "to usurp, to seize; to repel",
+  "⿰",
+  0,
+  "扌",
+  "hand",
+  "襄",
+  "xiāng"
  ],
  "收": [
   "shōu",
@@ -5609,6 +6229,16 @@
   "孝",
   "xiào"
  ],
+ "敛": [
+  "liǎn",
+  "to collect, to extort",
+  "⿰",
+  1,
+  "攵",
+  "strike",
+  "佥",
+  "qiān"
+ ],
  "敞": [
   "chǎng",
   "wide, open, spacious",
@@ -5618,6 +6248,16 @@
   "let go",
   "尚",
   "shàng"
+ ],
+ "敦": [
+  "dūn",
+  "honest, candid, sincere; kind-hearted; to esteem",
+  "⿰",
+  0,
+  "享",
+  "share",
+  "攵",
+  "pū"
  ],
  "数": [
   "shù",
@@ -5679,6 +6319,16 @@
   "甚",
   "shén"
  ],
+ "斧": [
+  "fǔ",
+  "axe, hatchet; to chop, to hew",
+  "⿱",
+  1,
+  "斤",
+  "axe",
+  "父",
+  "fù"
+ ],
  "斩": [
   "zhǎn",
   "to chop, to cut, to sever; to behead",
@@ -5698,6 +6348,16 @@
   "stand",
   "方",
   "fāng"
+ ],
+ "旭": [
+  "xù",
+  "the rising sun; brilliant, radiant",
+  "⿺",
+  1,
+  "日",
+  "sun",
+  "九",
+  "jiǔ"
  ],
  "旺": [
   "wàng",
@@ -5919,6 +6579,26 @@
   "爱",
   "ài"
  ],
+ "暮": [
+  "mù",
+  "dusk, evening, sunset; ending",
+  "⿱",
+  1,
+  "日",
+  "sun",
+  "莫",
+  "mò"
+ ],
+ "曙": [
+  "shǔ",
+  "dawn, daybreak; the dawn of an era",
+  "⿰",
+  0,
+  "日",
+  "sun",
+  "署",
+  "shǔ"
+ ],
  "曝": [
   "pù",
   "to air out, to expose to sunlight; to reveal",
@@ -5958,6 +6638,16 @@
   "moon",
   "其",
   "qí"
+ ],
+ "朦": [
+  "méng",
+  "dim, obscure; the condition of the moon",
+  "⿰",
+  0,
+  "月",
+  "moon",
+  "蒙",
+  "méng"
  ],
  "朴": [
   "pǔ",
@@ -6119,6 +6809,16 @@
   "支",
   "zhī"
  ],
+ "枢": [
+  "shū",
+  "door hinge; pivot; center of power",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "区",
+  "qū"
+ ],
  "枪": [
   "qiāng",
   "gun, rife; lance, spear",
@@ -6139,6 +6839,26 @@
   "加",
   "jiā"
  ],
+ "柄": [
+  "bǐng",
+  "handle, lever, knob; authority",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "丙",
+  "bǐng"
+ ],
+ "柏": [
+  "bǎi",
+  "cypress, cedar",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "白",
+  "bái"
+ ],
  "柜": [
   "guì",
   "cabinet, cupboard, wardrobe; shop counter",
@@ -6158,6 +6878,16 @@
   "tree",
   "主",
   "zhǔ"
+ ],
+ "柳": [
+  "liǔ",
+  "willow tree; pleasure; surname",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "卯",
+  "mǎo"
  ],
  "柴": [
   "chái",
@@ -6208,6 +6938,16 @@
   "tree",
   "对",
   "duì"
+ ],
+ "栖": [
+  "qī",
+  "perch, roost, to stay",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "西",
+  "xī"
  ],
  "校": [
   "xiào",
@@ -6279,6 +7019,16 @@
   "戈",
   "gē"
  ],
+ "桂": [
+  "guì",
+  "cassia, cinnamon",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "圭",
+  "guī"
+ ],
  "桃": [
   "táo",
   "peach; marriage; surname",
@@ -6309,16 +7059,6 @@
   "安",
   "ān"
  ],
- "桔": [
-  "jú",
-  "orange, tangerine",
-  "⿰",
-  0,
-  "木",
-  "tree",
-  "吉",
-  "jí"
- ],
  "档": [
   "dàng",
   "shelve, frame; files, records; grade, level",
@@ -6339,6 +7079,16 @@
   "乔",
   "qiáo"
  ],
+ "桩": [
+  "zhuāng",
+  "stake, post; matter, affair",
+  "⿰",
+  0,
+  "木",
+  "wood",
+  "庄",
+  "zhuāng"
+ ],
  "桶": [
   "tǒng",
   "bucket, pail, tub; can, cask, keg",
@@ -6348,6 +7098,16 @@
   "wood",
   "甬",
   "yǒng"
+ ],
+ "梅": [
+  "méi",
+  "plum; prune; surname",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "每",
+  "měi"
  ],
  "梢": [
   "shāo",
@@ -6449,6 +7209,16 @@
   "宗",
   "zōng"
  ],
+ "棱": [
+  "léng",
+  "squared timber; angle, corner, edge",
+  "⿰",
+  0,
+  "木",
+  "wood",
+  "夌",
+  "líng"
+ ],
  "棵": [
   "kē",
   "measure word for trees",
@@ -6458,6 +7228,16 @@
   "tree",
   "果",
   "guǒ"
+ ],
+ "棺": [
+  "guān",
+  "coffin",
+  "⿰",
+  0,
+  "木",
+  "wood",
+  "官",
+  "guān"
  ],
  "椅": [
   "yǐ",
@@ -6509,6 +7289,16 @@
   "陏",
   "duò"
  ],
+ "椰": [
+  "yē",
+  "palm tree, coconut tree",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "耶",
+  "yé"
+ ],
  "楼": [
   "lóu",
   "multi-story building; floor",
@@ -6539,6 +7329,36 @@
   "窄",
   "zhǎi"
  ],
+ "槐": [
+  "huái",
+  "locust tree",
+  "⿰",
+  0,
+  "木",
+  "tree",
+  "鬼",
+  "guǐ"
+ ],
+ "槛": [
+  "kǎn",
+  "threshold, door frame",
+  "⿰",
+  0,
+  "木",
+  "wood",
+  "监",
+  "jiān"
+ ],
+ "槽": [
+  "cáo",
+  "trough, manger; vat, tank; distillery",
+  "⿰",
+  0,
+  "木",
+  "wood",
+  "曹",
+  "cáo"
+ ],
  "模": [
   "mó",
   "model, pattern, standard; to copy, to imitate",
@@ -6559,15 +7379,15 @@
   "黄",
   "huáng"
  ],
- "橙": [
-  "chéng",
-  "orange",
+ "橘": [
+  "jú",
+  "orange, tangerine",
   "⿰",
   0,
   "木",
   "tree",
-  "登",
-  "dēng"
+  "矞",
+  "yù"
  ],
  "橡": [
   "xiàng",
@@ -6739,6 +7559,16 @@
   "比",
   "bǐ"
  ],
+ "毙": [
+  "bì",
+  "to kill; to die a violent death",
+  "⿱",
+  1,
+  "死",
+  "death",
+  "比",
+  "bǐ"
+ ],
  "毯": [
   "tǎn",
   "rug, carpet, blanket",
@@ -6799,6 +7629,16 @@
   "干",
   "gàn"
  ],
+ "汛": [
+  "xùn",
+  "high water, flood tides",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "卂",
+  "xùn"
+ ],
  "江": [
   "jiāng",
   "large river; the Yangtze; surname",
@@ -6839,6 +7679,16 @@
   "昜",
   "yáng"
  ],
+ "汪": [
+  "wāng",
+  "vast, extensive, deep; surname",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "王",
+  "wáng"
+ ],
  "汰": [
   "tài",
   "to eliminate, to scour, to wash out; excessive",
@@ -6868,6 +7718,16 @@
   "water",
   "夭",
   "yāo"
+ ],
+ "沏": [
+  "qī",
+  "to infuse",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "切",
+  "qiè"
  ],
  "沐": [
   "mù",
@@ -7048,6 +7908,16 @@
   "water",
   "皮",
   "pí"
+ ],
+ "泣": [
+  "qì",
+  "to cry, to sob, to weep",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "立",
+  "lì"
  ],
  "泥": [
   "ní",
@@ -7239,6 +8109,16 @@
   "农",
   "nóng"
  ],
+ "浩": [
+  "hào",
+  "great, grand, vast",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "告",
+  "gào"
+ ],
  "浪": [
   "làng",
   "breaker, wave; reckless, wasteful",
@@ -7329,6 +8209,16 @@
   "寿",
   "shòu"
  ],
+ "涝": [
+  "lào",
+  "to inundate, to flood; torrent",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "劳",
+  "láo"
+ ],
  "润": [
   "rùn",
   "fresh, moist; soft, sleek",
@@ -7358,6 +8248,16 @@
   "water",
   "刷",
   "shuā"
+ ],
+ "涯": [
+  "yá",
+  "border, horizon; river bank, shore",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "厓",
+  "yá"
  ],
  "液": [
   "yè",
@@ -7408,6 +8308,16 @@
   "water",
   "林",
   "lín"
+ ],
+ "淌": [
+  "tǎng",
+  "to trickle down, to flow, to drip; to shed tears",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "尚",
+  "shàng"
  ],
  "淘": [
   "táo",
@@ -7629,6 +8539,16 @@
   "留",
   "liú"
  ],
+ "溢": [
+  "yì",
+  "full; overflowing",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "益",
+  "yì"
+ ],
  "溪": [
   "xī",
   "brook, creek, stream",
@@ -7779,6 +8699,26 @@
   "曼",
   "màn"
  ],
+ "漾": [
+  "yàng",
+  "to ripple, to undulate; to bob on the waves",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "羕",
+  "yàng"
+ ],
+ "潇": [
+  "xiāo",
+  "the sound of beating wind and rain",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "萧",
+  "xiāo"
+ ],
  "潜": [
   "qián",
   "to hide; secret, latent, hidden",
@@ -7788,6 +8728,26 @@
   "water",
   "替",
   "tì"
+ ],
+ "潦": [
+  "lǎo",
+  "to flood; puddle; dejected, careless",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "尞",
+  "liào"
+ ],
+ "潭": [
+  "tán",
+  "deep pool, lake; deep, profound",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "覃",
+  "tán"
  ],
  "潮": [
   "cháo",
@@ -7808,6 +8768,16 @@
   "water",
   "登",
   "dēng"
+ ],
+ "澜": [
+  "lán",
+  "overflowing; ripples, waves",
+  "⿰",
+  0,
+  "氵",
+  "water",
+  "阑",
+  "lán"
  ],
  "澡": [
   "zǎo",
@@ -7869,6 +8839,26 @@
   "彐",
   "jì"
  ],
+ "灸": [
+  "jiǔ",
+  "to cauterize; moxibustion",
+  "⿱",
+  1,
+  "火",
+  "fire",
+  "久",
+  "jiǔ"
+ ],
+ "灼": [
+  "zhuó",
+  "to burn, to cauterize; bright",
+  "⿰",
+  0,
+  "火",
+  "fire",
+  "勺",
+  "sháo"
+ ],
  "灿": [
   "càn",
   "vivid, illuminating, brilliant",
@@ -7888,6 +8878,36 @@
   "fire",
   "少",
   "shǎo"
+ ],
+ "炖": [
+  "dùn",
+  "stew; to cook stew",
+  "⿰",
+  0,
+  "火",
+  "fire",
+  "屯",
+  "tún"
+ ],
+ "炫": [
+  "xuàn",
+  "to glitter, to shine; to show off, to flaunt",
+  "⿰",
+  0,
+  "火",
+  "fire",
+  "玄",
+  "xuán"
+ ],
+ "炬": [
+  "jù",
+  "torch",
+  "⿰",
+  0,
+  "火",
+  "fire",
+  "巨",
+  "jù"
  ],
  "炭": [
   "tàn",
@@ -8039,6 +9059,16 @@
   "亨",
   "hēng"
  ],
+ "焕": [
+  "huàn",
+  "shining, lustrous",
+  "⿰",
+  0,
+  "火",
+  "fire",
+  "奂",
+  "huàn"
+ ],
  "焰": [
   "yàn",
   "flame, blaze; glowing, blazing",
@@ -8108,6 +9138,26 @@
   "fire",
   "者",
   "zhě"
+ ],
+ "煲": [
+  "bāo",
+  "to heat, to boil; saucepan",
+  "⿱",
+  1,
+  "火",
+  "fire",
+  "保",
+  "bǎo"
+ ],
+ "熙": [
+  "xī",
+  "bright, prosperous; splendid, glorious",
+  "⿱",
+  1,
+  "灬",
+  "fire",
+  "巸",
+  "yí"
  ],
  "熟": [
   "shú",
@@ -8179,6 +9229,16 @@
   "巴",
   "bā"
  ],
+ "爹": [
+  "diē",
+  "father, dad, daddy",
+  "⿱",
+  0,
+  "父",
+  "father",
+  "多",
+  "duō"
+ ],
  "版": [
   "bǎn",
   "printing block, edition; register; volume, version",
@@ -8198,6 +9258,16 @@
   "page",
   "卑",
   "bēi"
+ ],
+ "牡": [
+  "mǔ",
+  "male animal; key, door bolt",
+  "⿰",
+  0,
+  "牛",
+  "ox",
+  "土",
+  "tǔ"
  ],
  "物": [
   "wù",
@@ -8399,6 +9469,16 @@
   "青",
   "qīng"
  ],
+ "猩": [
+  "xīng",
+  "ape, orangutan",
+  "⿰",
+  0,
+  "犭",
+  "animal",
+  "星",
+  "xīng"
+ ],
  "猪": [
   "zhū",
   "pig, hog, wild boar",
@@ -8458,6 +9538,16 @@
   "jade",
   "元",
   "yuán"
+ ],
+ "玫": [
+  "méi",
+  "rose",
+  "⿰",
+  0,
+  "王",
+  "jade",
+  "攵",
+  "pū"
  ],
  "环": [
   "huán",
@@ -8519,6 +9609,26 @@
   "豖",
   "chù"
  ],
+ "瑞": [
+  "ruì",
+  "auspicious; a good omen",
+  "⿰",
+  0,
+  "王",
+  "jade",
+  "耑",
+  "duān"
+ ],
+ "瑰": [
+  "guī",
+  "extraordinary, fabulous; rose; semi-precious stone",
+  "⿰",
+  0,
+  "王",
+  "jade",
+  "鬼",
+  "guǐ"
+ ],
  "璃": [
   "lí",
   "glass; colored glaze",
@@ -8548,6 +9658,16 @@
   "pottery",
   "次",
   "cì"
+ ],
+ "甸": [
+  "diān",
+  "suburbs of the capital; to govern; crops",
+  "⿹",
+  0,
+  "勹",
+  "wrap",
+  "田",
+  "tián"
  ],
  "畅": [
   "chàng",
@@ -8719,6 +9839,26 @@
   "奂",
   "huàn"
  ],
+ "痰": [
+  "tán",
+  "mucus, phlegm, spit",
+  "⿸",
+  0,
+  "疒",
+  "sickness",
+  "炎",
+  "yán"
+ ],
+ "痴": [
+  "chī",
+  "foolish, stupid, dumb, silly",
+  "⿸",
+  0,
+  "疒",
+  "sickness",
+  "知",
+  "zhī"
+ ],
  "痹": [
   "bì",
   "numbess, paralysis",
@@ -8728,6 +9868,16 @@
   "sickness",
   "畀",
   "bì"
+ ],
+ "瘟": [
+  "wēn",
+  "epidemic, plague, pestilence",
+  "⿸",
+  0,
+  "疒",
+  "sickness",
+  "昷",
+  "wēn"
  ],
  "瘤": [
   "liú",
@@ -8869,6 +10019,16 @@
   "丁",
   "dīng"
  ],
+ "盹": [
+  "dǔn",
+  "to doze, to nap, to nod off",
+  "⿰",
+  0,
+  "目",
+  "eye",
+  "屯",
+  "tún"
+ ],
  "盼": [
   "pàn",
   "to look, to gaze; to expect, to hope for",
@@ -8999,6 +10159,26 @@
   "者",
   "zhě"
  ],
+ "瞄": [
+  "miáo",
+  "to take aim at; to look at",
+  "⿰",
+  0,
+  "目",
+  "eye",
+  "苗",
+  "miáo"
+ ],
+ "瞅": [
+  "chǒu",
+  "to see, to look at, to gaze at",
+  "⿰",
+  0,
+  "目",
+  "eye",
+  "秋",
+  "qiū"
+ ],
  "瞧": [
   "qiáo",
   "to glance at, to look at, to see",
@@ -9029,6 +10209,16 @@
   "登",
   "dēng"
  ],
+ "瞬": [
+  "shùn",
+  "to wink, to blink; an instant, the blink of an eye",
+  "⿰",
+  0,
+  "目",
+  "eye",
+  "舜",
+  "shùn"
+ ],
  "瞻": [
   "zhān",
   "to look; to look out for; to respect",
@@ -9058,6 +10248,16 @@
   "arrow",
   "巨",
   "jù"
+ ],
+ "矫": [
+  "jiǎo",
+  "to correct, to rectify, to straighten out",
+  "⿰",
+  0,
+  "矢",
+  "arrow",
+  "乔",
+  "qiáo"
  ],
  "短": [
   "duǎn",
@@ -9299,6 +10499,16 @@
   "麻",
   "má"
  ],
+ "礁": [
+  "jiāo",
+  "jetty, reef",
+  "⿰",
+  0,
+  "石",
+  "rock",
+  "焦",
+  "jiāo"
+ ],
  "礼": [
   "lǐ",
   "courtesy, manners, social customs",
@@ -9308,6 +10518,26 @@
   "spirit",
   "乚",
   "gōu"
+ ],
+ "祀": [
+  "sì",
+  "to sacrifice, to worship",
+  "⿰",
+  0,
+  "礻",
+  "spirit",
+  "巳",
+  "sì"
+ ],
+ "祈": [
+  "qí",
+  "to pray, to entreat, to beseech",
+  "⿰",
+  0,
+  "礻",
+  "spirit",
+  "斤",
+  "jīn"
  ],
  "祖": [
   "zǔ",
@@ -9338,6 +10568,16 @@
   "spirit",
   "羊",
   "yáng"
+ ],
+ "祷": [
+  "dǎo",
+  "to pray, to entreat, to beg; prayer",
+  "⿰",
+  0,
+  "礻",
+  "spirit",
+  "寿",
+  "shòu"
  ],
  "祸": [
   "huò",
@@ -9399,6 +10639,16 @@
   "必",
   "bì"
  ],
+ "秧": [
+  "yāng",
+  "shoots, sprouts; young rice plants",
+  "⿰",
+  0,
+  "禾",
+  "rice",
+  "央",
+  "yāng"
+ ],
  "秩": [
   "zhì",
   "order; ordered",
@@ -9418,6 +10668,16 @@
   "grain",
   "只",
   "zhī"
+ ],
+ "秽": [
+  "huì",
+  "dirty, unclean; immoral, obscene",
+  "⿰",
+  0,
+  "禾",
+  "grain",
+  "岁",
+  "suì"
  ],
  "稀": [
   "xī",
@@ -9468,6 +10728,16 @@
   "grain",
   "舀",
   "yǎo"
+ ],
+ "稼": [
+  "jià",
+  "crops; to sow grain",
+  "⿰",
+  0,
+  "禾",
+  "grain",
+  "家",
+  "jiā"
  ],
  "稿": [
   "gǎo",
@@ -9529,6 +10799,26 @@
   "乍",
   "zhà"
  ],
+ "窍": [
+  "qiào",
+  "hole, opening, aperture",
+  "⿱",
+  0,
+  "穴",
+  "hole",
+  "巧",
+  "qiǎo"
+ ],
+ "窒": [
+  "zhì",
+  "to obstruct, to stop",
+  "⿱",
+  0,
+  "穴",
+  "cave",
+  "至",
+  "zhì"
+ ],
  "窗": [
   "chuāng",
   "window",
@@ -9538,6 +10828,16 @@
   "hole",
   "囱",
   "cōng"
+ ],
+ "窘": [
+  "jiǒng",
+  "distressed; embarrassed; hard-pressed",
+  "⿱",
+  0,
+  "穴",
+  "cave",
+  "君",
+  "jūn"
  ],
  "窝": [
   "wō",
@@ -9549,6 +10849,36 @@
   "呙",
   "guō"
  ],
+ "窟": [
+  "kū",
+  "hole, cave; cellar; underground",
+  "⿱",
+  0,
+  "穴",
+  "cave",
+  "屈",
+  "qū"
+ ],
+ "窥": [
+  "kuī",
+  "to peep, to spy on, to watch",
+  "⿱",
+  0,
+  "穴",
+  "hole",
+  "规",
+  "guī"
+ ],
+ "窿": [
+  "lóng",
+  "mine shaft; cavity, hole",
+  "⿱",
+  0,
+  "穴",
+  "hole",
+  "隆",
+  "lóng"
+ ],
  "站": [
   "zhàn",
   "stand, station; to halt, to stand; website; measure word for stands and stations",
@@ -9558,6 +10888,16 @@
   "stand",
   "占",
   "zhàn"
+ ],
+ "竣": [
+  "jùn",
+  "to terminate, to finish, to end; to quit",
+  "⿰",
+  0,
+  "立",
+  "stand",
+  "夋",
+  "qūn"
  ],
  "竭": [
   "jié",
@@ -9578,6 +10918,16 @@
   "stand",
   "耑",
   "duān"
+ ],
+ "竿": [
+  "gān",
+  "bamboo pole; penis",
+  "⿱",
+  0,
+  "⺮",
+  "bamboo",
+  "干",
+  "gàn"
  ],
  "符": [
   "fú",
@@ -9648,6 +10998,16 @@
   "bamboo",
   "师",
   "shī"
+ ],
+ "筝": [
+  "zhēng",
+  "guzheng, zither, string instrument",
+  "⿱",
+  0,
+  "⺮",
+  "bamboo",
+  "争",
+  "zhēng"
  ],
  "筷": [
   "kuài",
@@ -9739,6 +11099,16 @@
   "逢",
   "féng"
  ],
+ "簇": [
+  "cù",
+  "bunch, cluster; crowd, swarm",
+  "⿱",
+  0,
+  "⺮",
+  "bamboo",
+  "族",
+  "zú"
+ ],
  "籍": [
   "jí",
   "register, record, list, census",
@@ -9789,6 +11159,16 @@
   "占",
   "zhàn"
  ],
+ "粪": [
+  "fèn",
+  "manure, dung; shit, excrement",
+  "⿱",
+  0,
+  "米",
+  "grain",
+  "共",
+  "gòng"
+ ],
  "粮": [
   "liáng",
   "food, grain, provisions",
@@ -9808,6 +11188,16 @@
   "grain",
   "卒",
   "zú"
+ ],
+ "粽": [
+  "zòng",
+  "a dumpling made of glutinous rice",
+  "⿰",
+  0,
+  "米",
+  "rice",
+  "宗",
+  "zōng"
  ],
  "精": [
   "jīng",
@@ -9849,6 +11239,16 @@
   "唐",
   "táng"
  ],
+ "糙": [
+  "cāo",
+  "coarse, harsh, rough; coarse rice",
+  "⿰",
+  0,
+  "米",
+  "rice",
+  "造",
+  "zào"
+ ],
  "糟": [
   "zāo",
   "sediment, dregs; to waste, to spoil",
@@ -9878,6 +11278,16 @@
   "silk",
   "此",
   "cǐ"
+ ],
+ "絮": [
+  "xù",
+  "cotton padding; fluff, padding, waste; long-winded",
+  "⿱",
+  1,
+  "糸",
+  "silk",
+  "如",
+  "rú"
  ],
  "繁": [
   "fán",
@@ -9948,6 +11358,16 @@
   "silk",
   "屯",
   "tún"
+ ],
+ "纱": [
+  "shā",
+  "gauze, muslin, yarn",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "少",
+  "shǎo"
  ],
  "纲": [
   "gāng",
@@ -10189,6 +11609,16 @@
   "色",
   "sè"
  ],
+ "绞": [
+  "jiǎo",
+  "intertwined; to twist, to wring; to hang a criminal",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "交",
+  "jiāo"
+ ],
  "统": [
   "tǒng",
   "to govern, to command; to gather, to unite",
@@ -10229,6 +11659,26 @@
   "卖",
   "mài"
  ],
+ "绯": [
+  "fēi",
+  "crimson, scarlet; purple",
+  "⿰",
+  0,
+  "纟",
+  "silk",
+  "非",
+  "fēi"
+ ],
+ "绰": [
+  "chuò",
+  "graceful, delicate; spacious",
+  "⿰",
+  0,
+  "纟",
+  "silk",
+  "卓",
+  "zhuō"
+ ],
  "绳": [
   "shéng",
   "string, rope, cord; to control",
@@ -10248,6 +11698,16 @@
   "thread",
   "隹",
   "zhuī"
+ ],
+ "绷": [
+  "běng",
+  "to bind, to strap, to draw firm",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "朋",
+  "péng"
  ],
  "绸": [
   "chóu",
@@ -10269,6 +11729,16 @@
   "宗",
   "zōng"
  ],
+ "绽": [
+  "zhàn",
+  "to crack; to burst open; to split at the seams",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "定",
+  "dìng"
+ ],
  "绿": [
   "lǜ",
   "green; chlorine",
@@ -10278,6 +11748,36 @@
   "silk",
   "录",
   "lù"
+ ],
+ "缅": [
+  "miǎn",
+  "distant, remote; to think of",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "面",
+  "miàn"
+ ],
+ "缆": [
+  "lǎn",
+  "cable, hawser, heavy-duty rope",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "览",
+  "lǎn"
+ ],
+ "缉": [
+  "jī",
+  "to sieze, to arrest; to stich closely",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "咠",
+  "qì"
  ],
  "缓": [
   "huǎn",
@@ -10298,6 +11798,16 @@
   "thread",
   "帝",
   "dì"
+ ],
+ "缕": [
+  "lǚ",
+  "strand, thread; detailed, precise",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "娄",
+  "lóu"
  ],
  "编": [
   "biān",
@@ -10349,6 +11859,16 @@
   "㢆",
   "chán"
  ],
+ "缤": [
+  "bīn",
+  "abundant, diverse, variegated",
+  "⿰",
+  0,
+  "纟",
+  "thread",
+  "宾",
+  "bīn"
+ ],
  "缩": [
   "suō",
   "to withdraw, to shrink, to pull back; abbreviation",
@@ -10368,6 +11888,16 @@
   "thread",
   "敫",
   "jiǎo"
+ ],
+ "缸": [
+  "gāng",
+  "earthen jug, crock, cistern",
+  "⿰",
+  0,
+  "缶",
+  "pottery",
+  "工",
+  "gōng"
  ],
  "缺": [
   "quē",
@@ -10429,6 +11959,16 @@
   "君",
   "jūn"
  ],
+ "翁": [
+  "wēng",
+  "old man; father, father-in-law",
+  "⿱",
+  1,
+  "羽",
+  "feather",
+  "公",
+  "gōng"
+ ],
  "翅": [
   "chì",
   "wings; fins",
@@ -10458,6 +11998,16 @@
   "wings",
   "尧",
   "yáo"
+ ],
+ "翠": [
+  "cuì",
+  "kingfisher; jade, emerald",
+  "⿱",
+  0,
+  "羽",
+  "wings",
+  "卒",
+  "zú"
  ],
  "翻": [
   "fān",
@@ -10629,6 +12179,26 @@
   "土",
   "tǔ"
  ],
+ "肝": [
+  "gān",
+  "liver",
+  "⿰",
+  0,
+  "⺼",
+  "flesh",
+  "干",
+  "gàn"
+ ],
+ "肠": [
+  "cháng",
+  "intestines; emotions; sausage",
+  "⿰",
+  0,
+  "⺼",
+  "flesh",
+  "昜",
+  "yáng"
+ ],
  "股": [
   "gǔ",
   "share, portion; thighs, haunches, rump",
@@ -10699,6 +12269,16 @@
   "中",
   "zhōng"
  ],
+ "胀": [
+  "zhàng",
+  "swelling, inflation",
+  "⿰",
+  0,
+  "⺼",
+  "flesh",
+  "长",
+  "zhǎng"
+ ],
  "胆": [
   "dǎn",
   "gallbladder; gall, guts, courage",
@@ -10739,6 +12319,16 @@
   "半",
   "bàn"
  ],
+ "胚": [
+  "pēi",
+  "embryo; an unfinished thing",
+  "⿰",
+  0,
+  "⺼",
+  "flesh",
+  "丕",
+  "pī"
+ ],
  "胜": [
   "shèng",
   "victory; to excel, to truimph",
@@ -10768,6 +12358,16 @@
   "meat",
   "古",
   "gǔ"
+ ],
+ "胧": [
+  "lóng",
+  "blurry, obscured; the condition or appearance of the moon",
+  "⿰",
+  0,
+  "月",
+  "moon",
+  "龙",
+  "lóng"
  ],
  "胳": [
   "gē",
@@ -10859,6 +12459,16 @@
   "空",
   "kōng"
  ],
+ "腕": [
+  "wàn",
+  "wrist",
+  "⿰",
+  0,
+  "⺼",
+  "flesh",
+  "宛",
+  "wǎn"
+ ],
  "腥": [
   "xīng",
   "fishy, rank; raw meat",
@@ -10868,16 +12478,6 @@
   "meat",
   "星",
   "xīng"
- ],
- "腮": [
-  "sāi",
-  "jaw; gills",
-  "⿰",
-  0,
-  "⺼",
-  "flesh",
-  "思",
-  "sī"
  ],
  "腰": [
   "yāo",
@@ -10958,6 +12558,26 @@
   "flesh",
   "桼",
   "qī"
+ ],
+ "膨": [
+  "péng",
+  "bloated, inflated, swollen; to swell",
+  "⿰",
+  0,
+  "⺼",
+  "flesh",
+  "彭",
+  "péng"
+ ],
+ "膳": [
+  "shàn",
+  "meals, provisions",
+  "⿰",
+  0,
+  "⺼",
+  "meat",
+  "善",
+  "shàn"
  ],
  "臂": [
   "bì",
@@ -11079,6 +12699,16 @@
   "乙",
   "yǐ"
  ],
+ "艾": [
+  "ài / yì",
+  "mugwort, Artemisia vulgaris; used in transliterations",
+  "⿱",
+  0,
+  "艹",
+  "grass",
+  "乂",
+  "yì"
+ ],
  "芒": [
   "máng",
   "blade; ray; silvergrass, Miscanthus sinensis",
@@ -11089,15 +12719,45 @@
   "亡",
   "wáng"
  ],
- "芦": [
-  "lú",
-  "rushes, reeds",
+ "芝": [
+  "zhī",
+  "sesame; a magical mushroom",
   "⿱",
   0,
   "艹",
-  "grass",
-  "户",
-  "hù"
+  "plant",
+  "之",
+  "zhī"
+ ],
+ "芬": [
+  "fēn",
+  "aroma, fragrance, perfume",
+  "⿱",
+  0,
+  "艹",
+  "flower",
+  "分",
+  "fēn"
+ ],
+ "芭": [
+  "bā",
+  "a plantain or banana palm",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "巴",
+  "bā"
+ ],
+ "芳": [
+  "fāng",
+  "fragrant; beautiful, virtuous",
+  "⿱",
+  0,
+  "艹",
+  "flower",
+  "方",
+  "fāng"
  ],
  "芽": [
   "yá",
@@ -11118,6 +12778,16 @@
   "grass",
   "仓",
   "cāng"
+ ],
+ "苛": [
+  "kē",
+  "severe, harsh; rigorous, exacting",
+  "⿱",
+  0,
+  "艹",
+  "grass",
+  "可",
+  "kě"
  ],
  "苟": [
   "gǒu",
@@ -11179,6 +12849,16 @@
   "氾",
   "fàn"
  ],
+ "茄": [
+  "jiā",
+  "eggplant",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "加",
+  "jiā"
+ ],
  "茫": [
   "máng",
   "vague, boundless; vast, widespread",
@@ -11219,6 +12899,46 @@
   "约",
   "yuē"
  ],
+ "荷": [
+  "hé",
+  "lotus, water lily; burden, responsibility; Holland",
+  "⿱",
+  0,
+  "艹",
+  "flower",
+  "何",
+  "hé"
+ ],
+ "莲": [
+  "lián",
+  "lotus, water lily; paradise",
+  "⿱",
+  0,
+  "艹",
+  "flower",
+  "连",
+  "lián"
+ ],
+ "菇": [
+  "gū",
+  "mushroom",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "姑",
+  "gū"
+ ],
+ "菊": [
+  "jú",
+  "chrysanthemum",
+  "⿱",
+  0,
+  "艹",
+  "flower",
+  "匊",
+  "jū"
+ ],
  "菌": [
   "jūn",
   "mushroom; bacteria, germ, microbe",
@@ -11239,6 +12959,16 @@
   "采",
   "cǎi"
  ],
+ "菩": [
+  "pú",
+  "herb, aromatic plant",
+  "⿱",
+  0,
+  "艹",
+  "herb",
+  "咅",
+  "pǒu"
+ ],
  "萄": [
   "táo",
   "grapes",
@@ -11258,6 +12988,46 @@
   "plant",
   "明",
   "míng"
+ ],
+ "萍": [
+  "píng",
+  "duckweed; to travel, to wander",
+  "⿱",
+  0,
+  "艹",
+  "grass",
+  "泙",
+  "píng"
+ ],
+ "萎": [
+  "wēi",
+  "to wither, to wilt",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "委",
+  "wěi"
+ ],
+ "萝": [
+  "luó",
+  "carrot, radish, turnip",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "罗",
+  "luō"
+ ],
+ "萧": [
+  "xiāo",
+  "mournful, desolate; common Artemisa",
+  "⿱",
+  1,
+  "肃",
+  "solemn",
+  "艹",
+  "cǎo"
  ],
  "落": [
   "luò",
@@ -11299,15 +13069,15 @@
   "重",
   "zhòng"
  ],
- "葫": [
-  "hú",
-  "bottle-gourd",
+ "葱": [
+  "cōng",
+  "scallions, leeks, green onions",
   "⿱",
   0,
   "艹",
-  "plant",
-  "胡",
-  "hú"
+  "grass",
+  "怱",
+  "cōng"
  ],
  "蒂": [
   "dì",
@@ -11328,6 +13098,16 @@
   "plant",
   "冡",
   "méng"
+ ],
+ "蒜": [
+  "suàn",
+  "garlic",
+  "⿱",
+  0,
+  "艹",
+  "herb",
+  "祘",
+  "suàn"
  ],
  "蓄": [
   "xù",
@@ -11409,6 +13189,16 @@
   "缊",
   "yūn"
  ],
+ "蕾": [
+  "lěi",
+  "flower bud",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "雷",
+  "léi"
+ ],
  "薄": [
   "báo",
   "thin, slight; meager, weak; poor, stingy",
@@ -11419,6 +13209,16 @@
   "溥",
   "pǔ"
  ],
+ "薯": [
+  "shǔ",
+  "yam, tuber, potato",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "署",
+  "shǔ"
+ ],
  "藏": [
   "cáng",
   "to conceal, to hide; to hoard, to store",
@@ -11428,6 +13228,26 @@
   "grass",
   "臧",
   "zāng"
+ ],
+ "藻": [
+  "zǎo",
+  "splendid, magnificent; algae",
+  "⿱",
+  0,
+  "艹",
+  "grass",
+  "澡",
+  "zǎo"
+ ],
+ "蘑": [
+  "mó",
+  "mushroom",
+  "⿱",
+  0,
+  "艹",
+  "plant",
+  "磨",
+  "mó"
  ],
  "虏": [
   "lǔ",
@@ -11448,6 +13268,26 @@
   "insect",
   "工",
   "gōng"
+ ],
+ "虾": [
+  "xiā",
+  "shrimp, prawn",
+  "⿰",
+  0,
+  "虫",
+  "insect",
+  "下",
+  "xià"
+ ],
+ "蚊": [
+  "wén",
+  "mosquito, gnat",
+  "⿰",
+  0,
+  "虫",
+  "insect",
+  "文",
+  "wén"
  ],
  "蛇": [
   "shé",
@@ -11689,6 +13529,16 @@
   "尚",
   "shàng"
  ],
+ "裸": [
+  "luǒ",
+  "bare, nude; to strip, to undress",
+  "⿰",
+  0,
+  "衤",
+  "clothes",
+  "果",
+  "guǒ"
+ ],
  "覆": [
   "fù",
   "to cover; to overturn; to repeat; to reply",
@@ -11868,6 +13718,16 @@
   "speech",
   "午",
   "wǔ"
+ ],
+ "讹": [
+  "é",
+  "to swindle, to cheat; wrong, error; falsehood",
+  "⿰",
+  0,
+  "讠",
+  "speech",
+  "化",
+  "huà"
  ],
  "讼": [
   "sòng",
@@ -12299,6 +14159,16 @@
   "遣",
   "qiǎn"
  ],
+ "豁": [
+  "huō",
+  "clear, open; exempt",
+  "⿰",
+  1,
+  "谷",
+  "valley",
+  "害",
+  "hài"
+ ],
  "豪": [
   "háo",
   "brave, heroic, chivalrous",
@@ -12318,6 +14188,16 @@
   "elephant",
   "予",
   "yǔ"
+ ],
+ "豹": [
+  "bào",
+  "leopard, panther; surname",
+  "⿰",
+  0,
+  "豸",
+  "beast",
+  "勺",
+  "sháo"
  ],
  "贡": [
   "gòng",
@@ -12459,6 +14339,16 @@
   "贝",
   "bèi"
  ],
+ "贾": [
+  "jiǎ",
+  "merchant; to buy, to trade; surname",
+  "⿱",
+  1,
+  "贝",
+  "money",
+  "覀",
+  "xī"
+ ],
  "资": [
   "zī",
   "wealth, property, capital",
@@ -12488,6 +14378,16 @@
   "money",
   "尚",
   "shàng"
+ ],
+ "赐": [
+  "cì",
+  "to give; to bestow a favor; to appoint",
+  "⿰",
+  0,
+  "贝",
+  "money",
+  "易",
+  "yì"
  ],
  "赔": [
   "péi",
@@ -12538,6 +14438,16 @@
   "money",
   "曾",
   "céng"
+ ],
+ "赡": [
+  "shàn",
+  "rich, elegant; to support, to provide for",
+  "⿰",
+  0,
+  "贝",
+  "money",
+  "詹",
+  "zhān"
  ],
  "赴": [
   "fù",
@@ -12679,6 +14589,16 @@
   "艮",
   "gěn"
  ],
+ "跤": [
+  "jiāo",
+  "to tumble, to fall; to wrestle",
+  "⿰",
+  0,
+  "足",
+  "foot",
+  "交",
+  "jiāo"
+ ],
  "跨": [
   "kuà",
   "to straddle, to ride; to span, to stretch across",
@@ -12739,16 +14659,6 @@
   "甬",
   "yǒng"
  ],
- "踌": [
-  "chóu",
-  "to falter, to hesitate; smug, self-satisfied",
-  "⿰",
-  0,
-  "足",
-  "foot",
-  "寿",
-  "shòu"
- ],
  "踏": [
   "tà",
   "to trample, to tread on, to walk over",
@@ -12789,6 +14699,16 @@
   "宗",
   "zōng"
  ],
+ "踹": [
+  "chuài",
+  "to trample, to tread on; to kick; to crush",
+  "⿰",
+  0,
+  "足",
+  "foot",
+  "耑",
+  "duān"
+ ],
  "蹈": [
   "dǎo",
   "to dance, to stamp the feet",
@@ -12819,6 +14739,16 @@
   "登",
   "dēng"
  ],
+ "蹭": [
+  "cèng",
+  "to shuffle; to procrastinate, to freeload, to dilly-dally",
+  "⿰",
+  0,
+  "足",
+  "foot",
+  "曾",
+  "céng"
+ ],
  "蹲": [
   "dūn",
   "to squat, to crouch",
@@ -12839,15 +14769,15 @@
   "喿",
   "zào"
  ],
- "躇": [
-  "chú",
-  "to hesitate, to falter; undecided",
+ "躯": [
+  "qū",
+  "the human body",
   "⿰",
   0,
-  "足",
-  "foot",
-  "著",
-  "zhe"
+  "身",
+  "body",
+  "区",
+  "qū"
  ],
  "躲": [
   "duǒ",
@@ -13129,6 +15059,16 @@
   "白",
   "bái"
  ],
+ "迭": [
+  "dié",
+  "repeatedly, frequently",
+  "⿺",
+  0,
+  "辶",
+  "walk",
+  "失",
+  "shī"
+ ],
  "述": [
   "shù",
   "to express, to state; to narrate, to tell",
@@ -13299,6 +15239,16 @@
   "折",
   "zhé"
  ],
+ "逞": [
+  "chěng",
+  "indulge oneself; brag, show off",
+  "⿺",
+  0,
+  "辶",
+  "walk",
+  "呈",
+  "chéng"
+ ],
  "速": [
   "sù",
   "prompt, quick, speedy",
@@ -13359,6 +15309,16 @@
   "畐",
   "fú"
  ],
+ "逾": [
+  "yú",
+  "to jump over; to exceed, to surpass",
+  "⿺",
+  0,
+  "辶",
+  "walk",
+  "俞",
+  "yú"
+ ],
  "遇": [
   "yù",
   "to meet, to encounter, to come across",
@@ -13398,6 +15358,16 @@
   "walk",
   "首",
   "shǒu"
+ ],
+ "遛": [
+  "liú",
+  "to walk, to stroll",
+  "⿺",
+  0,
+  "辶",
+  "walk",
+  "留",
+  "liú"
  ],
  "遥": [
   "yáo",
@@ -13549,6 +15519,26 @@
   "云",
   "yún"
  ],
+ "酣": [
+  "hān",
+  "to enjoy liquor",
+  "⿰",
+  0,
+  "酉",
+  "wine",
+  "甘",
+  "gān"
+ ],
+ "酥": [
+  "sū",
+  "butter; crispy, flaky; fluffy, light",
+  "⿰",
+  1,
+  "禾",
+  "grain",
+  "酉",
+  "yǒu"
+ ],
  "酬": [
   "chóu",
   "to toast, to entertain; to reward, to compensate",
@@ -13558,6 +15548,16 @@
   "wine",
   "州",
   "zhōu"
+ ],
+ "酵": [
+  "jiào",
+  "yeast; to leaven",
+  "⿰",
+  0,
+  "酉",
+  "wine",
+  "孝",
+  "xiào"
  ],
  "酷": [
   "kù",
@@ -13619,6 +15619,16 @@
   "旦",
   "dàn"
  ],
+ "钙": [
+  "gài",
+  "calcium",
+  "⿰",
+  0,
+  "钅",
+  "metal",
+  "丐",
+  "gài"
+ ],
  "钞": [
   "chāo",
   "bank note, paper money; to counterfeit",
@@ -13669,6 +15679,16 @@
   "欠",
   "qiàn"
  ],
+ "钧": [
+  "jūn",
+  "unit of weight equal to thirty catties; your (formal)",
+  "⿰",
+  0,
+  "钅",
+  "gold",
+  "匀",
+  "yún"
+ ],
  "钱": [
   "qián",
   "money, currency, coins",
@@ -13718,6 +15738,16 @@
   "metal",
   "同",
   "tóng"
+ ],
+ "铲": [
+  "chǎn",
+  "spade, shovel; trowel, scoop",
+  "⿰",
+  0,
+  "钅",
+  "metal",
+  "产",
+  "chǎn"
  ],
  "银": [
   "yín",
@@ -13879,6 +15909,26 @@
   "门",
   "mén"
  ],
+ "闸": [
+  "zhá",
+  "sluice, floodgate, canal lock",
+  "⿵",
+  0,
+  "门",
+  "gate",
+  "甲",
+  "jiǎ"
+ ],
+ "闺": [
+  "guī",
+  "women's quarters; lady's apartment",
+  "⿵",
+  0,
+  "门",
+  "gate",
+  "圭",
+  "guī"
+ ],
  "闻": [
   "wén",
   "news; to hear, to smell; to make known",
@@ -13889,6 +15939,16 @@
   "门",
   "mén"
  ],
+ "阀": [
+  "fá",
+  "clique, valve; a powerful and influential group",
+  "⿵",
+  0,
+  "门",
+  "gate",
+  "伐",
+  "fá"
+ ],
  "阂": [
   "hé",
   "separated, blocked; to prevent, to block",
@@ -13898,6 +15958,16 @@
   "gate",
   "亥",
   "hài"
+ ],
+ "阎": [
+  "yán",
+  "village gate; surname",
+  "⿵",
+  0,
+  "门",
+  "gate",
+  "臽",
+  "xiàn"
  ],
  "阐": [
   "chǎn",
@@ -14029,6 +16099,16 @@
   "完",
   "wán"
  ],
+ "陨": [
+  "yǔn",
+  "to slip, to fall; to drop; to die",
+  "⿰",
+  0,
+  "阝",
+  "place",
+  "员",
+  "yuán"
+ ],
  "险": [
   "xiǎn",
   "narrow pass, strategic point",
@@ -14119,16 +16199,6 @@
   "户",
   "hù"
  ],
- "雌": [
-  "cí",
-  "female; feminine; gentle, soft",
-  "⿰",
-  1,
-  "隹",
-  "bird",
-  "此",
-  "cǐ"
- ],
  "雕": [
   "diāo",
   "to carve, to engrave; eagle, vulture",
@@ -14209,16 +16279,6 @@
   "相",
   "xiāng"
  ],
- "霞": [
-  "xiá",
-  "rosy clouds",
-  "⿱",
-  0,
-  "雨",
-  "rain",
-  "叚",
-  "jiǎ"
- ],
  "露": [
   "lù",
   "dew; leak; bare, exposed; to reveal, to show",
@@ -14248,6 +16308,26 @@
   "people back-to-back",
   "告",
   "gào"
+ ],
+ "靴": [
+  "xuē",
+  "boots",
+  "⿰",
+  0,
+  "革",
+  "leather",
+  "化",
+  "huà"
+ ],
+ "靶": [
+  "bǎ",
+  "target, mark",
+  "⿰",
+  0,
+  "革",
+  "leather",
+  "巴",
+  "bā"
  ],
  "鞋": [
   "xié",
@@ -14509,6 +16589,16 @@
   "司",
   "sī"
  ],
+ "饵": [
+  "ěr",
+  "bait; cake; dumplings; to bait, to entice",
+  "⿰",
+  0,
+  "饣",
+  "food",
+  "耳",
+  "ěr"
+ ],
  "饶": [
   "ráo",
   "abundant, bountiful",
@@ -14539,6 +16629,16 @@
   "并",
   "bìng"
  ],
+ "馁": [
+  "něi",
+  "famished, hungry, starving",
+  "⿰",
+  0,
+  "饣",
+  "food",
+  "妥",
+  "tuǒ"
+ ],
  "馒": [
   "mán",
   "steamed buns; steamed dumplings",
@@ -14548,6 +16648,46 @@
   "food",
   "曼",
   "màn"
+ ],
+ "馨": [
+  "xīn",
+  "fragrant, aromatic",
+  "⿱",
+  1,
+  "香",
+  "incense",
+  "殸",
+  "qìng"
+ ],
+ "驭": [
+  "yù",
+  "to drive, to ride; to manage, to control",
+  "⿰",
+  0,
+  "马",
+  "horse",
+  "又",
+  "yòu"
+ ],
+ "驮": [
+  "tuó",
+  "to carry on one's back",
+  "⿰",
+  0,
+  "马",
+  "horse",
+  "大",
+  "dà"
+ ],
+ "驯": [
+  "xún",
+  "tame, obedient, docile",
+  "⿰",
+  0,
+  "马",
+  "horse",
+  "川",
+  "chuān"
  ],
  "驰": [
   "chí",
@@ -14609,6 +16749,16 @@
   "加",
   "jiā"
  ],
+ "骇": [
+  "hài",
+  "to terrify, to shock, to frighten",
+  "⿰",
+  0,
+  "马",
+  "horse",
+  "亥",
+  "hài"
+ ],
  "验": [
   "yàn",
   "to examine, to inspect, to test, to verify",
@@ -14618,6 +16768,16 @@
   "horse",
   "佥",
   "qiān"
+ ],
+ "骏": [
+  "jùn",
+  "an excellent horse; a noble steed",
+  "⿰",
+  0,
+  "马",
+  "horse",
+  "夋",
+  "qūn"
  ],
  "骑": [
   "qí",
@@ -14699,6 +16859,36 @@
   "羊",
   "yáng"
  ],
+ "鲨": [
+  "shā",
+  "shark",
+  "⿱",
+  1,
+  "鱼",
+  "fish",
+  "沙",
+  "shā"
+ ],
+ "鳄": [
+  "è",
+  "alligator",
+  "⿰",
+  0,
+  "鱼",
+  "fish",
+  "咢",
+  "è"
+ ],
+ "鸦": [
+  "yā",
+  "crow; Corvus species (various)",
+  "⿰",
+  1,
+  "鸟",
+  "bird",
+  "牙",
+  "yá"
+ ],
  "鸭": [
   "yā",
   "duck; Anas species (various)",
@@ -14718,6 +16908,46 @@
   "bird",
   "合",
   "hé"
+ ],
+ "鹅": [
+  "é",
+  "goose",
+  "⿰",
+  1,
+  "鸟",
+  "bird",
+  "我",
+  "wǒ"
+ ],
+ "鹏": [
+  "péng",
+  "fabulous bird of enormous size",
+  "⿰",
+  1,
+  "鸟",
+  "bird",
+  "朋",
+  "péng"
+ ],
+ "鹤": [
+  "hè",
+  "crane; Grus species (various)",
+  "⿰",
+  1,
+  "鸟",
+  "bird",
+  "隺",
+  "hú"
+ ],
+ "黏": [
+  "nián",
+  "to stick to; glutinous, sticky; glue",
+  "⿰",
+  0,
+  "黍",
+  "millet",
+  "占",
+  "zhàn"
  ],
  "鼓": [
   "gǔ",

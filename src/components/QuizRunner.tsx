@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { Question, QuestionKind } from '../../lib/hangulQuiz';
-import { BLANK } from '../../lib/koreanLesson';
-import { playSfx } from '../../lib/sfx';
-import { speakKorean } from '../../lib/speech';
-import { Icon } from '../Icon';
+import type { Question, QuestionKind } from '../lib/hangulQuiz';
+import { BLANK } from '../lib/course';
+import { LANGUAGE_INFO, type Language } from '../lib/language';
+import { playSfx } from '../lib/sfx';
+import { speak } from '../lib/speech';
+import { Icon } from './Icon';
 
 export interface QuizResult {
   /** Questions answered right on the first try. */
@@ -14,6 +15,7 @@ export interface QuizResult {
 
 interface Props {
   questions: Question[];
+  language?: Language;
   /** Shown above each question, for example the unit name. */
   label: string;
   exitTo: string;
@@ -32,10 +34,11 @@ const PROMPT: Record<QuestionKind, string> = {
   order: 'Put the words in order',
   translate: 'Which sentence means this?',
   hear: 'What did you hear?',
+  choice: 'Pick the right answer',
 };
 
-/** Kinds whose options are Korean (the rest offer romanization or English). */
-const KOREAN_OPTIONS = new Set<QuestionKind>(['listen', 'fill', 'conjugate', 'translate']);
+/** Kinds whose options are in the script being taught (the rest offer romanization or English). */
+const SCRIPT_OPTIONS = new Set<QuestionKind>(['listen', 'fill', 'conjugate', 'translate']);
 const TILES = new Set<QuestionKind>(['spell', 'order']);
 
 /** A sentence with its ___ blank drawn as a box, showing the picked answer once there is one. */
@@ -55,7 +58,7 @@ function Blanked({ text, filled }: { text: string; filled: string | null }) {
  * always finishes on a right answer. Keys 1–9 pick an option or tile, Backspace takes a tile back,
  * Enter continues. Each answer plays a short sound (unless sounds are off in Settings).
  */
-export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Props) {
+export function QuizRunner({ questions, language = 'ko', label, exitTo, onAnswer, onFinish }: Props) {
   const [queue, setQueue] = useState(questions);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -66,16 +69,18 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
   const continueRef = useRef<HTMLButtonElement>(null);
 
   const question = queue[index];
-  const isRight = picked !== null && picked === question?.answer;
+  const lang = LANGUAGE_INFO[language].lang;
+  const right = (option: string) => option === question?.answer || Boolean(question?.accept?.includes(option));
+  const isRight = picked !== null && right(picked);
   const tiled = question ? TILES.has(question.kind) : false;
   const pieces = question?.pieces ?? [...(question?.answer ?? '')];
-  const joiner = question?.kind === 'order' ? ' ' : '';
+  const joiner = question?.kind === 'order' && language === 'ko' ? ' ' : '';
   const slots = tiled ? pieces.length : 0;
 
   // Listening questions play as soon as they appear.
   useEffect(() => {
-    if (question?.kind === 'listen' || question?.kind === 'hear') speakKorean(question.item.say);
-  }, [question]);
+    if (question?.kind === 'listen' || question?.kind === 'hear') speak(question.item.say, language);
+  }, [question, language]);
 
   useEffect(() => {
     if (picked !== null) continueRef.current?.focus();
@@ -84,13 +89,13 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
   const choose = (option: string) => {
     if (picked !== null || !question) return;
     setPicked(option);
-    const right = option === question.answer;
-    playSfx(right ? 'correct' : 'wrong');
+    const correct = right(option);
+    playSfx(correct ? 'correct' : 'wrong');
     if (!answered.current.has(question)) {
       answered.current.add(question);
-      onAnswer?.(question, right);
-      if (right) setCorrect((n) => n + 1);
-      if (!right) setQueue((q) => [...q, question]);
+      onAnswer?.(question, correct);
+      if (correct) setCorrect((n) => n + 1);
+      if (!correct) setQueue((q) => [...q, question]);
     }
   };
 
@@ -157,18 +162,18 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
         <p className="eyebrow">{label}</p>
         <h1>{PROMPT[kind]}</h1>
         {(kind === 'read' || kind === 'meaning') && (
-          <span className={`quiz__glyph${isWord ? ' quiz__glyph--word' : ''}`} lang="ko">
+          <span className={`quiz__glyph${isWord ? ' quiz__glyph--word' : ''}`} lang={lang}>
             {item.text}
           </span>
         )}
         {(kind === 'listen' || kind === 'hear') && (
-          <button type="button" className="quiz__listen" onClick={() => speakKorean(item.say)} aria-label="Play the sound again">
+          <button type="button" className="quiz__listen" onClick={() => speak(item.say, language)} aria-label="Play the sound again">
             <Icon name="sound" />
           </button>
         )}
         {kind === 'fill' && question.prompt && (
           <>
-            <p className="quiz__sentence" lang="ko">
+            <p className="quiz__sentence" lang={lang}>
               <Blanked text={question.prompt} filled={picked} />
             </p>
             <p className="quiz__hint">“{question.hint}”</p>
@@ -176,7 +181,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
         )}
         {kind === 'conjugate' && (
           <>
-            <p className="quiz__sentence" lang="ko">
+            <p className="quiz__sentence" lang={lang}>
               {question.prompt}
             </p>
             <p className="quiz__hint">
@@ -184,6 +189,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
             </p>
           </>
         )}
+        {kind === 'choice' && <p className="quiz__sentence quiz__sentence--plain">{question.prompt}</p>}
         {(kind === 'translate' || kind === 'order') && <p className="quiz__sentence">“{question.prompt}”</p>}
 
         {tiled ? (
@@ -195,7 +201,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
             )}
             <div
               className={`spell__slots${kind === 'order' ? ' spell__slots--words' : ''}${picked === null ? '' : isRight ? ' is-correct' : ' is-wrong'}`}
-              lang="ko"
+              lang={lang}
               aria-label={`Your ${kind === 'order' ? 'sentence' : 'word'}: ${placed || 'empty'}`}
               aria-live="polite"
             >
@@ -211,7 +217,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
                   key={i}
                   type="button"
                   className="choice choice--tile"
-                  lang="ko"
+                  lang={lang}
                   disabled={picked !== null || tiles.includes(i)}
                   onClick={() => placeTile(i)}
                 >
@@ -235,7 +241,7 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
                   key={option}
                   type="button"
                   className={`choice${state}`}
-                  lang={KOREAN_OPTIONS.has(kind) ? 'ko' : undefined}
+                  lang={SCRIPT_OPTIONS.has(kind) ? lang : undefined}
                   disabled={picked !== null}
                   aria-pressed={picked === option}
                   onClick={() => choose(option)}
@@ -260,13 +266,15 @@ export function QuizRunner({ questions, label, exitTo, onAnswer, onFinish }: Pro
             </p>
             {question.full ? (
               <p>
-                <span lang="ko">{question.full.ko}</span> · “{question.full.en}”
+                <span lang={lang}>{question.full.text}</span>
+                {question.full.roman && ` · ${question.full.roman}`}
+                {question.full.en && ` · “${question.full.en}”`}
                 {question.note && ` ${question.note}`}
                 {!isRight && ' It will come back at the end.'}
               </p>
             ) : (
               <p>
-                <span lang="ko">{spoken.word}</span> is read <b>{spoken.roman}</b>
+                <span lang={lang}>{spoken.word}</span> is read <b>{spoken.roman}</b>
                 {spoken.meaning ? ` and means “${spoken.meaning}”.` : '. '}
                 {!spoken.meaning && item.sound}
                 {!isRight && ' It will come back at the end.'}

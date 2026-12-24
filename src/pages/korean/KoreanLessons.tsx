@@ -1,8 +1,8 @@
-import { CourseList } from '../../components/korean/CourseList';
+import { CourseList } from '../../components/CourseList';
 import { VoiceNote } from '../../components/korean/SoundButton';
 import { UnitList } from '../../components/korean/UnitList';
 import { HANGUL_UNITS } from '../../lib/hangul';
-import { COURSE_LESSONS, COURSE_UNITS } from '../../lib/koreanCourse';
+import { COURSE_LESSONS, COURSE_UNITS, KOREAN_COURSE } from '../../lib/koreanCourse';
 import { useProgress } from '../../state/ProgressContext';
 
 export default function KoreanLessonsPage() {
@@ -33,7 +33,7 @@ export default function KoreanLessonsPage() {
         {COURSE_LESSONS.length} lessons in {COURSE_UNITS.length} units, from saying hello to making weekend plans. Every lesson
         is open, so start wherever you like.
       </p>
-      <CourseList cards={state.srs} />
+      <CourseList course={KOREAN_COURSE} cards={state.srs} />
     </section>
   );
 }

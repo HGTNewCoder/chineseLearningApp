@@ -1,4 +1,4 @@
-import { VoiceNote } from '../../components/korean/SoundButton';
+import { VoiceNote } from './SoundButton';
 import { getHangulUnit, type HangulItem } from '../../lib/hangul';
 import { speakKorean, useKoreanVoice } from '../../lib/speech';
 import { useProgress } from '../../state/ProgressContext';
@@ -11,7 +11,7 @@ const SECTIONS = [
   { id: 'tense', title: 'Tense consonants', units: ['tense-consonants'] },
 ];
 
-export default function HangulChartPage() {
+export function HangulChart() {
   const { state } = useProgress();
   const voice = useKoreanVoice();
 
@@ -37,11 +37,10 @@ export default function HangulChartPage() {
   };
 
   return (
-    <section className="page library">
-      <header className="page-head">
-        <h1>Hangul chart</h1>
-        <p>All 40 letters with how they are read.{voice ? ' Tap a letter to hear it.' : ''} Letters you have learned are green.</p>
-      </header>
+    <>
+      <p className="muted">
+        All 40 letters with how they are read.{voice ? ' Tap a letter to hear it.' : ''} Letters you have learned are green.
+      </p>
       <VoiceNote />
       {SECTIONS.map((section) => {
         const items = section.units.flatMap((slug) => getHangulUnit(slug)!.items);
@@ -60,6 +59,6 @@ export default function HangulChartPage() {
           </section>
         );
       })}
-    </section>
+    </>
   );
 }

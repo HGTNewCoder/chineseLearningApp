@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 /** The first unit: each vowel's reading, and the example words its quiz asks to build. */
 const VOWELS: Record<string, string> = { ㅣ: 'i', ㅡ: 'eu', ㅏ: 'a', ㅓ: 'eo', ㅗ: 'o', ㅜ: 'u' };
-const WORDS: Record<string, string> = { ai: '아이', eoi: '어이', oi: '오이', ua: '우아' };
+const WORDS: Record<string, string> = { 'a i': '아이', 'eo i': '어이', 'o i': '오이', 'u a': '우아' };
 
 // Voices differ between machines; without one there are no listening questions.
 // Web Audio is replaced by a counter, so tests can check that answers make a sound.
@@ -122,8 +122,9 @@ test('learns the vowels, then reviews them', async ({ page }) => {
   await page.goto('/zh');
   await expect(page.getByRole('heading', { name: 'Learn to write Chinese, stroke by stroke' })).toBeVisible();
 
-  // The chart marks what was learned.
+  // The chart, now the first tab of Vocabulary, marks what was learned.
   await page.goto('/ko/chart');
+  await expect(page).toHaveURL(/\/ko\/vocabulary$/);
   await expect(page.locator('.jamo')).toHaveCount(40);
   await expect(page.locator('.jamo.is-learned')).toHaveCount(6);
 });
@@ -224,9 +225,34 @@ test('works through a beginner lesson, then reviews its pattern', async ({ page 
   );
 });
 
+test('learns TOPIK words, then builds a flashcard deck from them', async ({ page }) => {
+  await page.goto('/ko/vocabulary');
+  const learning = page.getByRole('navigation', { name: 'Learning', exact: true });
+  await expect(learning.getByRole('link')).toHaveText(['Home', 'Lessons', 'Vocabulary', 'Flashcards', 'Review']);
+  await page.getByRole('tab', { name: /TOPIK 1/ }).click();
+  await page.getByRole('link', { name: /Lesson 1\b/ }).first().click();
+  await expect(page).toHaveURL(/\/ko\/vocabulary\/topik1-1$/);
+  await expect(page.locator('.vocab__row')).toHaveCount(10);
+
+  await page.goto('/ko/flashcards/decks/new');
+  await page.getByLabel('Deck name').fill('My words');
+  await page.getByRole('combobox', { name: 'TOPIK level' }).selectOption('1');
+  await page.getByRole('combobox', { name: 'Lesson' }).selectOption('ko:topik1-1');
+  await page.getByRole('button', { name: 'Select all 10' }).click();
+  await page.getByRole('button', { name: 'Save deck' }).click();
+  await expect(page).toHaveURL(/\/ko\/flashcards\?deck=/);
+  await expect(page.getByRole('radio', { name: /My words/ })).toBeChecked();
+  await page.getByRole('button', { name: 'Start · 10 cards' }).click();
+  await expect(page.locator('.flashcard')).toBeVisible();
+
+  // Korean decks stay out of the Chinese page.
+  await page.goto('/zh/flashcards');
+  await expect(page.getByText('No decks yet.')).toBeVisible();
+});
+
 test('keeps the Korean pages within a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  for (const path of ['/ko', '/ko/lessons', '/ko/lessons/first-consonants', '/ko/lessons/vowels', '/ko/lessons/i-am', '/ko/chart']) {
+  for (const path of ['/ko', '/ko/lessons', '/ko/lessons/first-consonants', '/ko/lessons/vowels', '/ko/lessons/i-am', '/ko/vocabulary', '/ko/vocabulary?level=1', '/ko/vocabulary/topik1-1', '/ko/flashcards', '/ko/flashcards/decks/new']) {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);

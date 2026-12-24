@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { QuizRunner } from '../components/korean/QuizRunner';
+import { QuizRunner } from '../components/QuizRunner';
 import { getHangulItem } from '../lib/hangul';
 import type { Question } from '../lib/hangulQuiz';
-import { getCourseLesson } from '../lib/koreanCourse';
+import { getCourseLesson, KOREAN_COURSE } from '../lib/koreanCourse';
 import { fill } from '../lib/koreanLesson';
-import { exerciseQuestion, orderQuestion } from '../lib/koreanLessonQuiz';
+import { exerciseQuestion, orderQuestion } from '../lib/courseQuiz';
 
 const question = (id: string, options: string[]): Question => {
   const item = getHangulItem(id)!;
@@ -107,7 +107,7 @@ describe('beginner course questions', () => {
   });
 
   it('puts words in order with tiles', () => {
-    const q = { ...orderQuestion(lesson, { ko: '저는 베트남 사람이에요.', en: 'I am Vietnamese.' })!, options: ['사람이에요', '저는', '베트남'] };
+    const q = { ...orderQuestion(KOREAN_COURSE, lesson, { text: '저는 베트남 사람이에요.', en: 'I am Vietnamese.' })!, options: ['사람이에요', '저는', '베트남'] };
     const onAnswer = render1(q);
     expect(screen.getByRole('heading', { name: 'Put the words in order' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /저는/ }));

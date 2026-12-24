@@ -33,8 +33,8 @@ export function AboutPage() {
           fonts, under the <a href={`${base}char-data/ARPHICPL.TXT`}>Arphic Public License</a>.
         </li>
         <li>
-          Korean sounds are spoken by your device’s own text-to-speech voice. Romanization follows the Revised
-          Romanization of Korean.
+          Korean sounds and the Chinese lessons are spoken by your device’s own text-to-speech voice. Romanization follows
+          the Revised Romanization of Korean, written syllable by syllable.
         </li>
         <li>
           Fonts: <a href="https://github.com/lxgw/LxgwWenKai">LXGW WenKai</a>, Noto Sans KR, Inter and
@@ -42,7 +42,14 @@ export function AboutPage() {
         </li>
         <li>
           Vocabulary lists: <a href="https://github.com/drkameleon/complete-hsk-vocabulary">complete-hsk-vocabulary</a>{' '}
-          (MIT License), using HSK 2.0 levels 1–6.
+          (MIT License), using the HSK 3.0 lists: levels 1–6
+          and 7–9.
+        </li>
+        <li>
+          Korean words, levels, readings and English meanings:{' '}
+          <a href="https://krdict.korean.go.kr/eng">Korean-English Learners’ Dictionary</a>, National Institute of Korean
+          Language, licensed <a href="https://creativecommons.org/licenses/by-sa/2.0/kr/">CC BY-SA 2.0 KR</a>. Meanings have
+          been shortened, and the split into TOPIK 1–6 is our own estimate, not an official list.
         </li>
         <li>
           English definitions: <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>, licensed{' '}

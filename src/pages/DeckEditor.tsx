@@ -2,13 +2,20 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { searchWords } from '../lib/decks';
 import type { Word } from '../lib/types';
-import { getLesson, LEVELS, lessonsForLevel, levelOf, loadLevel } from '../lib/vocab';
+import { LANGUAGE_INFO, textOfId, type Language } from '../lib/language';
+import { CHINESE_VOCAB } from '../lib/vocab';
+import type { VocabSource } from '../lib/vocabSource';
 import { useProgress } from '../state/ProgressContext';
 
 const MAX_SHOWN = 100;
 
-/** Loads every word of the given HSK levels, in HSK order. */
-function useLevelWords(levels: number[]): { words: Word[] | null; error: boolean } {
+const COPY: Record<Language, { search: string; all: string; level: string }> = {
+  zh: { search: 'Search characters, pinyin or English', all: 'Type to search every HSK level, or pick a level or lesson to browse.', level: 'HSK level' },
+  ko: { search: 'Search Hangul, romanization or English', all: 'Type to search your lessons and TOPIK 1–6, or pick a level or lesson to browse.', level: 'TOPIK level' },
+};
+
+/** Loads every word of the given levels, in order. A word in two lists is kept once. */
+function useLevelWords({ loadLevel }: VocabSource, levels: number[]): { words: Word[] | null; error: boolean } {
   const key = levels.join(',');
   const [loaded, setLoaded] = useState<{ key: string; words: Word[] } | null>(null);
   const [error, setError] = useState(false);
@@ -17,18 +24,21 @@ function useLevelWords(levels: number[]): { words: Word[] | null; error: boolean
     let active = true;
     setError(false);
     Promise.all(key.split(',').filter(Boolean).map((l) => loadLevel(Number(l))))
-      .then((maps) => active && setLoaded({ key, words: maps.flatMap((m) => [...m.values()]) }))
+      .then((maps) => active && setLoaded({ key, words: [...new Map(maps.flatMap((m) => [...m])).values()] }))
       .catch(() => active && setError(true));
     return () => {
       active = false;
     };
-  }, [key]);
+  }, [key, loadLevel]);
 
   return { words: loaded?.key === key ? loaded.words : null, error };
 }
 
-export function DeckEditorPage() {
-  const { deckId } = useParams();
+export function DeckEditorPage({ vocab = CHINESE_VOCAB }: { vocab?: VocabSource }) {
+  // Korean pages match with a wildcard route, so read the id from the end of the path.
+  const params = useParams();
+  const last = params.deckId ?? params['*']?.split('/').pop();
+  const deckId = last === 'new' ? undefined : last;
   const { state } = useProgress();
   const existing = deckId ? state.decks[deckId] : undefined;
 
@@ -36,33 +46,38 @@ export function DeckEditorPage() {
     return (
       <section className="page">
         <h1>Deck not found</h1>
-        <Link to="/zh/flashcards" className="btn">
+        <Link to={`/${vocab.language}/flashcards`} className="btn">
           Back to flashcards
         </Link>
       </section>
     );
   }
-  return <DeckForm key={deckId ?? 'new'} deckId={deckId} initialName={existing?.name ?? ''} initialWords={existing?.wordIds ?? []} />;
+  return <DeckForm key={deckId ?? 'new'} vocab={vocab} deckId={deckId} initialName={existing?.name ?? ''} initialWords={existing?.wordIds ?? []} />;
 }
 
 interface FormProps {
+  vocab: VocabSource;
   deckId?: string;
   initialName: string;
   initialWords: string[];
 }
 
-function DeckForm({ deckId, initialName, initialWords }: FormProps) {
+function DeckForm({ vocab, deckId, initialName, initialWords }: FormProps) {
+  const { language, levels, levelName, levelOf, lessonsForLevel, getLesson } = vocab;
+  const copy = COPY[language];
+  const { lang } = LANGUAGE_INFO[language];
+  const path = `/${language}/flashcards`;
   const { saveDeck, deleteDeck } = useProgress();
   const navigate = useNavigate();
   const [name, setName] = useState(initialName);
   const [selected, setSelected] = useState(() => initialWords.filter((id) => levelOf(id) !== undefined));
   const [query, setQuery] = useState('');
-  const [level, setLevel] = useState(0); // 0 = all levels
+  const [level, setLevel] = useState<number | null>(null); // null = all levels
   const [lessonId, setLessonId] = useState('');
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
-  const browsing = level > 0 || query.trim() !== '';
-  const { words, error } = useLevelWords(browsing ? (level ? [level] : LEVELS) : []);
+  const browsing = level !== null || query.trim() !== '';
+  const { words, error } = useLevelWords(vocab, browsing ? (level !== null ? [level] : levels) : []);
   const lesson = getLesson(lessonId);
 
   const results = useMemo(() => {
@@ -85,12 +100,12 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
   const trimmedName = name.trim();
   const save = () => {
     const id = saveDeck({ name: trimmedName, wordIds: selected }, deckId);
-    navigate(`/zh/flashcards?deck=${id}`);
+    navigate(`${path}?deck=${id}`);
   };
 
   return (
     <section className="page deck-editor">
-      <Link to="/zh/flashcards" className="back-link">
+      <Link to={path} className="back-link">
         ← Flashcards
       </Link>
       <h1>{deckId ? 'Edit deck' : 'New deck'}</h1>
@@ -107,8 +122,8 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
         {selected.length ? (
           <div className="word-chips">
             {selected.map((id) => (
-              <button key={id} className="chip chip--removable" onClick={() => toggle(id)} aria-label={`Remove ${id}`}>
-                <span lang="zh-Hans">{id}</span> ×
+              <button key={id} className="chip chip--removable" onClick={() => toggle(id)} aria-label={`Remove ${textOfId(id)}`}>
+                <span lang={lang}>{textOfId(id)}</span> ×
               </button>
             ))}
           </div>
@@ -124,31 +139,31 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
           className="deck-editor__search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search characters, pinyin or English"
+          placeholder={copy.search}
           aria-label="Search words"
         />
         <div className="flashcards__pickers">
           <select
-            aria-label="HSK level"
-            value={level}
+            aria-label={copy.level}
+            value={level ?? ''}
             onChange={(e) => {
-              setLevel(Number(e.target.value));
+              setLevel(e.target.value === '' ? null : Number(e.target.value));
               setLessonId('');
             }}
           >
-            <option value={0}>All levels</option>
-            {LEVELS.map((l) => (
+            <option value="">All levels</option>
+            {levels.map((l) => (
               <option key={l} value={l}>
-                HSK {l}
+                {levelName(l)}
               </option>
             ))}
           </select>
-          {level > 0 && (
+          {level !== null && (
             <select aria-label="Lesson" value={lessonId} onChange={(e) => setLessonId(e.target.value)}>
               <option value="">All lessons</option>
               {lessonsForLevel(level).map((l) => (
                 <option key={l.id} value={l.id}>
-                  Lesson {l.number}: {l.wordIds.slice(0, 3).join(' ')}…
+                  Lesson {l.number}: {l.wordIds.slice(0, 3).map(textOfId).join(' ')}…
                 </option>
               ))}
             </select>
@@ -156,7 +171,7 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
         </div>
 
         {!browsing ? (
-          <p className="hint">Type to search all 6 HSK levels, or pick a level or lesson to browse.</p>
+          <p className="hint">{copy.all}</p>
         ) : error ? (
           <p className="error">Couldn’t load words. Check your connection and try again.</p>
         ) : !words ? (
@@ -178,16 +193,16 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
                 <li key={w.id}>
                   <label className={`word-row${selectedSet.has(w.id) ? ' is-selected' : ''}`}>
                     <input type="checkbox" checked={selectedSet.has(w.id)} onChange={() => toggle(w.id)} />
-                    <span className="word-row__hanzi" lang="zh-Hans">
+                    <span className="word-row__hanzi" lang={lang}>
                       {w.hanzi}
                     </span>
                     <span className="word-row__text">
-                      <span className="word-row__pinyin" lang="zh-Latn-pinyin">
+                      <span className="word-row__pinyin" lang={language === 'zh' ? 'zh-Latn-pinyin' : 'ko-Latn'}>
                         {w.pinyin}
                       </span>
                       <span className="word-row__english">{w.english}</span>
                     </span>
-                    <span className="word-row__level">HSK {w.hsk}</span>
+                    <span className="word-row__level">{levelName(w.hsk)}</span>
                   </label>
                 </li>
               ))}
@@ -200,7 +215,7 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
         <button className="btn btn-primary" onClick={save} disabled={!trimmedName || selected.length === 0}>
           Save deck
         </button>
-        <Link to="/zh/flashcards" className="btn">
+        <Link to={path} className="btn">
           Cancel
         </Link>
         {deckId &&
@@ -210,7 +225,7 @@ function DeckForm({ deckId, initialName, initialWords }: FormProps) {
                 className="btn btn-danger"
                 onClick={() => {
                   deleteDeck(deckId);
-                  navigate('/zh/flashcards');
+                  navigate(path);
                 }}
               >
                 Yes, delete deck

@@ -1,6 +1,10 @@
 import type { CharacterJson } from 'hanzi-writer';
 
 const cache = new Map<string, Promise<CharacterJson>>();
+const loaded = new Map<string, CharacterJson>();
+
+/** Stroke data that has already arrived, so a character can be drawn without an empty first frame. */
+export const loadedCharData = (char: string) => loaded.get(char) ?? null;
 
 /** Loads stroke data bundled into public/char-data/ by scripts/build-char-data.mjs. */
 export function loadCharData(char: string): Promise<CharacterJson> {
@@ -10,7 +14,7 @@ export function loadCharData(char: string): Promise<CharacterJson> {
       if (!res.ok) throw new Error(`No stroke data for "${char}"`);
       return res.json() as Promise<CharacterJson>;
     });
-    pending.catch(() => cache.delete(char));
+    pending.then((data) => loaded.set(char, data), () => cache.delete(char));
     cache.set(char, pending);
   }
   return pending;

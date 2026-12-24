@@ -49,7 +49,7 @@ describe('stageCounts', () => {
 describe('levelProgress', () => {
   it('reports learned and mastered words for every HSK level', () => {
     const levels = levelProgress({ 一: card(5, at(20)), 我: card(2, at(12)) });
-    expect(levels.map((l) => l.hsk)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(levels.map((l) => l.hsk)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(levels[0]).toMatchObject({ learned: 2, mastered: 1 });
     expect(levels[0].total).toBeGreaterThan(100);
   });

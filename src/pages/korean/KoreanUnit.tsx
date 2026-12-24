@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Icon } from '../../components/Icon';
 import { LetterBuild } from '../../components/korean/LetterBuild';
-import { QuizRunner, type QuizResult } from '../../components/korean/QuizRunner';
+import { QuizRunner, type QuizResult } from '../../components/QuizRunner';
 import { SoundButton, VoiceNote } from '../../components/korean/SoundButton';
 import { getHangulUnit, HANGUL_UNITS, type HangulUnit } from '../../lib/hangul';
-import { getCourseLesson } from '../../lib/koreanCourse';
-import { CourseLessonFlow } from './CourseLesson';
+import { getCourseLesson, KOREAN_COURSE } from '../../lib/koreanCourse';
+import { CourseLessonFlow } from '../../components/CourseLesson';
 import { buildUnitQuiz, type Question } from '../../lib/hangulQuiz';
 import { JAMO } from '../../lib/jamo';
 import { useKoreanVoice } from '../../lib/speech';
@@ -18,7 +18,7 @@ export default function KoreanUnitPage() {
   const { slug = '' } = useParams();
   const unit = getHangulUnit(slug);
   const lesson = unit ? undefined : getCourseLesson(slug);
-  if (lesson) return <CourseLessonFlow key={lesson.id} lesson={lesson} />;
+  if (lesson) return <CourseLessonFlow key={lesson.id} course={KOREAN_COURSE} lesson={lesson} />;
   if (!unit) {
     return (
       <section className="page empty-state">

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { HANGUL_UNITS } from '../lib/hangul';
 import { buildReviewQuiz } from '../lib/hangulQuiz';
-import { COURSE_LESSONS, COURSE_UNITS, getCourseLesson, lessonDone, nextLesson } from '../lib/koreanCourse';
+import { BLANK, lessonDone, nextLesson } from '../lib/course';
+import { COURSE_LESSONS, COURSE_UNITS, getCourseLesson, KOREAN_COURSE } from '../lib/koreanCourse';
 import { conjugate } from '../lib/koreanGrammar';
-import { BLANK, lessonId } from '../lib/koreanLesson';
-import { buildLessonQuiz, buildPatternQuestion, orderQuestion, wordsOf, wrongForms } from '../lib/koreanLessonQuiz';
+import { lessonId } from '../lib/koreanLesson';
+import { buildLessonQuiz, buildPatternQuestion, orderQuestion, wordsOf, wrongForms } from '../lib/courseQuiz';
 
 /** A small seeded generator so shuffles are repeatable. */
 function seeded(seed: number) {
@@ -34,11 +35,11 @@ describe('course data', () => {
 
   it('teaches each word once, with a romanization and a meaning', () => {
     const words = COURSE_LESSONS.flatMap((l) => l.words);
-    const texts = words.map((w) => w.ko);
+    const texts = words.map((w) => w.text);
     expect(new Set(texts).size).toBe(texts.length);
     for (const word of words) {
-      expect(word.roman, word.ko).toMatch(/^[a-z ]+$/);
-      expect(word.en.length, word.ko).toBeGreaterThan(0);
+      expect(word.roman, word.text).toMatch(/^[a-z ]+$/);
+      expect(word.en.length, word.text).toBeGreaterThan(0);
     }
     for (const lesson of COURSE_LESSONS.filter((l) => !l.review)) {
       expect(lesson.words.length, lesson.slug).toBeGreaterThanOrEqual(8);
@@ -66,7 +67,7 @@ describe('course data', () => {
         }
         expect(new Set(exercise.options).size, `${lesson.slug}: ${exercise.options}`).toBe(exercise.options.length);
         expect(exercise.options.length).toBeGreaterThanOrEqual(2);
-        if (exercise.kind === 'fill') expect(exercise.ko.split(BLANK), `${lesson.slug}: ${exercise.ko}`).toHaveLength(2);
+        if (exercise.kind === 'fill') expect(exercise.text.split(BLANK), `${lesson.slug}: ${exercise.text}`).toHaveLength(2);
       }
     }
   });
@@ -74,7 +75,7 @@ describe('course data', () => {
   it('has at least two sentences per lesson that can be put in order', () => {
     for (const lesson of COURSE_LESSONS) {
       const orderable = [...lesson.examples, ...lesson.dialogue].filter((s) => {
-        const n = wordsOf(s.ko).length;
+        const n = wordsOf(s).length;
         return n >= 3 && n <= 7;
       });
       expect(orderable.length, lesson.slug).toBeGreaterThanOrEqual(2);
@@ -86,7 +87,7 @@ describe('lesson quiz', () => {
   const lesson = getCourseLesson('object')!;
 
   it('asks word meanings first, then the lesson practice and two sentences to order', () => {
-    const quiz = buildLessonQuiz(lesson, { listen: false, random: seeded(1) });
+    const quiz = buildLessonQuiz(KOREAN_COURSE, lesson, { listen: false, random: seeded(1) });
     expect(quiz.slice(0, 5).every((q) => q.kind === 'meaning')).toBe(true);
     expect(quiz.filter((q) => q.kind === 'order')).toHaveLength(2);
     expect(quiz).toHaveLength(5 + lesson.practice.length + 2);
@@ -95,34 +96,34 @@ describe('lesson quiz', () => {
   });
 
   it('adds listening questions when there is a Korean voice', () => {
-    const quiz = buildLessonQuiz(lesson, { listen: true, random: seeded(2) });
+    const quiz = buildLessonQuiz(KOREAN_COURSE, lesson, { listen: true, random: seeded(2) });
     const heard = quiz.filter((q) => q.kind === 'hear');
     expect(heard).toHaveLength(2);
     for (const q of heard) expect(q.options).toContain(q.answer);
   });
 
   it('grades sentence questions on the lesson card and meanings on the word card', () => {
-    const quiz = buildLessonQuiz(lesson, { listen: false, random: seeded(3) });
+    const quiz = buildLessonQuiz(KOREAN_COURSE, lesson, { listen: false, random: seeded(3) });
     for (const q of quiz) expect(q.item.id).toBe(q.kind === 'meaning' ? `ko:${q.item.text}` : lesson.id);
   });
 
   it('builds order questions whose tiles spell the answer', () => {
-    const q = orderQuestion(lesson, { ko: '저는 커피를 마셔요.', en: 'I drink coffee.' }, seeded(4))!;
+    const q = orderQuestion(KOREAN_COURSE, lesson, { text: '저는 커피를 마셔요.', en: 'I drink coffee.' }, seeded(4))!;
     expect(q.answer).toBe('저는 커피를 마셔요');
-    expect(wordsOf('네, 감사합니다.')).toEqual(['네', '감사합니다']);
+    expect(wordsOf({ text: '네, 감사합니다.' })).toEqual(['네', '감사합니다']);
     expect([...q.options].sort()).toEqual([...q.pieces!].sort());
     expect(q.options.join(' ')).not.toBe(q.answer);
   });
 
   it('fills the blank in the finished sentence', () => {
-    const quiz = buildLessonQuiz(getCourseLesson('i-am')!, { listen: false, random: seeded(5) });
+    const quiz = buildLessonQuiz(KOREAN_COURSE, getCourseLesson('i-am')!, { listen: false, random: seeded(5) });
     const fill = quiz.find((q) => q.kind === 'fill' && q.prompt === '저는 학생___.')!;
     expect(fill.answer).toBe('이에요');
-    expect(fill.full?.ko).toBe('저는 학생이에요.');
+    expect(fill.full?.text).toBe('저는 학생이에요.');
   });
 
   it('generates conjugation options with one right form', () => {
-    const quiz = buildLessonQuiz(getCourseLesson('present')!, { listen: false, random: seeded(6) });
+    const quiz = buildLessonQuiz(KOREAN_COURSE, getCourseLesson('present')!, { listen: false, random: seeded(6) });
     const q = quiz.find((x) => x.kind === 'conjugate' && x.prompt === '마시다')!;
     expect(q.answer).toBe('마셔요');
     expect(q.options).toHaveLength(4);
@@ -133,9 +134,9 @@ describe('lesson quiz', () => {
 describe('course progress and review', () => {
   it('counts a lesson as done once its pattern card exists', () => {
     const first = COURSE_LESSONS[0];
-    expect(nextLesson({})).toBe(first);
+    expect(nextLesson(KOREAN_COURSE, {})).toBe(first);
     expect(lessonDone({ [first.id]: {} }, first)).toBe(true);
-    expect(nextLesson({ [first.id]: {} })).toBe(COURSE_LESSONS[1]);
+    expect(nextLesson(KOREAN_COURSE, { [first.id]: {} })).toBe(COURSE_LESSONS[1]);
   });
 
   it('reviews lesson cards with their practice and course words by meaning', () => {
@@ -149,6 +150,6 @@ describe('course progress and review', () => {
   });
 
   it('can build a review question for every lesson', () => {
-    for (const lesson of COURSE_LESSONS) expect(buildPatternQuestion(lesson, seeded(8)).item.id).toBe(lesson.id);
+    for (const lesson of COURSE_LESSONS) expect(buildPatternQuestion(KOREAN_COURSE, lesson, seeded(8)).item.id).toBe(lesson.id);
   });
 });

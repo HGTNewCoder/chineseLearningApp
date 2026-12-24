@@ -15,7 +15,7 @@ export function WelcomePage() {
             中
           </span>
           <h2>Chinese</h2>
-          <p>Write characters stroke by stroke, with every stroke checked. HSK 1–6, 500 lessons.</p>
+          <p>Write characters stroke by stroke, with every stroke checked. Every HSK 3.0 word, plus HSK 1 lessons.</p>
           <span>Start Chinese →</span>
         </Link>
         <Link to="/ko" className="welcome__choice welcome__choice--ko">
@@ -23,7 +23,7 @@ export function WelcomePage() {
             한
           </span>
           <h2>Korean</h2>
-          <p>Learn to read Hangul from the first letter to real words, with sound and quick quizzes.</p>
+          <p>Learn Hangul from the first letter, then beginner grammar and TOPIK words, with quick quizzes.</p>
           <span>Start Korean →</span>
         </Link>
       </div>

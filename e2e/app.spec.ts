@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** The active drawing canvas, once its stroke data has loaded. */
 async function drawingCanvas(page: Page) {
@@ -112,6 +112,15 @@ test('walks through a word stroke by stroke', async ({ page }) => {
   await expect(page.getByText('Character 2 of 2 · Stroke 1 of 5')).toBeVisible();
 });
 
+/** The player is replaced while a clip loads, so press play again until the current one is running. */
+const expectPlays = (player: Locator) =>
+  expect
+    .poll(() => player.evaluate(async (audio: HTMLAudioElement) => {
+      if (audio.paused) await audio.play().catch(() => {});
+      return audio.currentTime;
+    }))
+    .toBeGreaterThan(0);
+
 test('listens to a contextual example during a lesson', async ({ page }) => {
   await page.goto('/zh/vocabulary/hsk1-1');
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
@@ -122,14 +131,12 @@ test('listens to a contextual example during a lesson', async ({ page }) => {
   await examples.getByLabel('Example').selectOption({ label: 'Dialogue · At the tea counter' });
   await expect(examples.getByText(/Bạn có trà không/)).toBeVisible();
   const player = examples.locator('audio');
-  await player.evaluate((audio: HTMLAudioElement) => audio.play());
-  await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+  await expectPlays(player);
   await page.context().setOffline(true);
   await examples.locator('summary').click();
   await expect(player).toHaveCount(0);
   await examples.locator('summary').click();
-  await player.evaluate((audio: HTMLAudioElement) => audio.play());
-  await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+  await expectPlays(player);
   await page.context().setOffline(false);
   await page.getByRole('button', { name: /From memory/ }).click();
   await expect(examples).toHaveCount(0);
@@ -181,11 +188,10 @@ test('shows the Chinese links and opens settings from the gear', async ({ page, 
   await expect(settings).toHaveAttribute('aria-current', 'page');
 });
 
-test('keeps the HSK lessons in Vocabulary while Lessons is empty', async ({ page }) => {
+test('keeps the HSK word lessons in Vocabulary', async ({ page }) => {
   await page.goto('/zh/lessons');
-  await expect(page.getByRole('heading', { name: 'New lessons are on the way' })).toBeVisible();
   await expect(page.locator('.lesson-card')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Go to Vocabulary' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Vocabulary' }).click();
   await expect(page.getByRole('heading', { name: /^Vocabulary/ })).toBeVisible();
   await page.getByRole('link', { name: /Lesson 1\b/ }).first().click();
   await expect(page).toHaveURL(/\/zh\/vocabulary\/hsk1-1$/);
@@ -196,6 +202,86 @@ test('keeps the HSK lessons in Vocabulary while Lessons is empty', async ({ page
   // The old Skills page is gone; its links go home.
   await page.goto('/zh/skills');
   await expect(page).toHaveURL(/\/zh$/);
+});
+
+test('works through an HSK 1 lesson, then reviews it apart from writing', async ({ page }) => {
+  test.slow(); // about 20 questions
+  // Without a voice there are no listening questions, whichever machine runs this.
+  await page.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
+  await page.goto('/zh/lessons');
+  await expect(page.getByRole('heading', { name: 'HSK 1', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: /I am a student/ }).click();
+  await expect(page).toHaveURL(/\/zh\/lessons\/to-be$/);
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+
+  // Words come one at a time, never as a list.
+  await expect(page.getByText('Word 1 of 11')).toBeVisible();
+  for (let i = 0; i < 10; i++) await page.getByRole('button', { name: 'Next word' }).click();
+  await expect(page.getByText('Word 11 of 11')).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByRole('row', { name: /Nationality/ })).toContainText('你是哪国人？');
+  await page.getByRole('button', { name: 'Start the quiz' }).click();
+
+  // Answer with whatever comes first; missed questions come back once.
+  const dialogue = page.getByRole('heading', { name: 'Dialogue' });
+  for (let i = 0; i < 40 && !(await dialogue.isVisible()); i++) {
+    const words = page.getByRole('group', { name: 'Words' });
+    if (await words.isVisible()) {
+      const count = await words.getByRole('button').count();
+      for (let t = 0; t < count; t++) await words.getByRole('button').nth(t).click();
+    } else {
+      await page.getByRole('group', { name: 'Answers' }).getByRole('button').first().click();
+    }
+    await page.getByRole('button', { name: 'Continue' }).click();
+  }
+  // The dialogue closes the lesson. New words are marked, and pinyin and meaning can be hidden.
+  await expect(dialogue).toBeVisible();
+  await expect(page.locator('mark.new-word', { hasText: '中国' }).first()).toBeVisible();
+  const pinyin = page.getByText('Nǐ shì nǎ guó rén?');
+  await expect(pinyin).toBeVisible();
+  await page.getByRole('button', { name: 'Hide pinyin' }).click();
+  await expect(pinyin).toBeHidden();
+  await page.getByRole('button', { name: 'Hide meaning' }).click();
+  await expect(page.getByText('What country are you from?')).toBeHidden();
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.getByRole('heading', { name: 'Lesson complete' })).toBeVisible();
+
+  // 11 words and the pattern are due under Lessons; the writing deck stays empty.
+  await page.goto('/zh');
+  await expect(page.getByRole('link', { name: /Review your lessons/ })).toContainText('12');
+  await expect(page.getByRole('link', { name: /0\s*Due for review/ })).toBeVisible();
+  await page.goto('/zh/review');
+  await expect(page.getByRole('group', { name: /Answers|Words/ })).toBeVisible();
+  await page.goto('/zh/practice');
+  await expect(page.getByRole('heading', { name: 'Nothing to review right now' })).toBeVisible();
+});
+
+test('takes a character apart like a short video', async ({ page }) => {
+  await page.goto('/zh/lessons/name');
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+  await page.getByRole('button', { name: 'Next word' }).click();
+
+  // 你 plays by itself: writing with its meaning, then each part in red.
+  await expect(page.locator('.player__meaning')).toHaveText('bạn');
+  await expect(page.getByText(/Bộ Nhân đứng \(亻\): phần gợi nghĩa/)).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.player__stroke.is-lit')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('button', { name: 'Next scene' }).click();
+  await expect(page.locator('.player__stroke.is-lit')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Next scene' }).click();
+  await expect(page.locator('.player__piece')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Next scene' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Watch again' }).click();
+  await expect(page.locator('.player__meaning')).toHaveText('bạn');
+});
+
+test('keeps the Chinese pages within a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const path of ['/zh', '/zh/lessons', '/zh/lessons/numbers', '/zh/review', '/zh/vocabulary', '/zh/vocabulary?hsk=7']) {
+    await page.goto(path);
+    await expect(page.locator('h1').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
+  }
 });
 
 test('flips through a deck with flashcards', async ({ page }) => {

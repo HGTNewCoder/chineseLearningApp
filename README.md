@@ -13,7 +13,8 @@ A web app for learning new scripts, formerly Hanzi Trainer. Pick a language on t
 
 It shows you the English meaning and pinyin, you draw the characters with your mouse (or finger), and it checks every stroke's shape, direction and order.
 
-- **Vocabulary:** 500 word lessons covering HSK 1–6 (4,991 words, 10 per lesson). The Lessons tab is empty for now while new structured lessons are written. Each word goes through four steps: watch the animation, step through it stroke by stroke, trace it, then write it from memory.
+- **Lessons:** a structured HSK 1 course (HSK 3.0): 40 lessons with sounds and tones, dialogues, words, grammar and quizzes.
+- **Vocabulary:** 1,009 word lessons covering the HSK 3.0 lists, levels 1–6 and 7–9 (10,057 words, 10 per lesson). Each word goes through four steps: watch the animation, step through it stroke by stroke, trace it, then write it from memory.
 - During Watch, open **Words in context** on selected words to follow the recording with synchronized pinyin and Vietnamese translations. **Character radicals** appears below the writing exercise for more complex characters and returns after recall. The **Radical** tab indexes the 214 Kangxi radicals with examples.
 - In **Practice → Listening**, choose from all 22 recordings. Playback follows the pinyin word by word and highlights the corresponding Vietnamese phrase at slow, normal or fast speed.
 - **Practice** (from Home or the end of a lesson): spaced-repetition review (Leitner boxes, 0/1/3/7/14 days). A word passes with at most one mistake per character, and missed words come back at the end of the session.
@@ -86,7 +87,8 @@ Each account has its own local copy, including changes waiting to sync. Logging 
 
 - Stroke checking and animation: [Hanzi Writer](https://hanziwriter.org) (MIT).
 - Stroke data: [`hanzi-writer-data`](https://github.com/chanind/hanzi-writer-data), from Make Me a Hanzi, under the Arphic Public License (its text is shipped at `/char-data/ARPHICPL.TXT`).
-- Vocabulary: HSK 2.0 levels 1–6 from [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT), with English definitions from CC-CEDICT (CC BY-SA 4.0). `npm run vocab` regenerates `src/data/lessons.json` and `public/vocab/`. Hand-written prompts for ambiguous words are in `OVERRIDES` in `scripts/build-vocab.mjs`.
+- Korean vocabulary: [Korean-English Learners’ Dictionary](https://krdict.korean.go.kr/eng), National Institute of Korean Language (CC BY-SA 2.0 KR). The split into TOPIK 1–6 is our own estimate. `scripts/build-topik.mjs` builds it from the XML download.
+- Chinese vocabulary: HSK 3.0 levels 1–6 and 7–9 from [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT), with English definitions from CC-CEDICT (CC BY-SA 4.0). `npm run vocab` regenerates `src/data/lessons.json` and `public/vocab/`. Hand-written prompts for ambiguous words are in `OVERRIDES` in `scripts/build-vocab.mjs`.
 - App icons are drawn from the stroke data of 字 (`npm run icons`).
 
 Credits are shown in the app on the About page.

@@ -1,8 +1,9 @@
+import { splitRoman } from './koreanRoman';
 import { KO_PREFIX } from './language';
 
 /**
  * The Hangul reading course. Romanization follows the Revised Romanization of Korean, which
- * spells how a word is pronounced (so 한국어 is "hangugeo"). Each item carries `say`, the text
+ * spells how a word is pronounced (so 한국어 is "han gu geo", one group per block). Each item carries `say`, the text
  * handed to speech synthesis: a lone letter is voiced inside a syllable (ㅏ as 아, ㄱ as 가)
  * because most voices read a bare letter by its name.
  */
@@ -41,11 +42,11 @@ const item = (
 ): HangulItem => ({
   id: `${KO_PREFIX}${text}`,
   text,
-  roman,
+  roman: splitRoman(text, roman),
   sound,
   say,
   meaning,
-  example: example && { word: example[0], roman: example[1], meaning: example[2] },
+  example: example && { word: example[0], roman: splitRoman(example[0], example[1]), meaning: example[2] },
 });
 
 const unit = (slug: string, title: string, summary: string, glyph: string, intro: string[], items: HangulItem[]): HangulUnit => ({

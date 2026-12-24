@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { PromptCard } from '../components/PromptCard';
 import { ResultBanner } from '../components/ResultBanner';
 import { WordWriter, type WordWriterHandle } from '../components/WordWriter';
-import { forLanguage } from '../lib/language';
+import { writingCards } from '../lib/language';
 import { buildQueue, isPass, type Card } from '../lib/srs';
 import type { LessonProgress } from '../lib/storage';
 import { LESSONS, levelOf } from '../lib/vocab';
@@ -22,7 +22,8 @@ interface Result {
 
 /** Words from lessons the user has started that aren't in the deck yet. */
 function startedLessonWordIds(lessons: Record<string, LessonProgress>): string[] {
-  return LESSONS.filter((l) => (lessons[l.id]?.completedWordIds.length ?? 0) > 0).flatMap((l) => l.wordIds);
+  // The HSK lists changed in 2026: a lesson only counts as started if one of its current words was learned in it.
+  return LESSONS.filter((l) => lessons[l.id]?.completedWordIds.some((id) => l.wordIds.includes(id))).flatMap((l) => l.wordIds);
 }
 
 function makeQueue(srs: Record<string, Card>, lessons: Record<string, LessonProgress>, includeNotDue = false) {
@@ -95,7 +96,7 @@ function WritingPractice() {
     setTally({ passed: 0, failed: 0 });
   };
 
-  const hasCards = Object.keys(forLanguage(state.srs, 'zh')).length > 0;
+  const hasCards = Object.keys(writingCards(state.srs)).length > 0;
 
   if (queue.length === 0) {
     return (

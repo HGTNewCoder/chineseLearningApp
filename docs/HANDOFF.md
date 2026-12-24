@@ -2,9 +2,35 @@
 
 Cập nhật: 2026-12-21. File này giữ lại context của các phiên làm việc trước, để chuyển sang công cụ khác (Codex, Claude Code…) vẫn làm tiếp được. Quy tắc kỹ thuật và cấu trúc code nằm ở [AGENTS.md](../AGENTS.md).
 
-## 0. Mới nhất (2026-12-22, phiên 4): khoá tiếng Hàn sơ cấp, Phần 1
+## 0. Mới nhất (2026-12-23, phiên 6): Lessons tiếng Trung dạy từng từ bằng hoạt ảnh
 
-- **Đã push** 3 commit lên https://github.com/HGTNewCoder/chineseLearningApp (remote `hgt`; `origin` vẫn là repo gốc FilPTNK). Phần việc dưới đây đã commit trên `master` ở máy, **chưa push**.
+Đã commit và push lên remote `hgt` (cùng với phần của phiên 5 bên dưới).
+
+- **Người dùng yêu cầu:** bỏ trang danh sách "New words", dạy từng từ một và phân tích chữ như video; hội thoại đưa ra cuối, tô đỏ từ mới kèm nghĩa; quiz giữ nguyên. Chưa cập nhật theo đề cương HSK 3.0 gốc.
+- **Flow mới (chỉ tiếng Trung):** mở bài → từng từ → ngữ pháp → quiz → hội thoại → xong. Tiếng Hàn giữ flow cũ.
+- **Phần gợi âm** chỉ nói một câu: là phần gợi âm, đọc thế nào. Mẹo nhớ tự nghĩ ra phải ghi "Mẹo nhớ". Chữ không phân tích được thì chỉ viết và đọc.
+- **Người dùng đã duyệt mẫu** (Unit 2 bài 1 và 休息), nên đã viết đủ: 248 chữ trong `src/data/chinese/characters.ts` (159 chữ tách thành phần, còn lại chỉ viết nét, có câu gợi hình nếu là chữ tượng hình) và nghĩa tiếng Việt của 294 từ trong `words.ts`.
+- **Slide đầu của mỗi chữ** có ngay pinyin và nghĩa; từ một chữ không còn slide cuối lặp lại. Đã bỏ hết âm Hán Việt theo yêu cầu người dùng, đừng thêm lại.
+- **Chưa có người rành chữ Hán soát** các lời giải thích.
+- **Tiếp theo:** HSK 2 (cần viết bài, từ và phân tích chữ), hoặc đối chiếu đề cương HSK 3.0 gốc. Chờ người dùng chọn.
+
+## 0.0b Phiên 5 (2026-12-22): HSK 3.0, khoá HSK 1, từ vựng TOPIK
+
+Đã commit và push lên remote `hgt` cùng phiên 6.
+
+- **Tiếng Hàn:**
+  - Phiên âm tách theo âm tiết ở mọi nơi (`an nyeong ha se yo`).
+  - Tab **Vocabulary**: bảng chữ Hangul, rồi 11.064 từ chia TOPIK 1–6. Nguồn là từ điển krdict (CC BY-SA 2.0 KR, đã ghi ở About); cách chia 6 cấp là ước lượng, không phải danh sách chính thức. Bỏ tab Chart.
+  - **Flashcards** như bên tiếng Trung, có bộ thẻ tự tạo.
+- **Tiếng Trung:**
+  - Từ vựng theo HSK 3.0: 10.057 từ, 1.009 bài, thêm HSK 7–9. Thẻ của từ đã học được giữ nguyên, kể cả 189 từ bị loại.
+  - **Lessons:** khoá HSK 1 gồm 7 unit, 40 bài, nội dung tự viết. Nghiên cứu và khung HSK 2–6 ở `docs/research/chinese-curriculum.md`.
+  - Thẻ của khoá học dùng id `zh:…`, ôn ở `/zh/review`, tách khỏi hàng ôn viết chữ.
+- **Tiếp theo:** người dùng soát chất lượng HSK 1 trước khi viết HSK 2. Tiếng Hàn Phần 2 (A2) làm sau.
+
+## 0.0a Phiên 4 (2026-12-22): khoá tiếng Hàn sơ cấp, Phần 1
+
+- **Đã push** 3 commit lên https://github.com/HGTNewCoder/chineseLearningApp (remote `hgt`; `origin` vẫn là repo gốc FilPTNK). Phần việc dưới đây đã commit và push.
 - **Nghiên cứu giáo trình:** `docs/research/korean-curriculum.md` (Mirinae Lv.1–2, Sejong, KIIP, TTMIK, TOPIK I). Người dùng đã duyệt và chọn làm Phần 1 trước.
 - **Phần 1 (A1):** 6 unit × 6 bài, bài thứ 6 mỗi unit là bài ôn. Tổng 305 từ.
   - Dữ liệu ở `src/data/korean/unit1–6.ts`. Giải thích ngữ pháp bằng tiếng Anh, gom bài theo chủ đề (hai lựa chọn mặc định, người dùng không phản đối).

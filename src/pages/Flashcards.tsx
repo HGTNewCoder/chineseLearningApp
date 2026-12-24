@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { Icon } from '../components/Icon';
 import { WordWriter } from '../components/WordWriter';
 import { liveDecks } from '../lib/decks';
 import {
@@ -12,7 +13,10 @@ import {
   type FlashcardSession,
 } from '../lib/flashcards';
 import type { Word } from '../lib/types';
-import { levelOf } from '../lib/vocab';
+import { LANGUAGE_INFO, textOfId, type Language } from '../lib/language';
+import { speak, useVoice } from '../lib/speech';
+import { CHINESE_VOCAB } from '../lib/vocab';
+import type { VocabSource } from '../lib/vocabSource';
 import { useProgress } from '../state/ProgressContext';
 import { useWords } from '../state/useWords';
 
@@ -23,16 +27,28 @@ interface Run {
   session: FlashcardSession;
 }
 
-const FRONT_LABELS: Record<FlashcardFront, string> = {
-  hanzi: 'Characters → meaning',
-  english: 'Meaning → characters',
+const COPY: Record<Language, { title: string; empty: string; fronts: Record<FlashcardFront, string> }> = {
+  zh: {
+    title: '字卡',
+    empty: 'any HSK words',
+    fronts: { hanzi: 'Characters → meaning', english: 'Meaning → characters' },
+  },
+  ko: {
+    title: '단어 카드',
+    empty: 'any words from your lessons or TOPIK 1–6',
+    fronts: { hanzi: 'Hangul → meaning', english: 'Meaning → Hangul' },
+  },
 };
 
-export function FlashcardsPage() {
+export function FlashcardsPage({ vocab = CHINESE_VOCAB }: { vocab?: VocabSource }) {
+  const { language, levelOf } = vocab;
+  const copy = COPY[language];
+  const { lang } = LANGUAGE_INFO[language];
+  const path = `/${language}/flashcards`;
   const { state, updateSettings } = useProgress();
   const [params] = useSearchParams();
   const front = state.settings.flashcardFront;
-  const decks = liveDecks(state.decks);
+  const decks = liveDecks(state.decks, language);
 
   const [deckId, setDeckId] = useState(() => params.get('deck') ?? '');
   const [shuffled, setShuffled] = useState(true);
@@ -49,6 +65,7 @@ export function FlashcardsPage() {
       <FlashcardRun
         key={run.id}
         run={run}
+        vocab={vocab}
         front={front}
         onChange={(session) => setRun({ ...run, session })}
         onRestart={(title, wordIds) => begin(title, wordIds)}
@@ -60,7 +77,7 @@ export function FlashcardsPage() {
   return (
     <section className="page flashcards">
       <h1>
-        Flashcards<span className="h-zh" lang="zh-Hans" aria-hidden="true">字卡</span>
+        Flashcards<span className="h-zh" lang={lang} aria-hidden="true">{copy.title}</span>
       </h1>
 
       <fieldset className="field">
@@ -76,16 +93,16 @@ export function FlashcardsPage() {
                     ({d.wordIds.length} word{d.wordIds.length === 1 ? '' : 's'})
                   </span>
                 </label>
-                <Link to={`/zh/flashcards/decks/${id}`} className="btn btn-ghost" aria-label={`Edit ${d.name}`}>
+                <Link to={`${path}/decks/${id}`} className="btn btn-ghost" aria-label={`Edit ${d.name}`}>
                   Edit
                 </Link>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="hint">No decks yet. Make one by picking any words from HSK 1–6.</p>
+          <p className="hint">No decks yet. Make one by picking {copy.empty}.</p>
         )}
-        <Link to="/zh/flashcards/decks/new" className={`btn${decks.length ? '' : ' btn-primary'}`}>
+        <Link to={`${path}/decks/new`} className={`btn${decks.length ? '' : ' btn-primary'}`}>
           + New deck
         </Link>
       </fieldset>
@@ -95,7 +112,7 @@ export function FlashcardsPage() {
           <fieldset className="field">
             <legend>Show first</legend>
             <div className="segmented" role="radiogroup" aria-label="Side shown first">
-              {(Object.keys(FRONT_LABELS) as FlashcardFront[]).map((value) => (
+              {(Object.keys(copy.fronts) as FlashcardFront[]).map((value) => (
                 <button
                   key={value}
                   role="radio"
@@ -103,7 +120,7 @@ export function FlashcardsPage() {
                   className={front === value ? 'is-active' : ''}
                   onClick={() => updateSettings({ flashcardFront: value })}
                 >
-                  {FRONT_LABELS[value]}
+                  {copy.fronts[value]}
                 </button>
               ))}
             </div>
@@ -126,15 +143,16 @@ export function FlashcardsPage() {
 
 interface RunProps {
   run: Run;
+  vocab: VocabSource;
   front: FlashcardFront;
   onChange: (session: FlashcardSession) => void;
   onRestart: (title: string, ids: string[]) => void;
   onExit: () => void;
 }
 
-function FlashcardRun({ run, front, onChange, onRestart, onExit }: RunProps) {
+function FlashcardRun({ run, vocab, front, onChange, onRestart, onExit }: RunProps) {
   const { title, session } = run;
-  const { words, error } = useWords(session.deck);
+  const { words, error } = useWords(session.deck, vocab);
   const wordId = currentCard(session);
   const word = wordId ? words?.[wordId] : undefined;
   const known = session.deck.length - remainingCount(session);
@@ -150,8 +168,8 @@ function FlashcardRun({ run, front, onChange, onRestart, onExit }: RunProps) {
         {session.missed.length > 0 && (
           <div className="word-chips" aria-label="Words to work on">
             {session.missed.map((id) => (
-              <span key={id} className="chip" lang="zh-Hans">
-                {id}
+              <span key={id} className="chip" lang={LANGUAGE_INFO[vocab.language].lang}>
+                {textOfId(id)}
               </span>
             ))}
           </div>
@@ -207,7 +225,13 @@ function FlashcardRun({ run, front, onChange, onRestart, onExit }: RunProps) {
       </div>
 
       {/* Remount per turn so the next card never flashes its answer side. */}
-      <FlashcardTurn key={session.index} word={word} front={front} onAnswer={(knew) => onChange(answer(session, knew))} />
+      <FlashcardTurn
+        key={session.index}
+        word={word}
+        language={vocab.language}
+        front={front}
+        onAnswer={(knew) => onChange(answer(session, knew))}
+      />
 
       <div className="button-row">
         <button className="btn btn-ghost" onClick={onExit}>
@@ -218,17 +242,17 @@ function FlashcardRun({ run, front, onChange, onRestart, onExit }: RunProps) {
   );
 }
 
-const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
-
-function speak(text: string) {
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'zh-CN';
-  utterance.rate = 0.85;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
+interface TurnProps {
+  word: Word;
+  language: Language;
+  front: FlashcardFront;
+  onAnswer: (knew: boolean) => void;
 }
 
-function FlashcardTurn({ word, front, onAnswer }: { word: Word; front: FlashcardFront; onAnswer: (knew: boolean) => void }) {
+function FlashcardTurn({ word, language, front, onAnswer }: TurnProps) {
+  const voice = useVoice(language);
+  const { lang } = LANGUAGE_INFO[language];
+  const latin = language === 'zh' ? 'zh-Latn-pinyin' : 'ko-Latn';
   const { state } = useProgress();
   const [flipped, setFlipped] = useState(false);
   const [showStrokes, setShowStrokes] = useState(false);
@@ -266,13 +290,13 @@ function FlashcardTurn({ word, front, onAnswer }: { word: Word; front: Flashcard
         <span className="flashcard__inner">
           <span className="flashcard__face" aria-hidden={flipped}>
             {front === 'hanzi' ? (
-              <span className="flashcard__hanzi" lang="zh-Hans">
+              <span className="flashcard__hanzi" lang={lang}>
                 {word.hanzi}
               </span>
             ) : (
               <>
                 <span className="flashcard__english">{word.english}</span>
-                <span className="flashcard__pinyin" lang="zh-Latn-pinyin">
+                <span className="flashcard__pinyin" lang={latin}>
                   {word.pinyin}
                 </span>
               </>
@@ -282,10 +306,10 @@ function FlashcardTurn({ word, front, onAnswer }: { word: Word; front: Flashcard
           <span className="flashcard__face flashcard__face--back" aria-hidden={!flipped}>
             {revealed && (
               <>
-                <span className="flashcard__hanzi" lang="zh-Hans">
+                <span className="flashcard__hanzi" lang={lang}>
                   {word.hanzi}
                 </span>
-                <span className="flashcard__pinyin" lang="zh-Latn-pinyin">
+                <span className="flashcard__pinyin" lang={latin}>
                   {word.pinyin}
                 </span>
                 <span className="flashcard__english">{word.english}</span>
@@ -306,12 +330,15 @@ function FlashcardTurn({ word, front, onAnswer }: { word: Word; front: Flashcard
             </button>
           </div>
           <div className="button-row">
-            <button className="btn btn-ghost" onClick={() => setShowStrokes((s) => !s)} aria-expanded={showStrokes}>
-              {showStrokes ? 'Hide strokes' : '▶ Stroke order'}
-            </button>
-            {canSpeak && (
-              <button className="btn btn-ghost" onClick={() => speak(word.hanzi)}>
-                🔊 Listen
+            {language === 'zh' && (
+              <button className="btn btn-ghost" onClick={() => setShowStrokes((s) => !s)} aria-expanded={showStrokes}>
+                {showStrokes ? 'Hide strokes' : 'Stroke order'}
+              </button>
+            )}
+            {voice && (
+              <button className="btn btn-ghost" onClick={() => speak(word.hanzi, language)}>
+                <Icon name="sound" />
+                Listen
               </button>
             )}
           </div>

@@ -17,14 +17,28 @@ export const LANGUAGE_INFO: Record<Language, { name: string; native: string; gly
 
 export const KO_PREFIX = 'ko:';
 
+/** The word itself, without the language prefix of its id. */
+export const textOfId = (id: string) => id.replace(/^(ko|zh):/, '');
+
 export const isLanguage = (value: unknown): value is Language => value === 'zh' || value === 'ko';
 
 /** Which language a review card or lesson id belongs to. */
 export const languageOfId = (id: string): Language => (id.startsWith(KO_PREFIX) ? 'ko' : 'zh');
 
+/** A card from the Chinese course (`zh:学生`). Plain ids are characters the learner writes. */
+export const isCourseId = (id: string) => id.startsWith('zh:');
+
+const pick = <T,>(record: Record<string, T>, keep: (id: string) => boolean): Record<string, T> =>
+  Object.fromEntries(Object.entries(record).filter(([id]) => keep(id)));
+
+/** Chinese words learned by writing them, without the cards of the Chinese course. */
+export const writingCards = <T,>(record: Record<string, T>) => pick(record, (id) => languageOfId(id) === 'zh' && !isCourseId(id));
+/** The words and patterns of the Chinese course. */
+export const courseCards = <T,>(record: Record<string, T>) => pick(record, isCourseId);
+
 /** Only the entries of `record` whose ids belong to `language`. */
 export function forLanguage<T>(record: Record<string, T>, language: Language): Record<string, T> {
-  return Object.fromEntries(Object.entries(record).filter(([id]) => languageOfId(id) === language));
+  return pick(record, (id) => languageOfId(id) === language);
 }
 
 /** The language a path belongs to: `/ko/...` is Korean, `/zh/...` Chinese, shared pages have none. */

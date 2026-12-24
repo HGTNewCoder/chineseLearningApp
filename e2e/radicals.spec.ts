@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('opens the radical directory and finds wood and grass examples', async ({ page }) => {
-  await page.goto('/zh/vocabulary/hsk1-7');
+  await page.goto('/zh/vocabulary/hsk1-10');
   await page.getByRole('button', { name: '三', exact: true }).click();
   await expect(page.getByText('Character radicals', { exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: 'Radicals', exact: true }).click();

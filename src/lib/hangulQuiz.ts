@@ -1,7 +1,7 @@
 import { ALL_HANGUL_ITEMS, getHangulItem, unitOfItem, type HangulItem, type HangulUnit } from './hangul';
-import { COURSE_ITEMS, lessonOfCard, lessonOfWord } from './koreanCourse';
-import type { Sentence } from './koreanLesson';
-import { buildPatternQuestion, buildWordQuestion } from './koreanLessonQuiz';
+import type { Sentence } from './course';
+import { buildCourseReview, meaningQuestion } from './courseQuiz';
+import { KOREAN_COURSE } from './koreanCourse';
 import { shuffle, type Random } from './random';
 
 export { shuffle };
@@ -16,15 +16,17 @@ export { shuffle };
  *           the tiles (a syllable can appear twice, as in 요요) and `answer` is the whole word.
  *
  * The beginner course adds meaning, fill, conjugate, order, translate and hear questions; they are
- * built in koreanLessonQuiz.ts.
+ * built in courseQuiz.ts.
  */
-export type QuestionKind = 'read' | 'listen' | 'spell' | 'meaning' | 'fill' | 'conjugate' | 'order' | 'translate' | 'hear';
+export type QuestionKind = 'read' | 'listen' | 'spell' | 'meaning' | 'fill' | 'conjugate' | 'order' | 'translate' | 'hear' | 'choice';
 
 export interface Question {
   kind: QuestionKind;
   item: HangulItem;
   options: string[];
   answer: string;
+  /** Other answers that are just as right (word order that can vary). */
+  accept?: string[];
   /** For spell questions: what to build. */
   word?: SpellWord;
   /** Tile questions: the tiles of the answer in order. Spell questions use the answer's syllables. */
@@ -122,22 +124,32 @@ export function buildUnitQuiz(unit: HangulUnit, { listen, random = Math.random }
 /**
  * One question per review card id. Hangul cards: about a third listening (when a voice exists),
  * some spelling, the rest reading. Course words: their meaning. Lesson cards: one of the lesson's
- * own practice questions.
+ * own practice questions. Vocabulary words: their meaning, once `vocab` has loaded.
  */
-export function buildReviewQuiz(ids: string[], { listen, random = Math.random }: { listen: boolean; random?: Random }): Question[] {
+export function buildReviewQuiz(
+  ids: string[],
+  { listen, vocab = {}, random = Math.random }: { listen: boolean; vocab?: Record<string, HangulItem>; random?: Random },
+): Question[] {
   return ids.flatMap((id) => {
-    const lesson = lessonOfCard(id);
-    if (lesson) return [buildPatternQuestion(lesson, random)];
     const item = getHangulItem(id);
-    const courseLesson = lessonOfWord(id);
-    if (!item && courseLesson) {
-      const word = COURSE_ITEMS.find((i) => i.id === id)!;
-      return [buildWordQuestion(word, courseLesson, listen, random)];
+    if (!item) {
+      const course = buildCourseReview(KOREAN_COURSE, [id], { listen, random });
+      if (course.length) return course;
+      return vocab[id] ? [meaningQuestion(KOREAN_COURSE, vocab[id], Object.values(vocab), random)] : [];
     }
-    if (!item) return [];
     const roll = random();
     if (listen && canListen(item) && roll < 1 / 3) return [buildQuestion(item, 'listen', random)];
     const spell = roll > 0.8 ? buildSpellQuestion(item, random) : null;
     return [spell ?? buildQuestion(item, 'read', random)];
   });
+}
+
+/** A vocabulary lesson: what every word means, then a few to build from syllable tiles. */
+export function buildWordsQuiz(items: HangulItem[], random: Random = Math.random): Question[] {
+  const meanings = shuffle(items, random).map((item) => meaningQuestion(KOREAN_COURSE, item, items, random));
+  const spelled = shuffle(items, random)
+    .map((item) => buildSpellQuestion(item, random))
+    .filter((q): q is Question => q !== null)
+    .slice(0, SPELL_PER_UNIT);
+  return [...meanings, ...spelled];
 }
