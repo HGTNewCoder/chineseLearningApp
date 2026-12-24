@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { GoalCard, greeting, Tiles } from '../../components/HomeParts';
 import { Icon } from '../../components/Icon';
-import { CourseList } from '../../components/CourseList';
 import { learnedIn, nextUnit, UnitList } from '../../components/korean/UnitList';
+import { Roadmap } from '../../components/Roadmap';
 import { bestStreak } from '../../lib/dashboard';
 import { HANGUL_UNITS } from '../../lib/hangul';
-import { lessonDone, lessonLabel, nextLesson } from '../../lib/course';
+import { lessonDone, lessonLabel, nextLesson, unitOfLesson } from '../../lib/course';
 import { COURSE_LESSONS, KOREAN_COURSE } from '../../lib/koreanCourse';
 import { forLanguage } from '../../lib/language';
+import { courseRoad } from '../../lib/roadmap';
 import { isDue } from '../../lib/srs';
 import { currentStreak, dayKey } from '../../lib/streak';
 import { useProgress } from '../../state/ProgressContext';
@@ -28,6 +29,9 @@ export function KoreanHomePage() {
     COURSE_LESSONS.filter((l) => lessonDone(state.srs, l)).length;
   const total = HANGUL_UNITS.length + COURSE_LESSONS.length;
   const lesson = unit ? undefined : nextLesson(KOREAN_COURSE, state.srs);
+  // Home shows only the unit being studied; the whole road is on the Lessons page.
+  const currentSlug = unitOfLesson(KOREAN_COURSE, lesson ?? COURSE_LESSONS[COURSE_LESSONS.length - 1]).slug;
+  const currentRoad = courseRoad(KOREAN_COURSE, 'Part 1', state.srs).filter((u) => u.id === currentSlug);
   const isNew = cards.length === 0;
 
   return (
@@ -127,7 +131,7 @@ export function KoreanHomePage() {
           See all lessons
         </Link>
       </div>
-      {unit ? <UnitList cards={state.srs} /> : <CourseList course={KOREAN_COURSE} cards={state.srs} />}
+      {unit ? <UnitList cards={state.srs} /> : <Roadmap units={currentRoad} lang="ko" />}
     </section>
   );
 }

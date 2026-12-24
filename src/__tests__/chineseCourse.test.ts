@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import hsk1 from '../data/hsk1-words.json';
+import hsk2 from '../data/hsk2-words.json';
 import { CHINESE_COURSE, getChineseLesson } from '../lib/chineseCourse';
 import { pinyinOf, s, tokens } from '../lib/chineseLesson';
 import { BLANK, lessonDone, nextLesson } from '../lib/course';
@@ -13,18 +14,19 @@ function seededRandom(seed: number) {
 }
 
 const { lessons } = CHINESE_COURSE;
-/** Names and phrases the course uses without teaching them as words. */
-const FREE = ['你好', '您好', '大明', '小林', '王', '王月', '越南', '美国', '北京', '一下'];
+/** Names and short forms the course uses without teaching them as words. */
+const FREE = ['您好', '大明', '小林', '王', '王月', '越南', '美国', '北京', '没', '杯'];
 
 describe('Chinese course data', () => {
-  it('teaches every HSK 1 word exactly once', () => {
-    const taught = lessons.flatMap((l) => l.words.map((w) => w.text));
+  it.each([['HSK 1', hsk1], ['HSK 2', hsk2]] as const)('teaches every %s word exactly once, in the units of that level', (level, list) => {
+    const taught = CHINESE_COURSE.units.filter((u) => u.level === level).flatMap((u) => u.lessons.flatMap((l) => l.words.map((w) => w.text)));
     expect(taught.filter((w, i) => taught.indexOf(w) !== i)).toEqual([]);
-    expect(Object.keys(hsk1).filter((w) => !taught.includes(w))).toEqual([]);
+    expect([...taught].sort()).toEqual(Object.keys(list).sort());
   });
 
   it('has unique slugs and ids that stay apart from the writing cards', () => {
     expect(new Set(lessons.map((l) => l.slug)).size).toBe(lessons.length);
+    expect(new Set(CHINESE_COURSE.units.map((u) => u.slug)).size).toBe(CHINESE_COURSE.units.length);
     for (const l of lessons) expect(l.slug).not.toMatch(/^hsk\d/);
     for (const id of [...lessons.map((l) => l.id), ...CHINESE_COURSE.items.map((i) => i.id)]) {
       expect(isCourseId(id)).toBe(true);
@@ -35,7 +37,7 @@ describe('Chinese course data', () => {
   it('only uses words the learner has met', () => {
     const known = new Set(FREE);
     const problems: string[] = [];
-    const numeral = /^[零一二三四五六七八九十百千两]+$/;
+    const numeral = /^[零一二三四五六七八九十百千万两]+$/;
     for (const lesson of lessons) {
       lesson.words.forEach((w) => known.add(w.text));
       const used = [...lesson.examples, ...lesson.dialogue].flatMap((x) => x.words!);

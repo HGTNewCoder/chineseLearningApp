@@ -1,8 +1,19 @@
 # Handoff — trạng thái dự án và việc cần làm
 
-Cập nhật: 2026-12-21. File này giữ lại context của các phiên làm việc trước, để chuyển sang công cụ khác (Codex, Claude Code…) vẫn làm tiếp được. Quy tắc kỹ thuật và cấu trúc code nằm ở [AGENTS.md](../AGENTS.md).
+Cập nhật: 2026-12-24. File này giữ lại context của các phiên làm việc trước, để chuyển sang công cụ khác (Codex, Claude Code…) vẫn làm tiếp được. Quy tắc kỹ thuật và cấu trúc code nằm ở [AGENTS.md](../AGENTS.md).
 
-## 0. Mới nhất (2026-12-23, phiên 6): Lessons tiếng Trung dạy từng từ bằng hoạt ảnh
+## 0. Mới nhất (2026-12-24, phiên 7): roadmap dọc và khoá HSK 2
+
+Đã commit và push lên remote `hgt`. Người dùng đã duyệt nội dung và kiểu phân tích chữ của HSK 1, dặn giữ nguyên cách làm đó.
+
+- **Lessons dạng roadmap dọc** cho cả hai ngôn ngữ (`src/components/Roadmap.tsx`, `src/lib/roadmap.ts`), thay lưới thẻ. Unit là mốc, bài là nút tròn trên một đường uốn; có tab cấp độ và nút nhảy tới bài tiếp theo. Không khoá bài, không điểm hay cấp bậc.
+- **Khoá HSK 2:** 6 unit, 30 bài, 197 từ (`unit8.ts`, `unit10.ts`, `unit12.ts`), thêm phân tích cho 123 chữ mới.
+- **Đối chiếu đề cương chính thức:** HSK 1 thêm 6 từ còn thiếu (đủ 300); sửa nghĩa tiếng Anh của 45 từ HSK 2.
+- **Chưa có người bản ngữ hay người rành chữ Hán soát** câu ví dụ và lời giải thích.
+- **Roadmap Vạn Lý Trường Thành:** Lessons tiếng Trung (HSK 1 và 2) vẽ con đường thành tường thành nhìn từ trên cao (`GreatWall.tsx`). Người dùng đã yêu cầu bỏ background núi rừng, đừng thêm lại. Tiếng Hàn giữ con đường cũ.
+- **Tiếp theo:** HSK 3 (khoảng 45 bài) hoặc tiếng Hàn Phần 2, chờ người dùng chọn.
+
+## 0.0c Phiên 6 (2026-12-23): Lessons tiếng Trung dạy từng từ bằng hoạt ảnh
 
 Đã commit và push lên remote `hgt` (cùng với phần của phiên 5 bên dưới).
 

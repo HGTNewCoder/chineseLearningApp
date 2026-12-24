@@ -14,7 +14,7 @@ export const learnedIn = (cards: Cards, unit: HangulUnit) => unit.items.filter((
 /** The first unit with letters still to learn, or undefined when the course is done. */
 export const nextUnit = (cards: Cards) => HANGUL_UNITS.find((u) => learnedIn(cards, u) < u.items.length);
 
-export function UnitList({ cards, detailed = false }: { cards: Cards; detailed?: boolean }) {
+export function UnitList({ cards }: { cards: Cards }) {
   const current = nextUnit(cards);
   return (
     <ol className="units">
@@ -33,12 +33,7 @@ export function UnitList({ cards, detailed = false }: { cards: Cards; detailed?:
                   <span className="visually-hidden">Unit {i + 1}: </span>
                   {unit.title}
                 </h3>
-                <p>
-                  {detailed && learned > 0 && !done ? `${learned} of ${unit.items.length} learned` : unit.summary}
-                </p>
-                {detailed && (
-                  <p lang="ko">{unit.items.slice(0, 6).map((item) => item.text).join(' ')}</p>
-                )}
+                <p>{unit.summary}</p>
               </div>
               {done ? (
                 <span className="unit__state">

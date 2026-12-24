@@ -72,6 +72,25 @@
   --heat-2: #6c8fb7;
   --heat-3: #2e5d8c;
   --heat-4: #1a3e72;
+
+  /* The Great Wall roadmap. */
+  --stone: #d0c8b8;
+  --stone-line: #b0a796;
+  --stone-edge: #978d7c;
+  --stone-side: #756c5e;
+  --stone-lit: #f5d798;
+  --stone-lit-line: #deb876;
+  --stone-lit-edge: #cf9655;
+  --stone-lit-side: #a2683a;
+  --stone-ink: #3b342b;
+  --cast: rgb(60 44 20 / 0.18);
+  --tower-window: #4b443a;
+  --roof: #55616a;
+  --roof-line: #76848d;
+  --timber: #a8391f;
+  --timber-line: #7d2814;
+  --fire: #ea580c;
+  --fire-core: #fde68a;
   color-scheme: light;
 }
 
@@ -128,6 +147,24 @@
   --heat-2: #5582b3;
   --heat-3: #8fb1d6;
   --heat-4: #c8daee;
+
+  --stone: #7b8290;
+  --stone-line: #656c7a;
+  --stone-edge: #565d6b;
+  --stone-side: #363c48;
+  --stone-lit: #ecc88a;
+  --stone-lit-line: #cc9c58;
+  --stone-lit-edge: #b37a3e;
+  --stone-lit-side: #6e4524;
+  --stone-ink: #17130e;
+  --cast: rgb(0 0 0 / 0.45);
+  --tower-window: #1c2029;
+  --roof: #39434e;
+  --roof-line: #566472;
+  --timber: #7c2d1b;
+  --timber-line: #531c10;
+  --fire: #fb8b3c;
+  --fire-core: #fff0b3;
   color-scheme: dark;
 }
 
@@ -3155,20 +3192,503 @@ button.jamo:hover {
 /* ------------------------------------------------------------------ */
 /* Courses: dialogue, words, grammar, sentence quiz (both languages)  */
 /* ------------------------------------------------------------------ */
-.unit__body h4 {
+/* The lesson roadmap: milestones and stops on one path. --x is where a stop sits across the lane. */
+.road {
+  --lane: 16rem;
+  --lane-left: calc(50% - var(--lane) / 2);
+  --node: 4rem;
+  max-width: 46rem;
+  margin: 1.25rem auto 0;
+}
+.road__milestone {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+.road__milestone h3,
+.road__milestone p {
   margin: 0;
-  font-size: 1.02rem;
 }
-.course {
+.road__milestone h3 {
+  font-size: 1.2rem;
+}
+.road__count {
+  flex: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.85rem;
+}
+.road__milestone.is-done .road__count {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+.road__stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  gap: 1.75rem;
+  grid-auto-rows: 1fr;
 }
-.course__head h3 {
-  margin: 0 0 0.15rem;
-  font-size: 1.1rem;
+.road__stop {
+  --cx: calc(var(--lane-left) + var(--x) * var(--lane));
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 7.25rem;
 }
-.course__head p {
-  margin: 0 0 0.75rem;
+.road__path {
+  position: absolute;
+  left: var(--lane-left);
+  top: 50%;
+  width: var(--lane);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.road__path--in {
+  top: 0;
+  height: 50%;
+}
+.road__path--out {
+  height: 50%;
+}
+.road__path path {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8px;
+  vector-effect: non-scaling-stroke;
+}
+.road__stop.is-done .road__path path {
+  stroke: var(--accent);
+}
+.road__link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-left: calc(var(--cx) - var(--node) / 2);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+.road__stop.is-left .road__link {
+  flex-direction: row-reverse;
+  margin-left: auto;
+  margin-right: calc(100% - var(--cx) - var(--node) / 2);
+  text-align: right;
+}
+.road__node {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.15s ease;
+}
+.road__node:lang(ko) {
+  font-family: var(--font-display), var(--font-ko);
+}
+.road__link:hover .road__node {
+  transform: scale(1.06);
+}
+.road__stop.is-done .road__node {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.road__stop.is-next .road__node {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+.road__text {
+  display: grid;
+  justify-items: start;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.road__stop.is-left .road__text {
+  justify-items: end;
+}
+.road__title {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.road__link:hover .road__title {
+  text-decoration: underline;
+}
+.road__sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.road__start {
+  margin-top: 0.35rem;
+  padding: 0.3rem 1rem;
+  border-radius: var(--radius-btn);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.level-tab:disabled {
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+}
+@media (max-width: 700px) {
+  .road {
+    --lane: 3.5rem;
+    --lane-left: 2.4rem;
+  }
+  .road__stop.is-left .road__link {
+    flex-direction: row;
+    margin-left: calc(var(--cx) - var(--node) / 2);
+    margin-right: 0;
+    text-align: left;
+  }
+  .road__stop.is-left .road__text {
+    justify-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road__node {
+    transition: none;
+  }
+}
+/* The Chinese roadmap: the Great Wall from above. It reuses the lane and wave of .road. */
+.wall {
+  --lane: 17rem;
+  --lane-left: calc(50% - var(--lane) / 2);
+  --tower: 5.5rem;
+  --wall-width: 2.75rem;
+  position: relative;
+  isolation: isolate;
+  margin-top: 1.5rem;
+}
+.gate {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2rem, 34rem);
+  margin: 0 auto;
+}
+.gate__tower {
+  display: block;
+  width: 15rem;
+  margin: 0 auto -1px;
+  filter: drop-shadow(0 6px 6px var(--cast));
+}
+.gate__roof {
+  fill: var(--roof);
+}
+.gate__tiles,
+.gate__ridge {
+  fill: none;
+  stroke: var(--roof-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.gate__ridge {
+  stroke-width: 4;
+}
+.gate__wood {
+  fill: var(--timber);
+}
+.gate__posts {
+  stroke: var(--timber-line);
+  stroke-width: 5;
+}
+.gate__front {
+  position: relative;
+  padding: 0.8rem;
+  border-radius: 6px 6px 10px 10px;
+  background:
+    repeating-linear-gradient(0deg, var(--stone-line) 0 1.5px, transparent 1.5px 13px),
+    var(--stone);
+  box-shadow: 0 8px 0 var(--stone-side), 6px 18px 14px var(--cast);
+}
+/* Battlements along the top of the gate. */
+.gate__front::before {
+  content: '';
+  position: absolute;
+  inset: -9px 0 auto;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, var(--stone) 0 16px, transparent 16px 25px);
+}
+.gate.is-done .gate__front {
+  --stone: var(--stone-lit);
+  --stone-line: var(--stone-lit-line);
+  --stone-side: var(--stone-lit-side);
+}
+.gate__sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.gate__sign h3,
+.gate__sign p {
+  margin: 0;
+}
+.gate__sign h3 {
+  font-size: 1.2rem;
+}
+.gate.is-done .road__count {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+.wall__stops {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.wall__stop {
+  --cx: calc(var(--lane-left) + var(--x) * var(--lane));
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 9.5rem;
+}
+.wall__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--lane-left);
+  width: var(--lane);
+  pointer-events: none;
+}
+.wall__line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wall__line path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.wall__shadow {
+  stroke: var(--cast);
+  stroke-width: var(--wall-width);
+  transform: translate(4px, 12px);
+}
+.wall__side {
+  stroke: var(--stone-side);
+  stroke-width: calc(var(--wall-width) + 2px);
+}
+.wall__merlons {
+  stroke: var(--stone);
+  stroke-width: calc(var(--wall-width) + 2px);
+  stroke-dasharray: 9 6;
+}
+.wall__parapet {
+  stroke: var(--stone-edge);
+  stroke-width: calc(var(--wall-width) - 7px);
+}
+.wall__walk {
+  stroke: var(--stone);
+  stroke-width: calc(var(--wall-width) - 11px);
+}
+.wall__paving {
+  stroke: var(--stone-line);
+  stroke-width: calc(var(--wall-width) - 11px);
+  stroke-dasharray: 1.5 11;
+}
+.is-restored,
+.wall__stop.is-done .tower,
+.wall__stop.is-next .tower {
+  --stone: var(--stone-lit);
+  --stone-line: var(--stone-lit-line);
+  --stone-edge: var(--stone-lit-edge);
+  --stone-side: var(--stone-lit-side);
+}
+.wall__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: calc(var(--cx) - var(--tower) / 2);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+.wall__stop.is-left .wall__link {
+  flex-direction: row-reverse;
+  margin-left: auto;
+  margin-right: calc(100% - var(--cx) - var(--tower) / 2);
+  text-align: right;
+}
+.tower {
+  position: relative;
+  flex: none;
+  width: var(--tower);
+  color: var(--stone-ink);
+  transition: transform 0.15s ease;
+}
+.wall__link:hover .tower {
+  transform: translateY(-3px);
+}
+.tower > svg:first-child {
+  display: block;
+  overflow: visible;
+}
+.tower__shadow {
+  fill: var(--cast);
+}
+.tower__side {
+  fill: var(--stone-side);
+}
+.tower__seams {
+  fill: none;
+  stroke: var(--stone-edge);
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+.tower__windows {
+  fill: var(--tower-window);
+}
+.wall__stop.is-done .tower__windows {
+  fill: var(--fire-core);
+}
+.tower__merlons {
+  fill: var(--stone);
+  stroke: var(--stone);
+  stroke-width: 9;
+  stroke-dasharray: 11 7;
+}
+.tower__parapet {
+  fill: var(--stone-edge);
+}
+.tower__floor {
+  fill: var(--stone);
+}
+.tower__mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 17%;
+  height: 45%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.beacon {
+  position: absolute;
+  left: 50%;
+  top: -2.1rem;
+  width: 2.4rem;
+  margin-left: -1.2rem;
+  overflow: visible;
+}
+.beacon__glow {
+  fill: var(--fire);
+  opacity: 0.28;
+}
+.beacon__flame {
+  fill: var(--fire);
+}
+.beacon__core {
+  fill: var(--fire-core);
+}
+.beacon__bowl {
+  fill: var(--tower-window);
+}
+.beacon__flame,
+.beacon__core {
+  transform-origin: 20px 42px;
+  animation: flicker 1.4s ease-in-out infinite alternate;
+}
+.beacon__core {
+  animation-duration: 0.9s;
+}
+@keyframes flicker {
+  0% {
+    transform: scale(1, 1);
+  }
+  40% {
+    transform: scale(0.94, 1.08) skewX(-3deg);
+  }
+  100% {
+    transform: scale(1.04, 0.94) skewX(3deg);
+  }
+}
+.wall__label {
+  display: grid;
+  justify-items: start;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.6rem 0.4rem;
+}
+.wall__stop.is-left .wall__label {
+  justify-items: end;
+}
+.wall__link:hover .road__title {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .wall {
+    --lane: 3.5rem;
+    --lane-left: 2.4rem;
+    --tower: 4.5rem;
+    --wall-width: 2.25rem;
+  }
+  .gate {
+    width: 100%;
+  }
+  .gate__tower {
+    width: 11rem;
+  }
+  .gate__sign {
+    padding: 0.75rem 0.9rem;
+  }
+  .wall__stop.is-left .wall__link {
+    flex-direction: row;
+    margin-left: calc(var(--cx) - var(--tower) / 2);
+    margin-right: 0;
+    text-align: left;
+  }
+  .wall__stop.is-left .wall__label {
+    justify-items: start;
+  }
+  .wall__link {
+    padding-right: 0.75rem;
+  }
+  .tower__mark {
+    font-size: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tower {
+    transition: none;
+  }
+  .beacon__flame,
+  .beacon__core {
+    animation: none;
+  }
 }
 .pattern {
   margin: 0;

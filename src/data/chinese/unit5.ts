@@ -195,7 +195,7 @@ export const UNIT_6 = unit('abilities', 'Skills, work and opinions', 'Say what y
     ],
     table: [['Skill', '我会写汉字。'], ['Possible', '我明天能来。'], ['Allowed', '你可以看我的书。'], ['Just a moment', '我看一下。']],
     examples: [s('我 可以 问 一 个 问题 吗？', 'May I ask a question?'), s('他 今天 不 能 来 上课。', 'He can’t come to class today.'), s('你 听 一下。', 'Have a listen.')],
-    words: '能 可以 问 问题 听 看 读 读书 学 学习',
+    words: '能 可以 一下 问 问题 听 看 读 读书 学 学习',
     dialogue: [
       line('小林', '老师， 我 可以 问 一 个 问题 吗？', 'Teacher, may I ask a question?'),
       line('王老师', '可以， 你 问 吧。', 'Of course, go ahead.'),
@@ -405,7 +405,7 @@ export const UNIT_7 = unit('events', 'What happened, and what’s next', 'Talk a
     ],
     table: [['These / those', '这些书 · 那些书'], ['Which ones?', '你要哪些？'], ['Some … some …', '有的贵，有的便宜。'], ['Half', '一半']],
     examples: [s('这些 衣服 都 是 新 的。', 'These clothes are all new.'), s('有的 学生 喝 茶， 有的 喝 水。', 'Some students drink tea, some drink water.'), s('我 家 有 一 只 狗， 它 很 大。', 'We have a dog. It’s very big.')],
-    words: '这些 那些 哪些 有的 有些 它 它们 一半',
+    words: '这个 那个 哪个 这些 那些 哪些 有的 有些 它 它们 一半',
     dialogue: [
       line('小林', '这些 书 都 是 你 的 吗？', 'Are all these books yours?'),
       line('大明', '不 是， 有的 是 我 的， 有的 是 我 姐姐 的。', 'No, some are mine and some are my older sister’s.'),

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CHARACTERS } from '../data/chinese/characters';
 import { WORD_NOTES } from '../data/chinese/words';
 import hsk1 from '../data/hsk1-words.json';
+import hsk2 from '../data/hsk2-words.json';
 import { CHINESE_COURSE, getChineseLesson } from '../lib/chineseCourse';
 import { knownCharacters, markNewWords, sceneDuration, wordScenes } from '../lib/wordScenes';
 
@@ -23,8 +24,8 @@ describe('character notes', () => {
     }
   });
 
-  it('covers every HSK 1 word and nothing else', () => {
-    const words = Object.keys(hsk1);
+  it('covers every HSK 1 and 2 word and nothing else', () => {
+    const words = Object.keys({ ...hsk1, ...hsk2 });
     expect(Object.keys(WORD_NOTES).sort()).toEqual([...words].sort());
     expect(Object.keys(CHARACTERS).sort()).toEqual([...new Set(words.join(''))].sort());
     for (const word of words) {
@@ -45,7 +46,7 @@ describe('character notes', () => {
 
   it('gives a one-character word the same pinyin as the word list', () => {
     // Characters read differently inside a word keep the reading from that word.
-    const lists = hsk1 as unknown as Record<string, [string, string]>;
+    const lists = { ...hsk1, ...hsk2 } as unknown as Record<string, [string, string]>;
     for (const [char, note] of Object.entries(CHARACTERS)) if (lists[char]) expect(note.pinyin, char).toBe(lists[char][0].toLowerCase());
   });
 });

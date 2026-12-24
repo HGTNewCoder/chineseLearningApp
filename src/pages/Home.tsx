@@ -3,7 +3,7 @@ import { ChartCard, ColumnChart, DonutChart, Heatmap, ProgressBars, useContainer
 import { GoalCard, greeting, Tiles } from '../components/HomeParts';
 import { Icon } from '../components/Icon';
 import { CHINESE_COURSE } from '../lib/chineseCourse';
-import { lessonLabel, nextLesson as nextCourseLesson } from '../lib/course';
+import { lessonLabel, nextLesson as nextCourseLesson, unitOfLesson } from '../lib/course';
 import { bestStreak, heatmapWeeks, lastDays, levelProgress, STAGES, stageCounts } from '../lib/dashboard';
 import { courseCards, writingCards } from '../lib/language';
 import { isDue } from '../lib/srs';
@@ -122,7 +122,7 @@ export function HomePage() {
               </span>
               <div className="unit__body">
                 <h3>{courseNext.title}</h3>
-                <p>HSK 1 · {lessonLabel(CHINESE_COURSE, courseNext)}</p>
+                <p>{unitOfLesson(CHINESE_COURSE, courseNext).level} · {lessonLabel(CHINESE_COURSE, courseNext)}</p>
               </div>
               <span className="pill">Up next</span>
             </Link>

@@ -1,8 +1,9 @@
 import hsk1 from '../data/hsk1-words.json';
+import hsk2 from '../data/hsk2-words.json';
 import type { CourseLesson, CourseUnit, CourseWord, Exercise, Line, Sentence } from './course';
 
 /**
- * Authoring helpers for the Chinese course (HSK 3.0, level 1). The data lives in src/data/chinese/;
+ * Authoring helpers for the Chinese course (HSK 3.0, levels 1 and 2). The data lives in src/data/chinese/;
  * see docs/research/chinese-curriculum.md for the plan behind it.
  *
  * Sentences are written with a space between words ("我 是 学生。"). The helpers drop the spaces, look
@@ -18,13 +19,13 @@ const LESSON_PREFIX = `${ZH_PREFIX}lesson:`;
 export const lessonId = (slug: string) => LESSON_PREFIX + slug;
 export const wordId = (hanzi: string) => ZH_PREFIX + hanzi;
 
-/** Names, places and set phrases that aren't in the word list. */
+/** Names, places and short forms that aren't in the word list: 没 for 没有, 杯 for counting cups. */
 const EXTRA: Record<string, string> = {
-  你好: 'nǐ hǎo', 您好: 'nín hǎo', 大明: 'Dà Míng', 小林: 'Xiǎo Lín', 王: 'Wáng', 王月: 'Wáng Yuè', 越南: 'Yuè nán', 美国: 'Měi guó', 北京: 'Běi jīng', 一下: 'yī xià',
+  您好: 'nín hǎo', 大明: 'Dà Míng', 小林: 'Xiǎo Lín', 王: 'Wáng', 王月: 'Wáng Yuè', 越南: 'Yuè nán', 美国: 'Měi guó', 北京: 'Běi jīng', 没: 'méi', 杯: 'bēi',
 };
-const WORDS = hsk1 as unknown as Record<string, [pinyin: string, english: string]>;
+const WORDS = { ...hsk1, ...hsk2 } as unknown as Record<string, [pinyin: string, english: string]>;
 const PUNCTUATION: Record<string, string> = { '，': ',', '。': '.', '？': '?', '！': '!', '、': ',', '：': ':' };
-const NUMERAL = /^[零一二三四五六七八九十百千两]+$/;
+const NUMERAL = /^[零一二三四五六七八九十百千万两]+$/;
 
 export function pinyinOf(word: string): string {
   const known = EXTRA[word] ?? WORDS[word]?.[0];
@@ -88,4 +89,4 @@ export const lesson = (slug: string, { words = '', ...def }: LessonDef): CourseL
   ...def,
   words: lessonWords(words),
 });
-export const unit = (slug: string, title: string, summary: string, lessons: CourseLesson[]): CourseUnit => ({ slug, title, summary, lessons });
+export const unit = (slug: string, title: string, summary: string, lessons: CourseLesson[]): Omit<CourseUnit, 'level'> => ({ slug, title, summary, lessons });

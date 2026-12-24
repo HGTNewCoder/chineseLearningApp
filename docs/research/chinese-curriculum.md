@@ -1,6 +1,6 @@
 # Giáo trình tiếng Trung theo HSK 3.0
 
-Cập nhật: 2026-12-22. File này giải thích vì sao phần **Lessons** tiếng Trung được sắp xếp như hiện tại, và khung cho các cấp sau. Chỉ lấy cấu trúc và thứ tự từ các giáo trình; hội thoại, câu ví dụ và bài tập trong app đều tự viết.
+Cập nhật: 2026-12-24 (đã đối chiếu từ HSK 1–2 với đề cương chính thức). File này giải thích vì sao phần **Lessons** tiếng Trung được sắp xếp như hiện tại, và khung cho các cấp sau. Chỉ lấy cấu trúc và thứ tự từ các giáo trình; hội thoại, câu ví dụ và bài tập trong app đều tự viết.
 
 ## 1. HSK 3.0 có gì mới
 
@@ -9,7 +9,7 @@ Cập nhật: 2026-12-22. File này giải thích vì sao phần **Lessons** ti�
 
 | Cấp | Từ (cộng dồn) | Chữ nhận biết (cộng dồn) | Số từ trong app (riêng cấp đó) |
 | --- | --- | --- | --- |
-| HSK 1 | 300 | 246 | 294 |
+| HSK 1 | 300 | 246 | 300 |
 | HSK 2 | 500 | 371 | 197 |
 | HSK 3 | 1.000 | 655 | 487 |
 | HSK 4 | 2.000 | 1.096 | 972 |
@@ -17,9 +17,11 @@ Cập nhật: 2026-12-22. File này giải thích vì sao phần **Lessons** ti�
 | HSK 6 | 5.400 | 1.940 | 1.684 |
 | HSK 7–9 | 11.000 | 3.088 | 4.876 |
 
-- App ít từ hơn con số chính thức một chút, vì nguồn dữ liệu mở (complete-hsk-vocabulary) không khớp từng từ với đề cương.
+- **HSK 1–2 đã đối chiếu từng từ** với đề cương ở chinesetest.cn (qua bản sao ofou/hsk). HSK 1 đủ 300 từ, sau khi thêm 你好, 一下, 这个, 那个, 哪个, 没事 (`MISSING` trong `scripts/build-vocab.mjs`). HSK 2 đủ, vì bản chính thức có 200 mục nhưng vài mục là nghĩa khác của cùng một từ (ví dụ 点 "gọi món"), app gộp lại còn 197.
+- HSK 3 trở lên vẫn ít hơn con số chính thức một chút, vì nguồn dữ liệu mở (complete-hsk-vocabulary) không khớp từng từ. Chưa đối chiếu.
 - **So với danh sách cũ của app (4.991 từ):** 3.154 từ vẫn ở HSK 1–6, 1.648 từ chuyển lên HSK 7–9, 189 từ không còn trong danh sách, và 2.027 từ mới vào HSK 1–6. App giữ thẻ ôn tập của mọi từ đã học, kể cả 189 từ bị loại (nhóm "Earlier HSK").
-- **Chỗ các nguồn không thống nhất:** hsklord.com ghi HSK 1–2 cần viết tay 100 chữ; mandarintemple.com ghi HSK 1 không phải viết. Cần xem lại khi có đề cương gốc.
+- **Viết tay:** trong bản sao đề cương, HSK 1 không có chữ phải viết; HSK 1–2 dùng chung danh sách 100 chữ.
+- **Ngữ pháp:** đề cương có 70 điểm ở HSK 1 và 78 điểm ở HSK 2. Khoá HSK 2 dựng theo danh sách này, nhưng chưa có bảng đánh dấu từng điểm.
 
 ## 2. So sánh các giáo trình
 
@@ -34,7 +36,7 @@ Các giáo trình đều dạy theo thứ tự gần giống nhau: 是 / 吗 →
 
 ## 3. Khoá HSK 1 trong app
 
-7 unit, dạy đủ 294 từ HSK 1 trong danh sách của app, mỗi từ đúng một lần. Mỗi câu ví dụ và hội thoại chỉ dùng từ đã học (test `chineseCourse.test.ts` kiểm tra cả hai điều này).
+7 unit, dạy đủ 300 từ HSK 1, mỗi từ đúng một lần. Mỗi câu ví dụ và hội thoại chỉ dùng từ đã học (test `chineseCourse.test.ts` kiểm tra cả hai điều này).
 
 | Unit | Nội dung | Ngữ pháp chính |
 | --- | --- | --- |
@@ -51,11 +53,23 @@ Các giáo trình đều dạy theo thứ tự gần giống nhau: 是 / 吗 →
 - **Pinyin ghi thanh gốc** như từ điển. Biến điệu (你好, 不, 一) được dạy riêng ở bài 4.
 - **Ôn riêng với viết chữ:** thẻ của khoá học có id `zh:<từ>`, thẻ viết chữ vẫn là `<từ>`. Học xong một bài không làm hàng ôn viết chữ đầy lên.
 
-## 4. Khung cho HSK 2–6 (chưa viết)
+## 4. Khoá HSK 2 trong app
+
+6 unit (Unit 8–13), 30 bài gồm 6 bài ôn, dạy đủ 197 từ HSK 2, mỗi từ đúng một lần. Cách dạy giống HSK 1.
+
+| Unit | Nội dung | Ngữ pháp chính |
+| --- | --- | --- |
+| 8. People and what they look like | Tự giới thiệu, họ hàng, màu sắc, quần áo | 位 / 名, 她个子很高, 是…的 (màu), V着, câu tồn tại |
+| 9. Hobbies and sport | Sở thích, giỏi hay kém, so sánh, bao lâu một lần | 一起, VV, V得, 比 / 没有…那么 / 最, 每…都, số lần và thời lượng |
+| 10. Around town | Hỏi đường, trong toà nhà, khoảng cách, chọn phương tiện | 往, 里面 / 上面, 三楼, 离, 从…到, 还是 |
+| 11. Coming, going and helping | Vào ra, lên xuống, nhờ giúp, bảo đừng | Bổ ngữ phương hướng, 让 / 请 / 叫, 帮, 别 / 记得 |
+| 12. Study, health and reasons | Thi cử, lý do, đối lập, ngay khi | Bổ ngữ kết quả, 因为…所以, 虽然…但是, 一…就, 地 |
+| 13. Trips, meals and celebrations | Trải nghiệm, gọi món, chi tiết chuyến đi, sắp tới | V过, 还是…吧, 是…的, 已经…了, 快要…了, 送 |
+
+## 5. Khung cho HSK 3–6 (chưa viết)
 
 | Cấp | Trọng tâm ngữ pháp | Số bài dự kiến |
 | --- | --- | --- |
-| HSK 2 | 比, 过, 着, bổ ngữ 得, 因为…所以, 虽然…但是, 快要…了, 是…的, bổ ngữ kết quả và phương hướng, 还是, 一…就 | khoảng 25 |
 | HSK 3 | 把, 被, 越来越, 一边…一边, 除了, bổ ngữ khả năng, 如果…就, 只有…才, 只要…就, 为了 | khoảng 45 |
 | HSK 4 | 连…都, 不但 / 不仅…而且, 不管…都, 即使…也, 既然…就, 难道, 不如, 由于, 因此 | khoảng 80 |
 | HSK 5 | 哪怕…也, 一旦…就, 万一, 反而, 从而, 据说, 自从…以来 | khoảng 120 |
@@ -63,11 +77,12 @@ Các giáo trình đều dạy theo thứ tự gần giống nhau: 是 / 吗 →
 
 Số bài là ước lượng của mình, tính theo 8–12 từ mới mỗi bài. Từ HSK 4 nên chuyển dần từ hội thoại sang đoạn đọc ngắn.
 
-## 5. Nguồn
+## 6. Nguồn
 
+- Đề cương chính thức: [chinesetest.cn](https://www.chinesetest.cn/syllabus), đọc qua bản sao [ofou/hsk](https://github.com/ofou/hsk) (từ, chữ, ngữ pháp)
 - HSK 3.0: [CLI: The New HSK](https://studycli.org/hsk/the-new-hsk/), [CLI: HSK levels](https://studycli.org/hsk/hsk-levels/), [HSK Lord](https://hsklord.com/blog/hsk-3-0-changes-2026), [That's Mandarin](https://thatsmandarin.com/hsk/hsk-level-1-vocabulary-changes-2026/)
 - Ngữ pháp HSK 1: [Mandarin Temple](https://mandarintemple.com/chinese-grammar/hsk-1/)
 - Từ vựng: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary)
 - Giáo trình: bài giới thiệu HSK Standard Course trên purpleculture.net; đề cương môn học dùng Integrated Chinese của Đại học Nottingham.
 
-Phần lớn là nguồn thứ cấp. Mình chưa đọc được bản đề cương gốc, và cũng chưa xem được mục lục bản giáo trình mới.
+Danh sách từ, chữ và ngữ pháp lấy từ đề cương; phần còn lại chủ yếu là nguồn thứ cấp. Chưa xem được mục lục bản giáo trình mới.

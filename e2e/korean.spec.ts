@@ -175,6 +175,8 @@ test('sends old Chinese links to their new home', async ({ page }) => {
 
 test('works through a beginner lesson, then reviews its pattern', async ({ page }) => {
   await page.goto('/ko/lessons');
+  await expect(page.getByRole('heading', { name: 'Hangul course' })).toBeVisible();
+  await page.getByRole('tab', { name: /Part 1/ }).click();
   await expect(page.getByRole('heading', { name: 'Beginner Korean · Part 1' })).toBeVisible();
   await page.getByRole('link', { name: /I am a student/ }).click();
   await expect(page).toHaveURL(/\/ko\/lessons\/i-am$/);

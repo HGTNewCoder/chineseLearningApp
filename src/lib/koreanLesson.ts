@@ -22,5 +22,5 @@ export const conj = (verb: string, ending: Ending, en: string): Exercise => ({ k
 type LessonDef = Omit<CourseLesson, 'id' | 'slug' | 'review'> & { review?: boolean };
 
 export const lesson = (slug: string, def: LessonDef): CourseLesson => ({ id: lessonId(slug), slug, review: false, ...def });
-export const unit = (slug: string, title: string, summary: string, lessons: CourseLesson[]): CourseUnit => ({ slug, title, summary, lessons });
+export const unit = (slug: string, title: string, summary: string, lessons: CourseLesson[]): CourseUnit => ({ slug, level: 'Part 1', title, summary, lessons });
 

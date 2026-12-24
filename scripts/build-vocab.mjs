@@ -1,7 +1,7 @@
 // Generates the vocabulary from the HSK 3.0 syllabus (published November 2025, in force July 2026).
 // Run once; output is committed:
 //   src/data/lessons.json     lesson index (ids, titles, word ids), bundled with the app
-//   src/data/hsk1-words.json  pinyin and meaning of HSK 1 words, bundled with the Chinese course
+//   src/data/hsk<N>-words.json  pinyin and meaning of HSK 1 and 2 words, bundled with the Chinese course
 //   src/data/legacy-words.json  HSK 2.0 words the new syllabus dropped, so learned cards keep working
 //   public/vocab/hsk<N>.json  full word details per level, fetched on demand (7 = HSK 7–9, 0 = dropped words)
 // Source: https://github.com/drkameleon/complete-hsk-vocabulary (MIT; meanings from CC-CEDICT, CC BY-SA 4.0).
@@ -19,6 +19,8 @@ const LEVELS = [1, 2, 3, 4, 5, 6, 7];
 const OLD_LEVELS = [1, 2, 3, 4, 5, 6];
 const levelName = (level) => (level === 7 ? 'HSK 7–9' : `HSK ${level}`);
 const LESSON_SIZE = 10;
+/** The Chinese course covers HSK 1 up to this level. */
+const COURSE_LEVELS = 2;
 
 const UNUSABLE = /^(surname|(old )?variant of|see |used in|also pr\.|\(old\)|\((slang|Tw|dialect|literary|onom\.|coll\.|military)\))|\(archaic\)|\bsurname\b/i;
 
@@ -158,23 +160,17 @@ const OVERRIDES = {
   // HSK 2
   啊: { pinyin: 'a', english: '(particle: softens or stresses a sentence)' },
   让: { english: 'to let; to ask (someone to do something)' },
-  但: { english: 'but' },
   过: { pinyin: 'guò', english: 'to cross; to pass; (past experience marker)' },
-  等: { english: 'to wait; and so on' },
-  次: { pinyin: 'cì', english: '(measure word: times)' },
-  时: { pinyin: 'shí', english: 'time; when' },
   地: { pinyin: 'de', english: '(particle: turns an adjective into an adverb)' },
   跟: { english: 'with; to follow' },
   打: { pinyin: 'dǎ', english: 'to hit; to play (ball games); to call' },
   比: { english: 'than; to compare' },
   还是: { english: 'or (in questions); still' },
   位: { english: '(polite measure word for people)' },
-  名: { english: 'name; (measure word for people)' },
   出来: { pinyin: 'chū lái', english: 'to come out' },
   条: { english: '(measure word for long, thin things)' },
   拿: { english: 'to take; to hold' },
   正: { pinyin: 'zhèng', english: 'just (now); straight' },
-  头: { pinyin: 'tóu', english: 'head' },
   周: { pinyin: 'zhōu', english: 'week' },
   送: { english: 'to give (a gift); to deliver; to see off' },
   不错: { english: 'not bad; pretty good' },
@@ -204,14 +200,12 @@ const OVERRIDES = {
   下面: { english: 'below; under; next' },
   词: { pinyin: 'cí', english: 'word' },
   酒店: { english: 'hotel' },
-  高中: { pinyin: 'gāo zhōng', english: 'senior high school' },
   考: { pinyin: 'kǎo', english: 'to take (a test)' },
   游: { pinyin: 'yóu', english: 'to swim; to travel' },
   红色: { english: 'red' },
   题: { english: 'question; problem' },
   不好意思: { english: 'excuse me; sorry; embarrassed' },
   跳舞: { english: 'to dance' },
-  阴: { english: 'cloudy; overcast' },
   晴: { english: 'sunny; clear' },
   开学: { english: 'to start school (a new term)' },
   打车: { english: 'to take a taxi' },
@@ -337,6 +331,62 @@ const OVERRIDES = {
   香: { pinyin: 'xiāng', english: 'fragrant; tasty' },
   假: { pinyin: 'jiǎ', english: 'fake; false' },
   祝: { pinyin: 'zhù', english: 'to wish (someone well)' },
+  // HSK 1 and 2
+  但: { english: 'but' },
+  头: { english: 'head' },
+  鸟: { english: 'bird' },
+  奶奶: { english: "grandma (father's mother)" },
+  爷爷: { english: "grandpa (father's father)" },
+  虽然: { english: 'although; even though' },
+  本子: { english: 'notebook' },
+  手: { english: 'hand' },
+  白色: { english: 'white' },
+  女孩儿: { english: 'girl' },
+  男孩儿: { english: 'boy' },
+  小孩儿: { english: 'child; kid' },
+  药: { english: 'medicine' },
+  肉: { english: 'meat' },
+  票: { english: 'ticket' },
+  疼: { english: 'to hurt; sore' },
+  介绍: { english: 'to introduce' },
+  上来: { english: 'to come up' },
+  上网: { english: 'to go online' },
+  打开: { english: 'to open; to turn on' },
+  颜色: { english: 'color' },
+  咖啡: { english: 'coffee' },
+  地铁: { english: 'subway; metro' },
+  这么: { english: 'so; this much; in this way' },
+  那么: { english: 'so; that much; then' },
+  准备: { english: 'to prepare; to plan to' },
+  后面: { english: 'behind; the back' },
+  外面: { english: 'outside' },
+  前面: { english: 'in front; ahead' },
+  出门: { english: 'to go out; to leave home' },
+  洗: { english: 'to wash' },
+  一会儿: { pinyin: 'yī huìr', english: 'a moment; a little while' },
+  路上: { english: 'on the way; on the road' },
+  高中: { english: 'high school' },
+  阴: { english: 'cloudy; overcast' },
+  时: { english: 'when; time' },
+  名: { english: '(measure word for people with a role)' },
+  车站: { english: 'station; bus stop' },
+  洗手间: { english: 'restroom; toilet' },
+  最: { english: 'most; -est' },
+  楼: { english: 'building; floor' },
+  等: { english: 'to wait' },
+  右边: { english: 'right side' },
+  左边: { english: 'left side' },
+  外国: { english: 'foreign country' },
+  爱好: { english: 'hobby; to be fond of' },
+  出: { english: 'to go out; to come out' },
+  出国: { english: 'to go abroad' },
+  次: { english: '(measure word: times)' },
+  你好: { pinyin: 'nǐ hǎo', english: 'hello' },
+  一下: { pinyin: 'yī xià', english: '(after a verb: briefly, a bit)' },
+  这个: { pinyin: 'zhè ge', english: 'this; this one' },
+  那个: { pinyin: 'nà ge', english: 'that; that one' },
+  哪个: { pinyin: 'nǎ ge', english: 'which; which one' },
+  没事: { pinyin: 'méi shì', english: 'it’s nothing; to be free' },
   // HSK 5
   薄: { pinyin: 'báo', english: 'thin' },
   便: { pinyin: 'biàn', english: 'then (formal 就); convenient' },
@@ -418,6 +468,10 @@ async function fetchLevel(path) {
   return (await res.json()).sort((a, b) => (a.frequency ?? 1e9) - (b.frequency ?? 1e9));
 }
 
+// Phrases of the official HSK 1 list (chinesetest.cn/syllabus) that the source leaves out. They go last,
+// so the lessons before them keep their words.
+const MISSING = { 1: ['你好', '一下', '这个', '那个', '哪个', '没事'] };
+
 const seen = new Set();
 const skipped = [];
 const lessons = [];
@@ -437,6 +491,12 @@ for (const level of LEVELS) {
     words.push(toWord(entry, hanzi, level));
   }
 
+  for (const hanzi of MISSING[level] ?? []) {
+    if (seen.has(hanzi)) continue;
+    seen.add(hanzi);
+    words.push({ id: hanzi, hanzi, ...OVERRIDES[hanzi], hsk: level });
+  }
+
   for (let i = 0; i < words.length; i += LESSON_SIZE) {
     const number = i / LESSON_SIZE + 1;
     lessons.push({
@@ -448,9 +508,9 @@ for (const level of LEVELS) {
     });
   }
   writeFileSync(join(root, `public/vocab/hsk${level}.json`), JSON.stringify(words) + '\n');
-  if (level === 1) {
+  if (level <= COURSE_LEVELS) {
     const compact = Object.fromEntries(words.map((w) => [w.hanzi, [w.pinyin, w.english]]));
-    writeFileSync(join(root, 'src/data/hsk1-words.json'), JSON.stringify(compact) + '\n');
+    writeFileSync(join(root, `src/data/hsk${level}-words.json`), JSON.stringify(compact) + '\n');
   }
   console.log(`${levelName(level)}: ${words.length} words`);
 }

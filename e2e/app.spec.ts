@@ -204,6 +204,25 @@ test('keeps the HSK word lessons in Vocabulary', async ({ page }) => {
   await expect(page).toHaveURL(/\/zh$/);
 });
 
+test('shows the lessons as a road, level by level', async ({ page }) => {
+  await page.goto('/zh/lessons');
+  // A new learner starts at HSK 1, with one lesson up next and none locked.
+  await expect(page.getByRole('tab', { name: /^HSK 1/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('.road__stop, .wall__stop')).toHaveCount(40);
+  await expect(page.locator('.is-next')).toHaveCount(1);
+  await expect(page.getByRole('tab', { name: /HSK 3–6/ })).toBeDisabled();
+
+  await page.getByRole('tab', { name: /^HSK 2/ }).click();
+  await expect(page).toHaveURL(/level=2$/);
+  await expect(page.locator('.road__stop, .wall__stop')).toHaveCount(30);
+  await expect(page.getByText('Unit 13')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+  await page.getByRole('link', { name: /Taller than me/ }).click();
+  await expect(page.getByText('Unit 9 · Lesson 3')).toBeVisible();
+  await page.getByRole('button', { name: 'Start the lesson' }).click();
+  await expect(page.getByText('Word 1 of 8')).toBeVisible();
+});
+
 test('works through an HSK 1 lesson, then reviews it apart from writing', async ({ page }) => {
   test.slow(); // about 20 questions
   // Without a voice there are no listening questions, whichever machine runs this.
@@ -257,22 +276,22 @@ test('works through an HSK 1 lesson, then reviews it apart from writing', async 
 });
 
 test('takes a character apart like a short video', async ({ page }) => {
-  await page.goto('/zh/lessons/name');
+  await page.goto('/zh/lessons/to-be');
   await page.getByRole('button', { name: 'Start the lesson' }).click();
-  await page.getByRole('button', { name: 'Next word' }).click();
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Next word' }).click();
 
-  // 你 plays by itself: writing with its meaning, then each part in red.
-  await expect(page.locator('.player__meaning')).toHaveText('bạn');
+  // 他 plays by itself: writing with its meaning, then each part in red.
+  await expect(page.locator('.player__meaning')).toHaveText('anh ấy, ông ấy');
   await expect(page.getByText(/Bộ Nhân đứng \(亻\): phần gợi nghĩa/)).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('.player__stroke.is-lit')).toHaveCount(2);
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('button', { name: 'Next scene' }).click();
-  await expect(page.locator('.player__stroke.is-lit')).toHaveCount(5);
+  await expect(page.locator('.player__stroke.is-lit')).toHaveCount(3);
   await page.getByRole('button', { name: 'Next scene' }).click();
   await expect(page.locator('.player__piece')).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Next scene' })).toBeDisabled();
   await page.getByRole('button', { name: 'Watch again' }).click();
-  await expect(page.locator('.player__meaning')).toHaveText('bạn');
+  await expect(page.locator('.player__meaning')).toHaveText('anh ấy, ông ấy');
 });
 
 test('keeps the Chinese pages within a phone screen', async ({ page }) => {

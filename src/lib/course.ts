@@ -66,6 +66,8 @@ export interface CourseLesson {
 
 export interface CourseUnit {
   slug: string;
+  /** The level it belongs to, e.g. "HSK 1". */
+  level: string;
   title: string;
   /** What the learner can do by the end, in a few words. */
   summary: string;
