@@ -17,6 +17,8 @@ const READINGS = `
 凡fán 勺sháo 匕bǐ 去qù 友yǒu 可kě 合hé 吏lì 圭guī 垂chuí 壴zhǔ 多duō 夫fū 头tóu 寺sì 少shǎo 尔ěr 己jǐ 巳sì 市shì 支zhī
 故gù 斗dǒu 旦dàn 更gèng 本běn 束shù 林lín 次cì 步bù 泉quán 片piàn 甘gān 疋shū 皃mào 而ér 聿yù 自zì 至zhì 角jiǎo 谷gǔ
 豆dòu 酋qiú 里lǐ 镸cháng 青qīng 音yīn 首shǒu 行xíng
+非fēi 弋yì 台tái 了liǎo 𠂢pài 罒wǎng 元yuán 丸wán 巩gǒng 艮gèn 军jūn 贵guì 存cún 任rèn 今jīn 卂xùn 鬼guǐ 刃rèn 由yóu 冗rǒng 它tā 屚lòu
+臣chén 苟gǒu 象xiàng 啇dí 莫mò 幺yāo 册cè 叀zhuān 旁páng 击jī 比bǐ 登dēng
 `;
 const PINYIN = new Map(READINGS.trim().split(/\s+/).map((entry) => [[...entry][0], [...entry].slice(1).join('')]));
 

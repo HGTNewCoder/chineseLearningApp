@@ -210,7 +210,7 @@ test('shows the lessons as a road, level by level', async ({ page }) => {
   await expect(page.getByRole('tab', { name: /^HSK 1/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('.road__stop, .wall__stop')).toHaveCount(40);
   await expect(page.locator('.is-next')).toHaveCount(1);
-  await expect(page.getByRole('tab', { name: /HSK 5–9/ })).toBeDisabled();
+  await expect(page.getByRole('tab', { name: /HSK 6–9/ })).toBeDisabled();
 
   await page.getByRole('tab', { name: /^HSK 2/ }).click();
   await expect(page).toHaveURL(/level=2$/);
@@ -235,6 +235,12 @@ test('shows the lessons as a road, level by level', async ({ page }) => {
   await expect(page.getByRole('tab', { name: /^HSK 4/ })).toBeInViewport({ ratio: 1 });
   await page.getByRole('link', { name: /Finding a flat/ }).click();
   await expect(page.getByText('Unit 23 · Lesson 5')).toBeVisible();
+
+  await page.goto('/zh/lessons?level=5');
+  await expect(page.locator('.wall__stop')).toHaveCount(108);
+  await expect(page.getByRole('tab', { name: /^HSK 5/ })).toBeInViewport({ ratio: 1 });
+  await page.getByRole('link', { name: /A broken heart/ }).click();
+  await expect(page.getByText('Unit 29 · Lesson 2')).toBeVisible();
 });
 
 test('works through an HSK 1 lesson, then reviews it apart from writing', async ({ page }) => {

@@ -17,7 +17,7 @@ const { lessons } = CHINESE_COURSE;
 /** Names and short forms the course uses without teaching them as words. */
 const FREE = ['您好', '没', '杯', ...Object.keys(names)];
 /** The official HSK 3.0 grammar points of each level, by number. */
-const POINTS: Record<string, [first: number, last: number]> = { 'HSK 3': [149, 244], 'HSK 4': [245, 339] };
+const POINTS: Record<string, [first: number, last: number]> = { 'HSK 3': [149, 244], 'HSK 4': [245, 339], 'HSK 5': [340, 409] };
 
 describe('Chinese course data', () => {
   it.each(Object.entries(LEVEL_WORDS))('teaches every %s word exactly once, in the units of that level', (level, list) => {
@@ -88,7 +88,7 @@ describe('sentences', () => {
   it('adds pinyin from the word list, with numbers and punctuation', () => {
     expect(s('我 二十五 岁， 你 呢？', '')).toMatchObject({ text: '我二十五岁，你呢？', roman: 'Wǒ èr shí wǔ suì, nǐ ne?', words: ['我', '二十五', '岁', '你', '呢'] });
     expect(tokens('你 好！')).toEqual([{ word: '你', marks: '' }, { word: '好', marks: '！' }]);
-    expect(() => pinyinOf('龙')).toThrow(/龙/);
+    expect(() => pinyinOf('鑫')).toThrow(/鑫/);
   });
 });
 

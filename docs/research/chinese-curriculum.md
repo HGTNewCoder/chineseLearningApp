@@ -13,12 +13,12 @@ Cập nhật: 2026-12-24 (đã đối chiếu từ HSK 1–2 với đề cương
 | HSK 2 | 500 | 371 | 197 |
 | HSK 3 | 1.000 | 655 | 491 |
 | HSK 4 | 2.000 | 1.096 | 990 |
-| HSK 5 | 3.600 | 1.527 | 1.547 |
+| HSK 5 | 3.600 | 1.527 | 1.579 |
 | HSK 6 | 5.400 | 1.940 | 1.684 |
 | HSK 7–9 | 11.000 | 3.088 | 4.876 |
 
 - **HSK 1–2 đã đối chiếu từng từ** với đề cương ở chinesetest.cn (qua bản sao ofou/hsk). HSK 1 đủ 300 từ, sau khi thêm 你好, 一下, 这个, 那个, 哪个, 没事 (`MISSING` trong `scripts/build-vocab.mjs`). HSK 2 đủ, vì bản chính thức có 200 mục nhưng vài mục là nghĩa khác của cùng một từ (ví dụ 点 "gọi món"), app gộp lại còn 197.
-- HSK 3 và 4 cũng đã đối chiếu và bổ sung (4 và 18 từ). HSK 5 trở lên còn thiếu khoảng 32, 93 và 686 từ, sẽ thêm khi viết từng cấp.
+- HSK 3, 4 và 5 cũng đã đối chiếu và bổ sung (4, 18 và 32 từ). HSK 6 trở lên còn thiếu khoảng 93 và 686 từ, sẽ thêm khi viết từng cấp.
 - **So với danh sách cũ của app (4.991 từ):** 3.154 từ vẫn ở HSK 1–6, 1.648 từ chuyển lên HSK 7–9, 189 từ không còn trong danh sách, và 2.027 từ mới vào HSK 1–6. App giữ thẻ ôn tập của mọi từ đã học, kể cả 189 từ bị loại (nhóm "Earlier HSK").
 - **Viết tay:** trong bản sao đề cương, HSK 1 không có chữ phải viết; HSK 1–2 dùng chung danh sách 100 chữ.
 - **Ngữ pháp:** đề cương có 70 điểm ở HSK 1 và 78 điểm ở HSK 2. Khoá HSK 2 dựng theo danh sách này, nhưng chưa có bảng đánh dấu từng điểm.
@@ -95,11 +95,28 @@ Các giáo trình đều dạy theo thứ tự gần giống nhau: 是 / 吗 →
 | 27. Arts and media | Sân khấu, sách, internet | 甚至, 为了…而, 任何, 此外, 拿…来说 |
 | 28. Our world | Thiên nhiên, khoa học, xã hội | 无论, 按照, 是否, 值得, 同时 |
 
-## 5. Khung cho HSK 5–9 (chưa viết)
+### HSK 5 (đã viết)
+
+11 unit, 108 bài, 1.579 từ, 431 chữ mới (368 chữ tách được thành phần). Cả 70 điểm ngữ pháp (số 340–409) đều gắn với một bài. Mỗi bài khoảng 16 từ, mỗi unit có một bài ôn.
+
+| Unit | Nội dung | Ngữ pháp chính |
+| --- | --- | --- |
+| 29. Love and family | Bạn cũ, tình yêu, đám cưới, tính cách | 自从, 以来, X什么X, 彼此, A着A着, 似的, 不然, 说A就A |
+| 30. Home and daily life | Thuê nhà, việc nhà, an toàn, động vật | 朝, 用不着, 立刻 / 尽快, 曾经 / 始终, 一旦…就, 万一 |
+| 31. Food and health | Nấu ăn, khám bệnh, tập luyện | A来A去, 不X白不X, 由…组成, 哪怕…也, 不得, 替, 不得了 |
+| 32. Travel, city and nature | Hành trình, thành phố, thiên nhiên | 沿着, 再…也, 有着, 假如, 以及, 因而, 没有…就没有 |
+| 33. Shopping and money | Khuyến mãi, ngân hàng, bưu điện | 什么X不X的, 据, 凭, 从…来看, 为的是, 或是…或是 |
+| 34. Study and ideas | Thi cử, đọc sách, nghiên cứu | 尽量, 似乎, 依据, 可见, 亲自, 毕竟 / 居然 / 果然, 反而 |
+| 35. Work and business | Xin việc, họp, kinh doanh | 把…一V, X来X去都是, X也X不得, 不管怎么说, 没A没B |
+| 36. Technology and media | Máy tính, tin tức, số liệu | 得 + cụm động từ, 从而, 据说, 较, V有 |
+| 37. Arts, sport and traditions | Nhạc, triển lãm, Tết, thi đấu | 便, 届, 得 + thành ngữ, 里头, 难得 |
+| 38. Society, law and ideas | Chính phủ, pháp luật, văn viết | 应当, 针对, 看作, 意味着, 所 |
+| 39. Time, manner and change | Thời gian, cách thức, mức độ | 期间, 通常 / 老是, 过于 / 极其, 要不是 |
+
+## 5. Khung cho HSK 6–9 (chưa viết)
 
 | Cấp | Trọng tâm ngữ pháp | Số bài dự kiến |
 | --- | --- | --- |
-| HSK 5 | 哪怕…也, 一旦…就, 万一, 反而, 从而, 据说, 自从…以来 | khoảng 120 |
 | HSK 6 | 凡是…都, 除非…否则, 就算…也, 以便, 至于, 要么…要么, 所 | khoảng 140 |
 
 Số bài là ước lượng của mình, tính theo 8–12 từ mới mỗi bài. Từ HSK 4 nên chuyển dần từ hội thoại sang đoạn đọc ngắn.

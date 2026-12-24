@@ -13,6 +13,7 @@ const INTRO: Record<string, string> = {
   'HSK 2': 'Compare, explain and tell stories: the next step after HSK 1.',
   'HSK 3': 'Handle everyday life in Chinese: work, travel, health and opinions.',
   'HSK 4': 'Talk in detail about study, work, home and society, and link your ideas.',
+  'HSK 5': 'Argue a point, follow the news and read formal Chinese.',
 };
 
 /** The structured course, level by level. Writing characters is taught in Vocabulary. */
@@ -54,7 +55,7 @@ export default function LessonsPage() {
           </Link>
         </p>
       )}
-      <RoadmapLevels levels={levels} label="Course level" lang="zh-Hans" later="HSK 5–9" scenery="wall" />
+      <RoadmapLevels levels={levels} label="Course level" lang="zh-Hans" later="HSK 6–9" scenery="wall" />
     </section>
   );
 }

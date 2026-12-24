@@ -23,6 +23,7 @@ import { WORD_NOTES, type WordNote } from './words';
 export const TEXT_LEVELS: { level: number; name: string }[] = [
   { level: 3, name: 'HSK 3' },
   { level: 4, name: 'HSK 4' },
+  { level: 5, name: 'HSK 5' },
 ];
 
 const read = (name: string) => readFileSync(join(process.cwd(), 'src/data/chinese', name), 'utf8');
